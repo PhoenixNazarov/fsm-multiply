@@ -228,7 +228,7 @@ def parse(tex_path):
     return blocks
 
 
-def build(base_docx, tex_path, out_docx, author="Claude"):
+def build(base_docx, tex_path, out_docx, author="Claude", hook=None):
     d = Doc(base_docx, author=author)
     blocks = parse(tex_path)
     seen = set()
@@ -281,6 +281,8 @@ def build(base_docx, tex_path, out_docx, author="Claude"):
             d.delete_paragraph(p)
     for p, new, width in images:
         d.replace_image(p, new, width_cm=width)
+    if hook is not None:
+        hook(d)
     d.save(out_docx)
 
 

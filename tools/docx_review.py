@@ -443,6 +443,80 @@ class Doc:
         else:
             self._ppr_set(ppr, jc, before, after)
 
+    def replace_run_text(self, run, new_text):
+        """Tracked replacement of one run's text, keeping its formatting."""
+        rpr = run.find(q("w:rPr"))
+        new = self._run(rpr, new_text) if new_text else None
+        dele = self._mark("w:del")
+        run.addprevious(dele)
+        dele.append(run)
+        for t in run.findall(q("w:t")):
+            t.tag = q("w:delText")
+        if new is not None:
+            ins = self._mark("w:ins")
+            ins.append(new)
+            dele.addnext(ins)
+
+    def set_run_props(self, run, bold=None):
+        """Tracked run formatting change (w:rPrChange)."""
+        rpr = run.find(q("w:rPr"))
+        if rpr is None:
+            rpr = etree.Element(q("w:rPr"))
+            run.insert(0, rpr)
+        old = etree.Element(q("w:rPr"))
+        for ch in rpr:
+            if etree.QName(ch).localname != "rPrChange":
+                old.append(copy.deepcopy(ch))
+        if bold:
+            for tag in ("w:bCs", "w:b"):
+                if rpr.find(q(tag)) is None:
+                    el = etree.Element(q(tag))
+                    rf = rpr.find(q("w:rFonts"))
+                    (rf.addnext(el) if rf is not None else rpr.insert(0, el))
+        change = self._mark("w:rPrChange")
+        change.append(old)
+        rpr.append(change)
+
+    def table_grid(self, tbl, widths):
+        """Change column widths (twips), tracked as w:tblGridChange."""
+        grid = tbl.find(q("w:tblGrid"))
+        cols = grid.findall(q("w:gridCol"))
+        change = grid.find(q("w:tblGridChange"))
+        if change is None:
+            change = etree.SubElement(grid, q("w:tblGridChange"))
+            change.set(q("w:id"), self._id())
+            old = etree.SubElement(change, q("w:tblGrid"))
+            for c in cols:
+                old.append(copy.deepcopy(c))
+        for c, w in zip(cols, widths):
+            c.set(q("w:w"), str(w))
+
+    def table_borders(self, tbl, sz=4):
+        """Give every cell of a table single borders (tracked as w:tcPrChange)."""
+        for tc in tbl.iter(q("w:tc")):
+            tcpr = tc.find(q("w:tcPr"))
+            if tcpr is None:
+                tcpr = etree.Element(q("w:tcPr"))
+                tc.insert(0, tcpr)
+            old = etree.Element(q("w:tcPr"))
+            for ch in tcpr:
+                if etree.QName(ch).localname != "tcPrChange":
+                    old.append(copy.deepcopy(ch))
+            b = tcpr.find(q("w:tcBorders"))
+            if b is None:
+                b = etree.Element(q("w:tcBorders"))
+                anchor = tcpr.find(q("w:gridSpan")) if tcpr.find(q("w:gridSpan")) is not None else tcpr.find(q("w:tcW"))
+                (anchor.addnext(b) if anchor is not None else tcpr.insert(0, b))
+            for side in ("top", "left", "bottom", "right"):
+                el = b.find(q("w:" + side))
+                if el is None:
+                    el = etree.SubElement(b, q("w:" + side))
+                for k, v in (("val", "single"), ("sz", str(sz)), ("space", "0"), ("color", "000000")):
+                    el.set(q("w:" + k), v)
+            change = self._mark("w:tcPrChange")
+            change.append(old)
+            tcpr.append(change)
+
     def accept_previous(self, label):
         """Accept every tracked change already in the document. Each changed
         paragraph gets a resolved comment with its text before the changes,
@@ -718,6 +792,19 @@ class Doc:
 
 def _reject_all(root):
     """Undo every tracked change and comment marker in a document.xml tree."""
+    for tag, keep_names in (("w:rPrChange", ()), ("w:tcPrChange", ())):
+        for change in list(root.iter(q(tag))):
+            parent = change.getparent()
+            old = change.find(q(tag.replace("Change", "")))
+            for ch in list(parent):
+                parent.remove(ch)
+            for ch in list(old if old is not None else []):
+                parent.append(ch)
+    for change in list(root.iter(q("w:tblGridChange"))):
+        grid = change.getparent()
+        old = change.find(q("w:tblGrid"))
+        for c, o in zip(grid.findall(q("w:gridCol")), old.findall(q("w:gridCol")) if old is not None else []):
+            c.set(q("w:w"), o.get(q("w:w")))
     for change in list(root.iter(q("w:pPrChange"))):
         ppr = change.getparent()
         old = change.find(q("w:pPr"))

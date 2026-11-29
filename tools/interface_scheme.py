@@ -23,14 +23,14 @@ body { margin: 0; background: #fff; }
 .s { display: inline-grid; padding: 6px; font-family: 'Liberation Serif', 'Times New Roman', serif;
      font-size: 15px; color: #000; grid-auto-rows: 24px; column-gap: 0; background: #fff; }
 .s > div { display: flex; align-items: center; white-space: nowrap; box-sizing: border-box; }
-.g { justify-content: center; border: 1px solid #000; padding: 0 14px; min-width: 70px; }
-.dl { justify-content: flex-end; padding: 0 8px 0 18px; border-bottom: 1px solid #000; }
-.dr { justify-content: flex-start; padding: 0 18px 0 8px; border-bottom: 1px solid #000; }
-.first { border-top: 1px solid #000; }
+.g { justify-content: center; border: 2px solid #000; padding: 0 14px; min-width: 70px; }
+.dl { justify-content: flex-end; padding: 0 8px 0 18px; border-bottom: 2px solid #000; }
+.dr { justify-content: flex-start; padding: 0 18px 0 8px; border-bottom: 2px solid #000; }
+.first { border-top: 2px solid #000; }
 .il { justify-content: flex-start; padding: 0 10px 0 10px; }
 .ir { justify-content: flex-end; padding: 0 10px 0 10px; }
-.box { border: 1px solid #000; z-index: 0; }
-.hd { justify-content: center; border-bottom: 1px solid #000; }
+.box { border: 2px solid #000; z-index: 0; }
+.hd { justify-content: center; border-bottom: 2px solid #000; }
 """
 
 
