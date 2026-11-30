@@ -322,7 +322,7 @@ class Doc:
         rpr = runs[-1].find(q("w:rPr")) if runs else None
         wrap = self._mark("w:ins")
         # Captions: keep the template's own formatting of "Рис. N." (usually bold).
-        m = re.match(r"(Рис\. \d+\.)", text)
+        m = re.match(r"((?:Рис|Fig)\. \d+\.|(?:Таблица|Table) \d+\.)", text)
         if m and runs and len(runs) > 1:
             first_rpr = runs[0].find(q("w:rPr"))
             wrap.append(self._run(first_rpr, m.group(1)))
