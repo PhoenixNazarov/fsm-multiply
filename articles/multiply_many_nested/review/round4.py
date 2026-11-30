@@ -180,42 +180,55 @@ with open(TEX, "w", encoding="utf-8") as f:
     f.write(src)
 
 # 4.1: abstract (run-level, labels kept); 4.13: table 1
+# Links between sentences (for the authors' rule "each sentence follows from the previous one"):
+# Введение: 1 вводит «автоматную спецификацию»; 2 «такую спецификацию» -> 1, вводит автомат-произведение;
+#   3 «Однако» – противопоставление 2, вводит вложенность; 4 «Он» = подход из 2, раскрывает «простые случаи» из 3.
+# Цель: «эти три случая» -> перечень в 4.
+# Методы: 1 «эти случаи» -> цель; 2 «Затем» – следующий шаг после изменения метода.
+# Результаты: 1 «доработанный метод» -> методы; 2 «этой системы» -> 1.
+# Практическая значимость: 1 опирается на результаты; 2 «Для этого» -> 1.
+# Обсуждение: 1 вводит ограничения; 2 «Главные из них» -> 1; 3 «эти ограничения» -> 2.
 ABSTRACT_RU = {
-    1: " поведение системы управления часто задают несколькими взаимодействующими конечными автоматами, причём "
-       "одни автоматы могут быть вложены в состояния других. Для проверки такой спецификации авторы ранее "
-       "предложили объединять все автоматы в один автомат-произведение. Однако этот подход не допускал, чтобы в "
-       "одно состояние было вложено несколько автоматов, чтобы автомат был вложен в несколько состояний и чтобы "
+    1: " поведение системы управления часто задают автоматной спецификацией – несколькими взаимодействующими "
+       "конечными автоматами. Чтобы проверить такую спецификацию, авторы ранее предложили объединять все её "
+       "автоматы в один – автомат-произведение. Однако автомат спецификации может быть вложен в состояние другого "
+       "автомата, а для таких автоматов подход работал только в простых случаях. Он не допускал, чтобы в одно "
+       "состояние было вложено несколько автоматов, чтобы автомат был вложен в несколько состояний и чтобы "
        "вложенный автомат сам содержал вложенные автоматы. ",
-    3: " доработать метод перемножения автоматов так, чтобы он работал во всех трёх случаях вложенности. ",
-    5: " найдены шаги метода, которые приводили к ограничениям, и они изменены: произведение хранит состояние "
-       "каждого исходного автомата, а события доставляются вложенным автоматам с учётом их родительских "
-       "автоматов. Результат проверен моделированием. ",
+    3: " доработать метод перемножения автоматов так, чтобы он допускал эти три случая вложенности. ",
+    5: " найдены шаги метода, из-за которых эти случаи были недопустимы, и эти шаги изменены. Затем доработанный "
+       "метод проверен моделированием: поведение автомата-произведения сравнивалось с поведением исходной системы. ",
     6: "Результаты: ",
-    7: "метод применён к системе «игровой автомат» из пяти автоматов, в которой встречаются все три случая "
-       "вложенности. Автомат-произведение содержит 9 состояний (в исходной системе их 16) и функционирует так же, "
-       "как исходная система, на всех проверенных последовательностях входных воздействий. ",
-    9: " подход применим к системам логического управления с вложенностью автоматов любой глубины. Программа, "
-       "реализующая метод, находится в открытом доступе. ",
-    11: "метод требует определённого порядка перемножения автоматов и не допускает обратного вызова, когда "
-        "автомат отвечает событием на полученное событие. Снятие этих ограничений – предмет дальнейшей работы.",
+    7: "доработанный метод применён к системе «игровой автомат» из пяти автоматов, в которой встречаются все три "
+       "случая вложенности. Автомат-произведение этой системы содержит 9 состояний (в исходной системе их 16) и "
+       "работает так же, как исходная система, на всех проверенных последовательностях входных воздействий. ",
+    9: " подход можно применять для проверки систем логического управления, в которых автоматы вложены друг в "
+       "друга, в том числе на нескольких уровнях. Для этого можно использовать программу, реализующую метод: она "
+       "находится в открытом доступе. ",
+    11: "у доработанного метода остаются ограничения. Главные из них: автоматы нужно перемножать в определённом "
+        "порядке, а автомат не может отвечать событием на событие, полученное от другого автомата. Снять эти "
+        "ограничения планируется в дальнейшей работе.",
 }
 ABSTRACT_EN = {
-    1: " the behavior of a control system is often specified by several interacting finite automata, and some "
-       "automata may be nested in the states of others. To validate such a specification, the authors earlier "
-       "proposed combining all automata into one product automaton. However, this approach did not allow several "
-       "automata nested in one state, an automaton nested in several states, or a nested automaton that itself "
-       "contains nested automata. ",
-    3: ": to refine the method for the product of automata so that it works in all three nesting cases. ",
-    5: ": the steps of the method that caused the restrictions were found and changed: the product stores the state "
-       "of every original automaton, and events are delivered to nested automata with regard to their parent "
-       "automata. The result was checked by simulation. ",
-    7: " the method was applied to the \"slot machine\" system of five automata, which contains all three nesting "
-       "cases. The product automaton has 9 states (the original system has 16) and behaves the same as the "
-       "original system on all checked input sequences. ",
-    9: " the approach is applicable to logic control systems with nesting of automata of any depth. The program "
-       "implementing the method is publicly available. ",
-    11: "the method requires a certain order of multiplication and does not allow callbacks, when an automaton "
-        "answers a received event with an event. Removing these restrictions is a subject of further work.",
+    1: " the behavior of a control system is often given by an automaton specification, that is, by several "
+       "interacting finite automata. To validate such a specification, the authors earlier proposed combining all "
+       "its automata into one, the product automaton. However, an automaton of the specification may be nested in "
+       "a state of another automaton, and for such automata the approach worked only in simple cases. It did not "
+       "allow several automata nested in one state, an automaton nested in several states, or a nested automaton "
+       "that itself contains nested automata. ",
+    3: ": to refine the method for the product of automata so that it allows these three nesting cases. ",
+    5: ": the steps of the method that made these cases impossible were found and changed. Then the refined method "
+       "was checked by simulation: the behavior of the product automaton was compared with the behavior of the "
+       "original system. ",
+    7: " the refined method was applied to the \"slot machine\" system of five automata, which contains all three "
+       "nesting cases. The product automaton of this system has 9 states (the original system has 16) and works "
+       "the same as the original system on all checked input sequences. ",
+    9: " the approach can be used to validate logic control systems in which automata are nested in each other, "
+       "including several levels of nesting. For this, the program implementing the method can be used: it is "
+       "publicly available. ",
+    11: "the refined method still has restrictions. The main ones are that the automata must be multiplied in a "
+        "certain order and that an automaton cannot answer with an event to an event received from another "
+        "automaton. Removing these restrictions is planned in further work.",
 }
 
 
