@@ -1,0 +1,14 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam dpi 300
+skinparam defaultFontName "Liberation Serif"
+skinparam stateFontSize 20
+skinparam arrowFontSize 14
+
+state "Звуки (A4)" as A4 {
+    [*] --> A40
+    state "Ожидание" as A40
+    A40 --> A40 : e01 & y0=2 / z41\ne06 & y0=4 / z40\ne33 / z42
+}
+@enduml
