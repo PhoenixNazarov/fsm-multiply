@@ -181,45 +181,54 @@ with open(TEX, "w", encoding="utf-8") as f:
 
 # 4.1: abstract (run-level, labels kept); 4.13: table 1
 ABSTRACT_RU = {
-    1: " в ответственных системах автоматные спецификации часто состоят из нескольких взаимодействующих автоматов, "
-       "вложенных в состояния друг друга. Подход к валидации таких спецификаций, предложенный авторами ранее, "
-       "основан на перемножении автоматов, но имеет три ограничения: в состояние можно вложить только один автомат, "
-       "автомат можно вложить только в одно состояние, а вложенные автоматы может содержать только один из двух "
-       "перемножаемых автоматов. ",
-    3: " описать метод перемножения автоматов, в котором эти ограничения сняты. ",
-    5: " доработаны шаги метода, которые приводили к ограничениям. Состояние произведения хранит состояние "
-       "каждого вошедшего в него автомата. Вложенный автомат учитывается, только когда реагирует его родительский "
-       "автомат. Адресованное событие доставляется только вместе с переходом отправителя, а также автоматам, "
-       "вложенным в состояние получателя. ",
+    1: " поведение системы управления часто задают несколькими конечными автоматами, которые взаимодействуют "
+       "друг с другом. Такое описание называется автоматной спецификацией. Чтобы проверить спецификацию, все её "
+       "автоматы можно объединить в один – автомат-произведение – и проверять уже его. Авторы ранее предложили "
+       "такой подход, но он работал не для всех систем. Если один автомат работает внутри состояния другого "
+       "(вложенный автомат), то подход допускал только простые случаи: в состояние можно вложить только один "
+       "автомат, автомат можно вложить только в одно состояние, а вложенные автоматы может содержать только один "
+       "из двух перемножаемых автоматов. ",
+    3: " доработать метод перемножения автоматов так, чтобы снять эти три ограничения. ",
+    5: " найдены шаги метода, которые приводили к ограничениям, и эти шаги изменены. Теперь произведение помнит "
+       "состояние каждого исходного автомата. Вложенный автомат учитывается, только когда активен его "
+       "родительский автомат. Событие, которое один автомат посылает другому, доставляется вместе с переходом "
+       "отправителя, а также автоматам, вложенным в состояние получателя. ",
     6: "Результаты: ",
-    7: "метод применён к системе «игровой автомат», дополненной автоматами «Джекпот-счётчик» и «Звуки», в которой "
-       "встречаются все три случая вложенности. Автомат-произведение пяти автоматов содержит 9 состояний и "
-       "25 переходов (в исходной системе 16 состояний и 33 перехода) и функционирует так же, как исходная система, "
-       "на всех последовательностях входных воздействий длиной до 20 и на 1000 случайных последовательностях "
+    7: "доработанный метод проверен на системе «игровой автомат» из пяти автоматов, в которой есть все три случая "
+       "вложенности. Автомат-произведение содержит 9 состояний и 25 переходов, а исходная система – 16 состояний и "
+       "33 перехода. Моделирование показало, что произведение функционирует так же, как исходная система: "
+       "проверены все последовательности входных воздействий длиной до 20 и 1000 случайных последовательностей "
        "длиной 100. ",
-    9: " подход позволяет валидировать спецификации систем логического управления, в которых вложенность "
-       "автоматов имеет любую глубину. Программа, реализующая метод, находится в открытом доступе. ",
-    11: "остаются требования к порядку перемножения автоматов, запрет обратного вызова и ограничение на первую "
-        "реакцию вложенного автомата. Их снятие – предмет дальнейшей работы.",
+    9: " подход можно применять для проверки спецификаций систем логического управления, в которых автоматы "
+       "вложены друг в друга на любую глубину. Программа, реализующая метод, находится в открытом доступе. ",
+    11: "у метода остаются ограничения. Автоматы нужно перемножать в определённом порядке. Автомат не должен "
+        "отвечать событием на событие, которое ему послали (обратный вызов). Вложенный автомат не реагирует на "
+        "событие, которое переводит родительский автомат в состояние, куда он вложен. Снять эти ограничения "
+        "планируется в дальнейшей работе.",
 }
 ABSTRACT_EN = {
-    1: " automaton specifications of critical systems often consist of several interacting automata nested in "
-       "each other's states. The validation approach proposed earlier by the authors is based on the product of "
-       "automata but has three restrictions: only one automaton can be nested in a state, an automaton can be nested "
-       "in only one state, and only one of the two multiplied automata can contain nested automata. ",
-    3: ": to describe a method for the product of automata in which these restrictions are removed. ",
-    5: ": the steps of the method that caused the restrictions are refined. A product state stores the state of "
-       "every automaton included in the product. A nested automaton is taken into account only when its parent "
-       "automaton reacts. An addressed event is delivered only together with the sender's transition and also to "
-       "the automata nested in the receiver's state. ",
-    7: " the method is applied to the \"slot machine\" system extended with the \"Jackpot counter\" and "
-       "\"Sounds\" automata, which contains all three nesting cases. The product of five automata has 9 states "
-       "and 25 transitions (the original system has 16 states and 33 transitions) and behaves the same as the "
-       "original system on all input sequences of length up to 20 and on 1000 random sequences of length 100. ",
-    9: " the approach makes it possible to validate specifications of logic control systems with nesting of any "
-       "depth. The program implementing the method is publicly available. ",
-    11: "the requirements on the order of multiplication, the prohibition of callbacks and the restriction on the "
-        "first reaction of a nested automaton remain. Removing them is a subject of further work.",
+    1: " the behavior of a control system is often specified by several finite automata that interact with each "
+       "other. Such a description is called an automaton specification. To validate the specification, all its "
+       "automata can be combined into one, the product automaton, which is then checked. The authors proposed "
+       "such an approach earlier, but it did not work for all systems. When one automaton works inside a state of "
+       "another (a nested automaton), the approach allowed only simple cases: only one automaton can be nested in "
+       "a state, an automaton can be nested in only one state, and only one of the two multiplied automata can "
+       "contain nested automata. ",
+    3: ": to refine the method for the product of automata so that these three restrictions are removed. ",
+    5: ": the steps of the method that caused the restrictions were found and changed. The product now remembers "
+       "the state of every original automaton. A nested automaton is taken into account only when its parent "
+       "automaton is active. An event sent by one automaton to another is delivered together with the sender's "
+       "transition and also to the automata nested in the receiver's state. ",
+    7: " the refined method was tested on the \"slot machine\" system of five automata, which contains all three "
+       "nesting cases. The product automaton has 9 states and 25 transitions, while the original system has "
+       "16 states and 33 transitions. Simulation showed that the product behaves the same as the original system: "
+       "all input sequences of length up to 20 and 1000 random sequences of length 100 were checked. ",
+    9: " the approach can be used to validate specifications of logic control systems in which automata are "
+       "nested in each other to any depth. The program implementing the method is publicly available. ",
+    11: "the method still has restrictions. The automata must be multiplied in a certain order. An automaton must "
+        "not answer with an event to an event it received (a callback). A nested automaton does not react to the "
+        "event that moves its parent automaton to the state where it is nested. Removing these restrictions is "
+        "planned in further work.",
 }
 
 
