@@ -181,33 +181,41 @@ with open(TEX, "w", encoding="utf-8") as f:
 
 # 4.1: abstract (run-level, labels kept); 4.13: table 1
 ABSTRACT_RU = {
-    1: " поведение системы управления часто задают несколькими взаимодействующими конечными автоматами. Для "
-       "проверки такой спецификации авторы ранее предложили объединять автоматы в один автомат-произведение. "
-       "Однако для автоматов, вложенных в состояния других автоматов, подход работал только в простых случаях. ",
-    3: " снять эти ограничения на вложенность. ",
-    5: " найдены и изменены шаги метода перемножения, которые приводили к ограничениям; результат проверен "
-       "моделированием. ",
+    1: " поведение системы управления часто задают несколькими взаимодействующими конечными автоматами, причём "
+       "одни автоматы могут быть вложены в состояния других. Для проверки такой спецификации авторы ранее "
+       "предложили объединять все автоматы в один автомат-произведение. Однако этот подход не допускал, чтобы в "
+       "одно состояние было вложено несколько автоматов, чтобы автомат был вложен в несколько состояний и чтобы "
+       "вложенный автомат сам содержал вложенные автоматы. ",
+    3: " доработать метод перемножения автоматов так, чтобы он работал во всех трёх случаях вложенности. ",
+    5: " найдены шаги метода, которые приводили к ограничениям, и они изменены: произведение хранит состояние "
+       "каждого исходного автомата, а события доставляются вложенным автоматам с учётом их родительских "
+       "автоматов. Результат проверен моделированием. ",
     6: "Результаты: ",
-    7: "доработанный метод применён к системе «игровой автомат» из пяти автоматов. Автомат-произведение содержит "
-       "9 состояний (в исходной системе их 16) и функционирует так же, как исходная система. ",
+    7: "метод применён к системе «игровой автомат» из пяти автоматов, в которой встречаются все три случая "
+       "вложенности. Автомат-произведение содержит 9 состояний (в исходной системе их 16) и функционирует так же, "
+       "как исходная система, на всех проверенных последовательностях входных воздействий. ",
     9: " подход применим к системам логического управления с вложенностью автоматов любой глубины. Программа, "
        "реализующая метод, находится в открытом доступе. ",
-    11: "остаются ограничения на порядок перемножения автоматов и на некоторые виды их взаимодействия. Их снятие – "
-        "предмет дальнейшей работы.",
+    11: "метод требует определённого порядка перемножения автоматов и не допускает обратного вызова, когда "
+        "автомат отвечает событием на полученное событие. Снятие этих ограничений – предмет дальнейшей работы.",
 }
 ABSTRACT_EN = {
-    1: " the behavior of a control system is often specified by several interacting finite automata. To validate "
-       "such a specification, the authors earlier proposed combining the automata into one product automaton. "
-       "However, for automata nested in the states of other automata, the approach worked only in simple cases. ",
-    3: ": to remove these nesting restrictions. ",
-    5: ": the steps of the product method that caused the restrictions were found and changed; the result was "
-       "checked by simulation. ",
-    7: " the refined method was applied to the \"slot machine\" system of five automata. The product automaton "
-       "has 9 states (the original system has 16) and behaves the same as the original system. ",
+    1: " the behavior of a control system is often specified by several interacting finite automata, and some "
+       "automata may be nested in the states of others. To validate such a specification, the authors earlier "
+       "proposed combining all automata into one product automaton. However, this approach did not allow several "
+       "automata nested in one state, an automaton nested in several states, or a nested automaton that itself "
+       "contains nested automata. ",
+    3: ": to refine the method for the product of automata so that it works in all three nesting cases. ",
+    5: ": the steps of the method that caused the restrictions were found and changed: the product stores the state "
+       "of every original automaton, and events are delivered to nested automata with regard to their parent "
+       "automata. The result was checked by simulation. ",
+    7: " the method was applied to the \"slot machine\" system of five automata, which contains all three nesting "
+       "cases. The product automaton has 9 states (the original system has 16) and behaves the same as the "
+       "original system on all checked input sequences. ",
     9: " the approach is applicable to logic control systems with nesting of automata of any depth. The program "
        "implementing the method is publicly available. ",
-    11: "restrictions on the order of multiplication and on some kinds of interaction between automata remain. "
-        "Removing them is a subject of further work.",
+    11: "the method requires a certain order of multiplication and does not allow callbacks, when an automaton "
+        "answers a received event with an event. Removing these restrictions is a subject of further work.",
 }
 
 
