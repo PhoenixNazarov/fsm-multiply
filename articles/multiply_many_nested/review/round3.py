@@ -452,8 +452,9 @@ print("left-aligned paragraphs justified:", left)
 ABSTRACT_RU = {
     1: " в ответственных системах автоматные спецификации часто состоят из нескольких взаимодействующих автоматов, "
        "вложенных в состояния друг друга. Подход к валидации таких спецификаций, предложенный авторами ранее, "
-       "основан на перемножении автоматов, но допускает вложение только одного автомата в состояние, только одного "
-       "места вложения для автомата и вложенные автоматы только у одного из перемножаемых автоматов. ",
+       "основан на перемножении автоматов, но имеет три ограничения: в состояние можно вложить только один автомат, "
+       "автомат можно вложить только в одно состояние, а вложенные автоматы может содержать только один из двух "
+       "перемножаемых автоматов. ",
     3: " описать метод перемножения автоматов, в котором эти ограничения сняты. ",
     5: " доработаны шаги метода, которые приводили к ограничениям. Состояние произведения хранит состояние "
        "каждого вошедшего в него автомата. Вложенный автомат учитывается, только когда реагирует его родительский "
@@ -473,8 +474,8 @@ ABSTRACT_RU = {
 ABSTRACT_EN = {
     1: " automaton specifications of critical systems often consist of several interacting automata nested in "
        "each other's states. The validation approach proposed earlier by the authors is based on the product of "
-       "automata, but it allows only one automaton nested in a state, only one nesting place for an automaton, and "
-       "nested automata in only one of the two multiplied automata. ",
+       "automata but has three restrictions: only one automaton can be nested in a state, an automaton can be nested "
+       "in only one state, and only one of the two multiplied automata can contain nested automata. ",
     3: ": to describe a method for the product of automata in which these restrictions are removed. ",
     5: ": the steps of the method that caused the restrictions are refined. A product state stores the state of "
        "every automaton included in the product. A nested automaton is taken into account only when its parent "
