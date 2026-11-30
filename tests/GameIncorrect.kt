@@ -98,32 +98,3 @@ object GameIncorrect {
         .transition(3, 0, "e05", enterEventsId = listOf("z27", "z28"))
         .build()
 }
-
-
-fun main() {
-    val a0 = GameIncorrect.buildA0()
-    val a1 = GameIncorrect.buildA1()
-    val a2 = GameIncorrect.buildA2()
-
-//    Corrector(a0, a2).correct()
-
-    var res = Multiplier(a0, a1).multiply()
-    res = Multiplier(res, a2).multiply()
-
-    println()
-    println(a0.toUML())
-
-    println()
-    println(a1.toUML())
-
-    println()
-    println(a2.toUML())
-//
-    println()
-    println(res.toUML())
-
-    println(res.states.count())
-    println(res.transitions.count())
-
-    checkEquivalence(listOf(a0, a1, a2), res)
-}

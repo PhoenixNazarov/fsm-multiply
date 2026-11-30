@@ -26,19 +26,19 @@ class MultiplierTest {
         println(res.toUML())
 
         assertEquals(
-            res.toUML(), """
+            """
                 state "«A1 x A2» (A1A2)" as A1A2 {
                     [*] --> A1A20
-                    state "A * C" as A1A20 :  
-                    state "B * C" as A1A21 :  
-                    state "A * D" as A1A22 :  
-                    state "B * D" as A1A24 :  
+                    state "A * C" as A1A20 : 
+                    state "B * C" as A1A21 : 
+                    state "A * D" as A1A22 : 
+                    state "B * D" as A1A24 : 
                     A1A20 --> A1A21 : <u>e1\n~
                     A1A20 --> A1A22 : <u>e2\n~
                     A1A21 --> A1A24 : <u>e2\n~
                     A1A22 --> A1A24 : <u>e1\n~
                 }
-        """.trimIndent()
+        """.trimIndent(), res.toUML()
         )
     }
 
@@ -62,17 +62,18 @@ class MultiplierTest {
         val res = Multiplier(a1, a2).multiply()
 
         assertEquals(
-            res.toUML(), """
+            """
                 state "«A1 x A2» (A1A2)" as A1A2 {
                     [*] --> A1A20
-                    state "A * C" as A1A20 :  
-                    state "B * D" as A1A21 :  
+                    state "A * C" as A1A20 : 
+                    state "B * D" as A1A21 : 
                     A1A20 --> A1A21 : <u>e1\n~
                 }
-        """.trimIndent()
+        """.trimIndent(), res.toUML()
         )
     }
 
+    // A2 reacts to e1 addressed by A1, but A1 never sends it: no transition (refinement 3).
     @Test
     fun `multiply nested 1`() {
         val a1 = AutomatonBuilder("A1", listOf("A1"), 1)
@@ -90,17 +91,17 @@ class MultiplierTest {
         val res = Multiplier(a1, a2).multiply()
 
         assertEquals(
-            res.toUML(), """
+            """
                 state "«A1 x A2» (A1A2)" as A1A2 {
                     [*] --> A1A20
-                    state "A * C" as A1A20 :  
-                    state "A * D" as A1A21 :  
-                    A1A20 --> A1A21 : <u>e1\n~
+                    state "A * C" as A1A20 : 
                 }
-        """.trimIndent()
+        """.trimIndent(), res.toUML()
         )
     }
 
+    // e1 is addressed by A1 but never sent, and nobody declares it an environment event,
+    // so the nested A2 does not react to it on its own (refinement 3).
     @Test
     fun `multiply nested with all event`() {
         val a1 = AutomatonBuilder("A1", listOf("A1"), 1)
@@ -122,16 +123,14 @@ class MultiplierTest {
         val res = Multiplier(a1, a2).multiply()
 
         assertEquals(
-            res.toUML(), """
+            """
                 state "«A1 x A2» (A1A2)" as A1A2 {
                     [*] --> A1A20
-                    state "A * C" as A1A20 :  
-                    state "B * C" as A1A21 :  
-                    state "B * D" as A1A22 :  
+                    state "A * C" as A1A20 : 
+                    state "B * C" as A1A21 : 
                     A1A20 --> A1A21 : <u>*\nz1
-                    A1A20 --> A1A22 : <u>e1\nz1,z2
                 }
-        """.trimIndent()
+        """.trimIndent(), res.toUML()
         )
     }
 
@@ -159,19 +158,20 @@ class MultiplierTest {
         val res = Multiplier(a1, a2).multiply()
 
         assertEquals(
-            res.toUML(), """
+            """
                 state "«A1 x A2» (A1A2)" as A1A2 {
                     [*] --> A1A20
-                    state "A * C" as A1A20 :  
-                    state "B * C" as A1A21 :  
-                    state "C * D" as A1A22 :  
+                    state "A * C" as A1A20 : 
+                    state "B * C" as A1A21 : 
+                    state "C * D" as A1A22 : 
                     A1A20 --> A1A21 : <u>*\nz1
                     A1A20 --> A1A22 : <u>e1\nz2
                 }
-        """.trimIndent()
+        """.trimIndent(), res.toUML()
         )
     }
 
+    // B1 waits for e1 from A1, which is not in the product: it does not react (order requirements).
     @Test
     fun `multiply duplicateexit events`() {
         val a1 = AutomatonBuilder("B0", listOf("B0"), 1)
@@ -192,15 +192,12 @@ class MultiplierTest {
         println(res.toUML())
 
         assertEquals(
-            res.toUML(), """
+            """
                 state "«B0 x B1» (B0B1)" as B0B1 {
                     [*] --> B0B10
-                    state "A * C" as B0B10 :  z1
-                    state "A * C" as B0B11 :  
-                    B0B10 --> B0B11 : <u>e1\n~
-                    B0B11 --> B0B11 : <u>e1\n~
+                    state "A * C" as B0B10 : <size:14>z1
                 }
-        """.trimIndent()
+        """.trimIndent(), res.toUML()
         )
     }
 }
