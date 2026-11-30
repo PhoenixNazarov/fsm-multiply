@@ -456,16 +456,18 @@ ABSTRACT_RU = {
        "автомат можно вложить только в одно состояние, а вложенные автоматы может содержать только один из двух "
        "перемножаемых автоматов. ",
     3: " описать метод перемножения автоматов, в котором эти ограничения сняты. ",
-    5: " доработаны шаги метода, которые приводили к ограничениям. Состояние произведения хранит состояние "
-       "каждого вошедшего в него автомата. Вложенный автомат учитывается, только когда реагирует его родительский "
-       "автомат. Адресованное событие доставляется только вместе с переходом отправителя, а также автоматам, "
-       "вложенным в состояние получателя. ",
+    5: " анализ шагов метода перемножения, которые приводят к ограничениям, и их доработка; программная "
+       "реализация метода; проверка того, что автомат-произведение функционирует так же, как исходная система: "
+       "моделирование на всех последовательностях входных воздействий длиной до 20 и на 1000 случайных "
+       "последовательностях длиной 100. ",
     6: "Результаты: ",
-    7: "метод применён к системе «игровой автомат», дополненной автоматами «Джекпот-счётчик» и «Звуки», в которой "
-       "встречаются все три случая вложенности. Автомат-произведение пяти автоматов содержит 9 состояний и "
-       "25 переходов (в исходной системе 16 состояний и 33 перехода) и функционирует так же, как исходная система, "
-       "на всех последовательностях входных воздействий длиной до 20 и на 1000 случайных последовательностях "
-       "длиной 100. ",
+    7: "метод доработан в четырёх местах. Состояние произведения хранит состояние каждого вошедшего в него "
+       "автомата. Вложенный автомат учитывается, только когда реагирует его родительский автомат. Адресованное "
+       "событие доставляется только вместе с переходом отправителя, а также автоматам, вложенным в состояние "
+       "получателя. Доработанный метод применён к системе «игровой автомат», дополненной автоматами "
+       "«Джекпот-счётчик» и «Звуки», в которой встречаются все три случая вложенности. Автомат-произведение пяти "
+       "автоматов содержит 9 состояний и 25 переходов (в исходной системе 16 состояний и 33 перехода) и "
+       "функционирует так же, как исходная система. ",
     9: " подход позволяет валидировать спецификации систем логического управления, в которых вложенность "
        "автоматов имеет любую глубину. Программа, реализующая метод, находится в открытом доступе. ",
     11: "остаются требования к порядку перемножения автоматов, запрет обратного вызова и ограничение на первую "
@@ -477,14 +479,17 @@ ABSTRACT_EN = {
        "automata but has three restrictions: only one automaton can be nested in a state, an automaton can be nested "
        "in only one state, and only one of the two multiplied automata can contain nested automata. ",
     3: ": to describe a method for the product of automata in which these restrictions are removed. ",
-    5: ": the steps of the method that caused the restrictions are refined. A product state stores the state of "
-       "every automaton included in the product. A nested automaton is taken into account only when its parent "
-       "automaton reacts. An addressed event is delivered only together with the sender's transition and also to "
-       "the automata nested in the receiver's state. ",
-    7: " the method is applied to the \"slot machine\" system extended with the \"Jackpot counter\" and "
-       "\"Sounds\" automata, which contains all three nesting cases. The product of five automata has 9 states "
-       "and 25 transitions (the original system has 16 states and 33 transitions) and behaves the same as the "
-       "original system on all input sequences of length up to 20 and on 1000 random sequences of length 100. ",
+    5: ": analysis of the steps of the product method that lead to the restrictions and their refinement; "
+       "software implementation of the method; checking that the product automaton behaves the same as the "
+       "original system by simulation on all input sequences of length up to 20 and on 1000 random sequences of "
+       "length 100. ",
+    7: " the method is refined in four places. A product state stores the state of every automaton included in "
+       "the product. A nested automaton is taken into account only when its parent automaton reacts. An addressed "
+       "event is delivered only together with the sender's transition and also to the automata nested in the "
+       "receiver's state. The refined method is applied to the \"slot machine\" system extended with the "
+       "\"Jackpot counter\" and \"Sounds\" automata, which contains all three nesting cases. The product of "
+       "five automata has 9 states and 25 transitions (the original system has 16 states and 33 transitions) and "
+       "behaves the same as the original system. ",
     9: " the approach makes it possible to validate specifications of logic control systems with nesting of any "
        "depth. The program implementing the method is publicly available. ",
     11: "the requirements on the order of multiplication, the prohibition of callbacks and the restriction on the "
