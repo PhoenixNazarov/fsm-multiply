@@ -400,7 +400,7 @@ class Doc:
                  "textDirection", "textAlignment", "textboxTightWrap", "outlineLvl", "divId", "cnfStyle",
                  "rPr", "sectPr", "pPrChange"]
 
-    def _ppr_set(self, ppr, jc=None, before=None, after=None):
+    def _ppr_set(self, ppr, jc=None, before=None, after=None, keep_next=None):
         def child(name):
             el = ppr.find(q("w:" + name))
             if el is None:
@@ -420,8 +420,10 @@ class Doc:
             child("spacing").set(q("w:before"), str(before))
         if after is not None:
             child("spacing").set(q("w:after"), str(after))
+        if keep_next:
+            child("keepNext")
 
-    def format(self, snippet, jc=None, before=None, after=None, tracked=True):
+    def format(self, snippet, jc=None, before=None, after=None, keep_next=None, tracked=True):
         """Change paragraph alignment/spacing; tracked as w:pPrChange."""
         p = snippet if isinstance(snippet, etree._Element) else self.para(snippet)
         ppr = p.find(q("w:pPr"))
@@ -435,13 +437,13 @@ class Doc:
                     old.append(copy.deepcopy(ch))
             change = self._mark("w:pPrChange")
             change.append(old)
-            self._ppr_set(ppr, jc, before, after)
+            self._ppr_set(ppr, jc, before, after, keep_next)
             ppr.append(change)
             sect = ppr.find(q("w:sectPr"))
             if sect is not None:
                 change.addprevious(sect)
         else:
-            self._ppr_set(ppr, jc, before, after)
+            self._ppr_set(ppr, jc, before, after, keep_next)
 
     def replace_run_text(self, run, new_text):
         """Tracked replacement of one run's text, keeping its formatting."""
