@@ -84,69 +84,76 @@ REFS = [
      "https://is.ifmo.ru/download/SlotMachine_Report.pdf (accessed 20 May 2026) (In Russian)."),
     ("Harel D. Statecharts: A visual formalism for complex systems. Science of Computer Programming, 1987, vol. 8, "
      "no. 3, pp. 231–274. doi:10.1016/0167-6423(87)90035-9", None),
-    ("Harel D., Naamad A. The STATEMATE semantics of statecharts. ACM Transactions on Software Engineering and "
-     "Methodology, 1996, vol. 5, no. 4, pp. 293–333. doi:10.1145/235321.235322", None),
     ("André É., Liu S., Liu Y., Choppy C., Sun J., Dong J. S. Formalizing UML state machines for automated "
      "verification – A survey. ACM Computing Surveys, 2023, vol. 55, no. 13s, art. 277. doi:10.1145/3579821", None),
+    ("Jurgelaitis M., Ceponiene L., Butkiene R. Solidity code generation from UML state machines in model-driven "
+     "smart contract development. IEEE Access, 2022, vol. 10, pp. 33465–33481. doi:10.1109/ACCESS.2022.3162227", None),
     ("Поликарпова Н. И., Шалыто А. А. Автоматное программирование. СПб., Питер, 2008, 167 с. "
      "http://is.ifmo.ru/books/_book.pdf (дата обращения: 22.03.2026).",
      "Polikarpova N. I., Shalyto A. A. Avtomatnoe programmirovanie [Automata-based programming]. Saint Petersburg, "
      "Piter Publ., 2008, 167 p. Available at: http://is.ifmo.ru/books/_book.pdf (accessed 22 March 2026) "
      "(In Russian)."),
-    ("Clarke E. M., Grumberg O., Peled D. A. Model checking. Cambridge, MIT Press, 1999, 314 p.", None),
+    ("Miyazawa A., Ribeiro P., Li W., Cavalcanti A., Timmis J., Woodcock J. RoboChart: modelling and verification "
+     "of the functional behaviour of robotic applications. Software and Systems Modeling, 2019, vol. 18, no. 5, "
+     "pp. 3097–3149. doi:10.1007/s10270-018-00710-z", None),
+    ("Li W., Ribeiro P., Miyazawa A., Redpath R., Cavalcanti A., Alden K., Woodcock J., Timmis J. Formal design, "
+     "verification and implementation of robotic controller software via RoboChart and RoboTool. Autonomous Robots, "
+     "2024, vol. 48, no. 6, art. 14. doi:10.1007/s10514-024-10163-7", None),
     ("Baier C., Katoen J.-P. Principles of model checking. Cambridge, MIT Press, 2008, 975 p.", None),
-    ("Holzmann G. J. The model checker SPIN. IEEE Transactions on Software Engineering, 1997, vol. 23, no. 5, "
-     "pp. 279–295. doi:10.1109/32.588521", None),
-    ("Latella D., Majzik I., Massink M. Automatic verification of a behavioural subset of UML statechart diagrams "
-     "using the SPIN model-checker. Formal Aspects of Computing, 1999, vol. 11, no. 6, pp. 637–664. "
-     "doi:10.1007/s001659970003", None),
-    ("Wasowski A. Flattening statecharts without explosions. Proceedings of the 2004 ACM SIGPLAN/SIGBED Conference "
-     "on Languages, Compilers, and Tools for Embedded Systems (LCTES 2004), ACM, 2004, pp. 257–266. "
-     "doi:10.1145/997163.997200", None),
-    ("Alur R., Yannakakis M. Model checking of hierarchical state machines. ACM Transactions on Programming "
-     "Languages and Systems, 2001, vol. 23, no. 3, pp. 273–303. doi:10.1145/503502.503503", None),
-    ("Alur R., Kannan S., Yannakakis M. Communicating hierarchical state machines. Automata, Languages and "
-     "Programming (ICALP 1999), LNCS, vol. 1644, Springer, 1999, pp. 169–178. doi:10.1007/3-540-48523-6_14", None),
+    ("Grobelna I. Formal verification of control modules in cyber-physical systems. Sensors, 2020, vol. 20, no. 18, "
+     "art. 5154. doi:10.3390/s20185154", None),
+    ("Ye K., Cavalcanti A., Foster S., Miyazawa A., Woodcock J. Probabilistic modelling and verification using "
+     "RoboChart and PRISM. Software and Systems Modeling, 2022, vol. 21, no. 2, pp. 667–716. "
+     "doi:10.1007/s10270-021-00916-8", None),
     ("Dubslaff C., Wienhöft P., Fehnker A. Lazy model checking for recursive state machines. Software and Systems "
      "Modeling, 2024, vol. 23, no. 2, pp. 369–401. doi:10.1007/s10270-024-01159-z", None),
-    ("Filipovikj P., Ung G., Gurov D., Nyberg M. Bounded invariant checking for Stateflow. Electronic Proceedings "
-     "in Theoretical Computer Science (EPTCS), 2022, vol. 371, pp. 38–52. doi:10.4204/EPTCS.371.3", None),
+    ("Zhang X., Yang Z., Kong H., Kong W. Formal verification of hierarchical Ptolemy II synchronous-reactive models "
+     "with bounded model checking. 2022 IEEE 22nd International Conference on Software Quality, Reliability and "
+     "Security (QRS), IEEE, 2022, pp. 410–421. doi:10.1109/QRS57517.2022.00049", None),
     ("Pollard S. D., Armstrong R. C., Bender J., Hulette G. C., Mahmood R. S., Morris K., Rawlings B. C., "
      "Aytac J. M. Q: A sound verification framework for statecharts and their implementations. Proceedings of the "
      "8th ACM SIGPLAN International Workshop on Formal Techniques for Safety-Critical Systems (FTSCS 2022), ACM, "
      "2022, pp. 16–26. doi:10.1145/3563822.3568014", None),
-    ("Grobelna I. Formal verification of control modules in cyber-physical systems. Sensors, 2020, vol. 20, no. 18, "
-     "art. 5154. doi:10.3390/s20185154", None),
+    ("Filipovikj P., Ung G., Gurov D., Nyberg M. Bounded invariant checking for Stateflow. Electronic Proceedings "
+     "in Theoretical Computer Science (EPTCS), 2022, vol. 371, pp. 38–52. doi:10.4204/EPTCS.371.3", None),
+    ("Doostali S., Babamir S. M., Javani M. Using a process algebra interface for verification and validation of "
+     "UML statecharts. Computer Standards & Interfaces, 2023, vol. 86, art. 103739. "
+     "doi:10.1016/j.csi.2023.103739", None),
     ("Ferreira D., Lima L. Verifying integrated designs of UML state machines and activities using CSP. Formal "
      "Methods: Foundations and Applications (SBMF 2024), LNCS, Springer, 2024, pp. 68–85. "
      "doi:10.1007/978-3-031-78116-2_5", None),
     ("Wu R., Du Y., Li M. A model transformation method based on Simulink/Stateflow for validation of UML "
      "statechart diagrams. Mathematics, 2025, vol. 13, no. 5, art. 724. doi:10.3390/math13050724", None),
-    ("Кузьмин Е. В., Соколов В. А. Моделирование, спецификация и верификация «автоматных» программ. "
-     "Программирование, 2008, № 1, с. 38–60.",
-     "Kuzmin E. V., Sokolov V. A. Modeling, specification, and verification of automaton programs. Programming and "
-     "Computer Software, 2008, vol. 34, no. 1, pp. 27–43. doi:10.1134/S0361768808010040"),
+    ("Ануреев И. С., Гаранина Н. О., Лях Т. В., Розов А. С., Зюбин В. Е., Горлач С. П. Дедуктивная верификация "
+     "Reflex-программ. Программирование, 2020, № 4, с. 14–26. doi:10.31857/S0132347420040020",
+     "Anureev I. S., Garanina N. O., Liakh T. V., Rozov A. S., Zyubin V. E., Gorlatch S. P. Deductive verification "
+     "of Reflex programs. Programming and Computer Software, 2020, vol. 46, no. 4, pp. 261–272. "
+     "doi:10.1134/S0361768820040027"),
     ("Бурдонов И. Б., Косачев А. С. Система автоматов: условия детерминизма и тестирование. Труды Института "
      "системного программирования РАН, 2016, т. 28, № 1, с. 151–184. doi:10.15514/ISPRAS-2016-28(1)-9, "
      "EDN: WAPNTP",
      "Burdonov I. B., Kossatchev A. S. Automata system: determinism conditions and testing. Proceedings of the "
      "Institute for System Programming of the RAS, 2016, vol. 28, no. 1, pp. 151–184 (In Russian). "
      "doi:10.15514/ISPRAS-2016-28(1)-9, EDN: WAPNTP"),
+    ("Tvardovskii A., El-Fakih K., Yevtushenko N. Testing and incremental conformance testing of timed state "
+     "machines. Science of Computer Programming, 2024, vol. 233, art. 103053. doi:10.1016/j.scico.2023.103053",
+     None),
 ]
 assert len(REFS) == 21
 
-INTRO = ("Автоматы, вложенные в состояния других автоматов, введены в нотации Statecharts [3, 4] и используются в "
-         "диаграммах состояний UML [5] и в автоматном программировании [6]. Для проверки систем таких автоматов "
-         "обычно применяют верификацию на моделях [7–9]. При этом вложенные автоматы либо приводят к плоскому виду "
-         "[10, 11], либо проверяют с учётом вложенности [12–14]. Так проверяют, например, модели Stateflow [15, 16], "
-         "диаграммы состояний UML [17–19] и автоматные программы [20]. Для систем взаимодействующих автоматов "
-         "разработаны также методы тестирования [21]. Однако верификация и валидация вложенных автоматов путём "
+INTRO = ("Автоматы, вложенные в состояния других автоматов, введены в нотации Statecharts [3] и сейчас используются в "
+         "диаграммах состояний UML [4, 5], в автоматном программировании [6] и в программах управления роботами "
+         "[7, 8]. Для проверки таких автоматов чаще всего применяют верификацию на моделях [9–11]. Вложенные автоматы "
+         "при этом проверяют с учётом их иерархии [12, 13]. Отдельно разработаны методы проверки моделей Stateflow "
+         "[14, 15] и диаграмм состояний UML [16–18]. Для управляющих программ применяют также дедуктивную "
+         "верификацию [19] и тестирование [20, 21]. Однако верификация и валидация вложенных автоматов путём "
          "перемножения автоматов не проводилась.")
 set_text(44, INTRO,
          "Список литературы расширен до 21 источника, и этот абзац ссылается на все новые источники по группам. "
-         "Ваша последняя фраза сохранена. Самоцитирований три: [1], [2] (источник примера) и [6]. Книги «SWITCH-"
-         "технология» и «Верификация автоматных программ» убраны, чтобы самоцитирований было меньше: в тексте на них "
-         "больше ничего не опирается. Все выходные данные сверены по DOI (Crossref).")
+         "Ваша последняя фраза сохранена. 16 из 21 источника – 2019–2026 гг.; старые оставлены только там, где без "
+         "них нельзя: Statecharts [3] – первоисточник вложенных автоматов, [2] – источник примера, [6] – "
+         "автоматное программирование, [9] – учебник по верификации на моделях, [20] – тестирование систем "
+         "автоматов. Самоцитирований 3 из 21 (14 %): [1], [2], [6]. Все выходные данные сверены по DOI (Crossref).")
 
 OLD_REFS = list(range(198, 206))
 WHOLE = {}
