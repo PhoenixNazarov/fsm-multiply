@@ -1,0 +1,2234 @@
+{
+ "name": "poker/pokerMachine",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/poker/",
+  "file": "pokerMachine.unimod"
+ },
+ "automata": [
+  {
+   "id": "A0",
+   "name": "A0",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Pushing money",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Working",
+     "nested": [
+      "A1",
+      "A2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "Blocked",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e241",
+     "kind": "env"
+    },
+    {
+     "id": "e205",
+     "kind": "env"
+    },
+    {
+     "id": "e214",
+     "kind": "env"
+    },
+    {
+     "id": "e202",
+     "kind": "env"
+    },
+    {
+     "id": "e212",
+     "kind": "env"
+    },
+    {
+     "id": "e101",
+     "kind": "env"
+    },
+    {
+     "id": "e213",
+     "kind": "env"
+    },
+    {
+     "id": "e206",
+     "kind": "env"
+    },
+    {
+     "id": "e211",
+     "kind": "env"
+    },
+    {
+     "id": "e100",
+     "kind": "env"
+    },
+    {
+     "id": "e230",
+     "kind": "env"
+    },
+    {
+     "id": "e200",
+     "kind": "env"
+    },
+    {
+     "id": "e201",
+     "kind": "env"
+    },
+    {
+     "id": "e220",
+     "kind": "env"
+    },
+    {
+     "id": "e215",
+     "kind": "env"
+    },
+    {
+     "id": "e242",
+     "kind": "env"
+    },
+    {
+     "id": "e104",
+     "kind": "env"
+    },
+    {
+     "id": "e105",
+     "kind": "env"
+    },
+    {
+     "id": "e203",
+     "kind": "env"
+    },
+    {
+     "id": "e102",
+     "kind": "env"
+    },
+    {
+     "id": "e204",
+     "kind": "env"
+    },
+    {
+     "id": "e244",
+     "kind": "env"
+    },
+    {
+     "id": "e103",
+     "kind": "env"
+    },
+    {
+     "id": "e243",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z126",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z127",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z140",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z141",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z142",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z205",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z206",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z207",
+     "kind": "env"
+    },
+    {
+     "id": "o4_z406",
+     "kind": "env"
+    },
+    {
+     "id": "o4_z407",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e241",
+     "guard": [],
+     "outputs": [
+      "o2_z205"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e100",
+     "guard": [],
+     "outputs": [
+      "o1_z142"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e242",
+     "guard": [],
+     "outputs": [
+      "o4_z407"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e105",
+     "guard": [],
+     "outputs": [
+      "o1_z127"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e243",
+     "guard": [],
+     "outputs": [
+      "o1_z140",
+      "o2_z206"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e230",
+     "guard": [],
+     "outputs": [
+      "o1_z141",
+      "o2_z207",
+      "o4_z406"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e105",
+     "guard": [],
+     "outputs": [
+      "o1_z127"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e244",
+     "guard": [],
+     "outputs": [
+      "o4_z406"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e241",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e205",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e214",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e202",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e212",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e213",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e206",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e211",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e100",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e230",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e200",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e201",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e220",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e215",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e242",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e104",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e203",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e102",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e204",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e103",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e243",
+     "guard": [],
+     "outputs": [
+      "o1_z126"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Updating screen",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e101",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e100",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e104",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e102",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e103",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "o1_z120",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z121",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z122",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z124",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z125",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "o1_z121"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e100",
+     "guard": [],
+     "outputs": [
+      "o1_z120"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e104",
+     "guard": [],
+     "outputs": [
+      "o1_z125"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e102",
+     "guard": [],
+     "outputs": [
+      "o1_z122"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e103",
+     "guard": [],
+     "outputs": [
+      "o1_z124"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "start": 4,
+   "states": [
+    {
+     "id": 0,
+     "name": "Doubling up",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Defeat",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "Victory",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "Switcher",
+     "nested": []
+    },
+    {
+     "id": 4,
+     "name": "Ready",
+     "nested": []
+    },
+    {
+     "id": 5,
+     "name": "Bankruptcy",
+     "nested": []
+    },
+    {
+     "id": 6,
+     "name": "Taking money",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e214",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e213",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e212",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e215",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e203",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e202",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e220",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e211",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e201",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e205",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e206",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e200",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e204",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e241",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e101",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e100",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e230",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e242",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e104",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e105",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e102",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e244",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e103",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e243",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "o2_x200_gt_0",
+     "kind": "env"
+    },
+    {
+     "id": "!o2_x200_gt_0",
+     "kind": "env"
+    },
+    {
+     "id": "o2_x201_ge_o2_x200",
+     "kind": "env"
+    },
+    {
+     "id": "!o2_x201_ge_o2_x200",
+     "kind": "env"
+    },
+    {
+     "id": "o2_x201_gt_o2_x202",
+     "kind": "env"
+    },
+    {
+     "id": "!o2_x201_gt_o2_x202",
+     "kind": "env"
+    },
+    {
+     "id": "o3_x300",
+     "kind": "env"
+    },
+    {
+     "id": "!o3_x300",
+     "kind": "env"
+    },
+    {
+     "id": "o3_x301_eq_0",
+     "kind": "env"
+    },
+    {
+     "id": "!o3_x301_eq_0",
+     "kind": "env"
+    },
+    {
+     "id": "o3_x301_ge_0",
+     "kind": "env"
+    },
+    {
+     "id": "!o3_x301_ge_0",
+     "kind": "env"
+    },
+    {
+     "id": "o3_x301_gt_0",
+     "kind": "env"
+    },
+    {
+     "id": "!o3_x301_gt_0",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z102",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z103",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z104",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z105",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z106",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z107",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z108",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z109",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z110",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z111",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z112",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z113",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z123",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z200",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z201",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z202",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z203",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z204",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z208",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z209",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z210",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z300",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z301",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z302",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z303",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z304",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z305",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z306",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z307",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z308",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z309",
+     "kind": "env"
+    },
+    {
+     "id": "o4_z401",
+     "kind": "env"
+    },
+    {
+     "id": "o4_z402",
+     "kind": "env"
+    },
+    {
+     "id": "o4_z403",
+     "kind": "env"
+    },
+    {
+     "id": "o4_z404",
+     "kind": "env"
+    },
+    {
+     "id": "o4_z405",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e214",
+     "guard": [
+      "o3_x301_eq_0"
+     ],
+     "outputs": [
+      "o3_z307",
+      "o4_z404",
+      "o1_z102",
+      "o1_z104",
+      "o1_z107",
+      "o1_z109",
+      "o3_z302"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e214",
+     "guard": [
+      "!o3_x301_eq_0",
+      "o3_x301_gt_0"
+     ],
+     "outputs": [
+      "o2_z203",
+      "o3_z307",
+      "o4_z405",
+      "o1_z102",
+      "o1_z104",
+      "o1_z107",
+      "o1_z109",
+      "o3_z302"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e214",
+     "guard": [
+      "!o3_x301_eq_0",
+      "!o3_x301_ge_0",
+      "!o3_x301_gt_0"
+     ],
+     "outputs": [
+      "o2_z201",
+      "o3_z307",
+      "o4_z403",
+      "o1_z102",
+      "o1_z104",
+      "o1_z109",
+      "o3_z302"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e213",
+     "guard": [
+      "o3_x301_eq_0"
+     ],
+     "outputs": [
+      "o3_z307",
+      "o4_z404",
+      "o1_z102",
+      "o1_z104",
+      "o1_z107",
+      "o1_z109",
+      "o3_z302"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e213",
+     "guard": [
+      "!o3_x301_eq_0",
+      "!o3_x301_ge_0"
+     ],
+     "outputs": [
+      "o2_z201",
+      "o3_z307",
+      "o4_z403",
+      "o1_z102",
+      "o1_z104",
+      "o1_z109",
+      "o3_z302"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e213",
+     "guard": [
+      "!o3_x301_eq_0",
+      "o3_x301_ge_0",
+      "o3_x301_gt_0"
+     ],
+     "outputs": [
+      "o2_z203",
+      "o3_z307",
+      "o4_z405",
+      "o1_z102",
+      "o1_z104",
+      "o1_z107",
+      "o1_z109",
+      "o3_z302"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e212",
+     "guard": [
+      "!o3_x301_ge_0"
+     ],
+     "outputs": [
+      "o2_z201",
+      "o3_z307",
+      "o4_z403",
+      "o1_z102",
+      "o1_z104",
+      "o1_z109",
+      "o3_z302"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e212",
+     "guard": [
+      "o3_x301_ge_0",
+      "o3_x301_gt_0"
+     ],
+     "outputs": [
+      "o2_z203",
+      "o3_z307",
+      "o4_z405",
+      "o1_z102",
+      "o1_z104",
+      "o1_z107",
+      "o1_z109",
+      "o3_z302"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e212",
+     "guard": [
+      "o3_x301_eq_0",
+      "o3_x301_ge_0",
+      "!o3_x301_gt_0"
+     ],
+     "outputs": [
+      "o3_z307",
+      "o4_z404",
+      "o1_z102",
+      "o1_z104",
+      "o1_z107",
+      "o1_z109",
+      "o3_z302"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e215",
+     "guard": [
+      "o3_x301_eq_0"
+     ],
+     "outputs": [
+      "o3_z307",
+      "o4_z404",
+      "o1_z102",
+      "o1_z104",
+      "o1_z107",
+      "o1_z109",
+      "o3_z302"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e215",
+     "guard": [
+      "!o3_x301_eq_0",
+      "!o3_x301_ge_0"
+     ],
+     "outputs": [
+      "o2_z201",
+      "o3_z307",
+      "o4_z403",
+      "o1_z102",
+      "o1_z104",
+      "o1_z109",
+      "o3_z302"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e215",
+     "guard": [
+      "!o3_x301_eq_0",
+      "o3_x301_ge_0",
+      "o3_x301_gt_0"
+     ],
+     "outputs": [
+      "o2_z203",
+      "o3_z307",
+      "o4_z405",
+      "o1_z102",
+      "o1_z104",
+      "o1_z107",
+      "o1_z109",
+      "o3_z302"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 4,
+     "event": "e203",
+     "guard": [
+      "o2_x200_gt_0"
+     ],
+     "outputs": [
+      "o2_z210",
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 5,
+     "event": "e203",
+     "guard": [
+      "!o2_x200_gt_0"
+     ],
+     "outputs": [
+      "o1_z123"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e202",
+     "guard": [],
+     "outputs": [
+      "o3_z300",
+      "o3_z306",
+      "o4_z402",
+      "o1_z102",
+      "o1_z104",
+      "o1_z106",
+      "o3_z304"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e220",
+     "guard": [],
+     "outputs": [
+      "o2_z203",
+      "o1_z102",
+      "o1_z104",
+      "o1_z107",
+      "o1_z109",
+      "o3_z302"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 4,
+     "event": "e203",
+     "guard": [],
+     "outputs": [
+      "o2_z202",
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "e212",
+     "guard": [],
+     "outputs": [
+      "o3_z301"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "e214",
+     "guard": [],
+     "outputs": [
+      "o3_z301"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "e211",
+     "guard": [],
+     "outputs": [
+      "o3_z301"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "e215",
+     "guard": [],
+     "outputs": [
+      "o3_z301"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "e213",
+     "guard": [],
+     "outputs": [
+      "o3_z301"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 2,
+     "event": "e201",
+     "guard": [
+      "o3_x300"
+     ],
+     "outputs": [
+      "o3_z303",
+      "o3_z309",
+      "o1_z102",
+      "o1_z104",
+      "o1_z107",
+      "o1_z109",
+      "o3_z302"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "event": "e201",
+     "guard": [
+      "!o3_x300"
+     ],
+     "outputs": [
+      "o2_z201",
+      "o3_z309",
+      "o1_z102",
+      "o1_z104",
+      "o1_z109",
+      "o3_z302"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "event": "e205",
+     "guard": [
+      "!o2_x201_ge_o2_x200"
+     ],
+     "outputs": [
+      "o2_z208",
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "event": "e205",
+     "guard": [
+      "o2_x201_ge_o2_x200"
+     ],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "event": "e206",
+     "guard": [
+      "!o2_x201_gt_o2_x202"
+     ],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "event": "e206",
+     "guard": [
+      "o2_x201_gt_o2_x202"
+     ],
+     "outputs": [
+      "o2_z209",
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "event": "e200",
+     "guard": [
+      "!o2_x200_gt_0"
+     ],
+     "outputs": [
+      "o1_z123"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 3,
+     "event": "e200",
+     "guard": [
+      "o2_x200_gt_0"
+     ],
+     "outputs": [
+      "o2_z200",
+      "o3_z300",
+      "o3_z305",
+      "o1_z102",
+      "o1_z105",
+      "o1_z106",
+      "o1_z108",
+      "o1_z110",
+      "o1_z112",
+      "o3_z304"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 6,
+     "event": "e204",
+     "guard": [],
+     "outputs": [
+      "o2_z204"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e241",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e205",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e214",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e202",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e212",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e213",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e206",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e211",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e100",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e230",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e200",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e201",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e220",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e215",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e242",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e104",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e105",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e203",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e102",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e204",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e244",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e103",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e243",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e241",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e205",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e214",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e202",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e212",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e213",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e206",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e211",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e100",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e230",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e200",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e201",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e220",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e215",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e242",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e104",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e105",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e203",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e102",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e204",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e244",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e103",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e243",
+     "guard": [],
+     "outputs": [
+      "o1_z103",
+      "o1_z104",
+      "o1_z106",
+      "o1_z108",
+      "o1_z111",
+      "o1_z113",
+      "o3_z304",
+      "o3_z308",
+      "o4_z401"
+     ]
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "A0",
+  "A1",
+  "A2"
+ ]
+}

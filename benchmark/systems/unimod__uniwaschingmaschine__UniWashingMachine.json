@@ -1,0 +1,799 @@
+{
+ "name": "uniwaschingmaschine/UniWashingMachine",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/uniwaschingmaschine/",
+  "file": "UniWashingMachine.unimod"
+ },
+ "automata": [
+  {
+   "id": "UniWashingMachine",
+   "name": "UniWashingMachine",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "WantInsertPlug",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "WantPowerOn",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "ActivWashing",
+     "nested": [
+      "ActivWashingMachine"
+     ]
+    }
+   ],
+   "events": [
+    {
+     "id": "e003",
+     "kind": "env"
+    },
+    {
+     "id": "e004",
+     "kind": "env"
+    },
+    {
+     "id": "e005",
+     "kind": "env"
+    },
+    {
+     "id": "e006",
+     "kind": "env"
+    },
+    {
+     "id": "e030",
+     "kind": "env"
+    },
+    {
+     "id": "e020",
+     "kind": "env"
+    },
+    {
+     "id": "e010",
+     "kind": "env"
+    },
+    {
+     "id": "e013",
+     "kind": "env"
+    },
+    {
+     "id": "e012",
+     "kind": "env"
+    },
+    {
+     "id": "e021",
+     "kind": "env"
+    },
+    {
+     "id": "e011",
+     "kind": "env"
+    },
+    {
+     "id": "e014",
+     "kind": "env"
+    },
+    {
+     "id": "e008",
+     "kind": "env"
+    },
+    {
+     "id": "e009",
+     "kind": "env"
+    },
+    {
+     "id": "e007",
+     "kind": "env"
+    },
+    {
+     "id": "e032",
+     "kind": "env"
+    },
+    {
+     "id": "e031",
+     "kind": "env"
+    },
+    {
+     "id": "CO01_z001",
+     "kind": "env"
+    },
+    {
+     "id": "CO01_z002",
+     "kind": "env"
+    },
+    {
+     "id": "CO01_z003",
+     "kind": "env"
+    },
+    {
+     "id": "CO01_z004",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e003",
+     "guard": [],
+     "outputs": [
+      "CO01_z001"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e004",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e005",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e006",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e030",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e020",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e010",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e013",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e012",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e021",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e011",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e014",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e008",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e009",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e007",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e032",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e031",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e004",
+     "guard": [],
+     "outputs": [
+      "CO01_z002"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e005",
+     "guard": [],
+     "outputs": [
+      "CO01_z003"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e003",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e006",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e030",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e020",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e010",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e013",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e012",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e021",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e011",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e014",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e008",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e009",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e007",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e032",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e031",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e004",
+     "guard": [],
+     "outputs": [
+      "CO01_z004",
+      "CO01_z002"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e006",
+     "guard": [],
+     "outputs": [
+      "CO01_z004"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ActivWashingMachine",
+   "name": "ActivWashingMachine",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "WantParamsChoosing",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "ProcessWarnMode",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "TimeChoosing",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "ModeChoosing",
+     "nested": []
+    },
+    {
+     "id": 4,
+     "name": "ExtractLinen",
+     "nested": []
+    },
+    {
+     "id": 5,
+     "name": "Washing",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e030",
+     "kind": "from",
+     "automaton": "UniWashingMachine"
+    },
+    {
+     "id": "e020",
+     "kind": "from",
+     "automaton": "UniWashingMachine"
+    },
+    {
+     "id": "e010",
+     "kind": "from",
+     "automaton": "UniWashingMachine"
+    },
+    {
+     "id": "e013",
+     "kind": "from",
+     "automaton": "UniWashingMachine"
+    },
+    {
+     "id": "e012",
+     "kind": "from",
+     "automaton": "UniWashingMachine"
+    },
+    {
+     "id": "e021",
+     "kind": "from",
+     "automaton": "UniWashingMachine"
+    },
+    {
+     "id": "e011",
+     "kind": "from",
+     "automaton": "UniWashingMachine"
+    },
+    {
+     "id": "e014",
+     "kind": "from",
+     "automaton": "UniWashingMachine"
+    },
+    {
+     "id": "e008",
+     "kind": "from",
+     "automaton": "UniWashingMachine"
+    },
+    {
+     "id": "e009",
+     "kind": "from",
+     "automaton": "UniWashingMachine"
+    },
+    {
+     "id": "e007",
+     "kind": "from",
+     "automaton": "UniWashingMachine"
+    },
+    {
+     "id": "e032",
+     "kind": "from",
+     "automaton": "UniWashingMachine"
+    },
+    {
+     "id": "e031",
+     "kind": "from",
+     "automaton": "UniWashingMachine"
+    },
+    {
+     "id": "CO02_x001",
+     "kind": "env"
+    },
+    {
+     "id": "!CO02_x001",
+     "kind": "env"
+    },
+    {
+     "id": "CO02_x002",
+     "kind": "env"
+    },
+    {
+     "id": "!CO02_x002",
+     "kind": "env"
+    },
+    {
+     "id": "CO02_x003",
+     "kind": "env"
+    },
+    {
+     "id": "!CO02_x003",
+     "kind": "env"
+    },
+    {
+     "id": "CO02_x004",
+     "kind": "env"
+    },
+    {
+     "id": "!CO02_x004",
+     "kind": "env"
+    },
+    {
+     "id": "CO04_x010",
+     "kind": "env"
+    },
+    {
+     "id": "!CO04_x010",
+     "kind": "env"
+    },
+    {
+     "id": "CO04_x011_gt_0",
+     "kind": "env"
+    },
+    {
+     "id": "!CO04_x011_gt_0",
+     "kind": "env"
+    },
+    {
+     "id": "CO02_z010",
+     "kind": "env"
+    },
+    {
+     "id": "CO02_z011",
+     "kind": "env"
+    },
+    {
+     "id": "CO02_z012",
+     "kind": "env"
+    },
+    {
+     "id": "CO02_z013",
+     "kind": "env"
+    },
+    {
+     "id": "CO02_z014",
+     "kind": "env"
+    },
+    {
+     "id": "CO02_z015",
+     "kind": "env"
+    },
+    {
+     "id": "CO02_z016",
+     "kind": "env"
+    },
+    {
+     "id": "CO02_z017",
+     "kind": "env"
+    },
+    {
+     "id": "CO02_z018",
+     "kind": "env"
+    },
+    {
+     "id": "CO02_z019",
+     "kind": "env"
+    },
+    {
+     "id": "CO02_z020",
+     "kind": "env"
+    },
+    {
+     "id": "CO03_z030",
+     "kind": "env"
+    },
+    {
+     "id": "CO03_z031",
+     "kind": "env"
+    },
+    {
+     "id": "CO04_z001",
+     "kind": "env"
+    },
+    {
+     "id": "CO04_z002",
+     "kind": "env"
+    },
+    {
+     "id": "CO04_z003",
+     "kind": "env"
+    },
+    {
+     "id": "CO04_z004",
+     "kind": "env"
+    },
+    {
+     "id": "CO04_z005",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e030",
+     "guard": [
+      "!CO04_x010"
+     ],
+     "outputs": [
+      "CO04_z003"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 5,
+     "event": "e030",
+     "guard": [
+      "CO04_x010"
+     ],
+     "outputs": [
+      "CO04_z001"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e020",
+     "guard": [],
+     "outputs": [
+      "CO03_z030"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 3,
+     "event": "e010",
+     "guard": [],
+     "outputs": [
+      "CO02_z010"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e013",
+     "guard": [],
+     "outputs": [
+      "CO02_z011",
+      "CO02_z012"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e012",
+     "guard": [],
+     "outputs": [
+      "CO02_z013"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e021",
+     "guard": [],
+     "outputs": [
+      "CO03_z031"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "e011",
+     "guard": [
+      "CO02_x001"
+     ],
+     "outputs": [
+      "CO02_z011"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "event": "e011",
+     "guard": [
+      "!CO02_x001",
+      "CO02_x003"
+     ],
+     "outputs": [
+      "CO02_z020"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "e011",
+     "guard": [
+      "!CO02_x001",
+      "CO02_x002",
+      "!CO02_x003"
+     ],
+     "outputs": [
+      "CO02_z018"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "e011",
+     "guard": [
+      "!CO02_x001",
+      "!CO02_x002",
+      "!CO02_x003",
+      "!CO02_x004"
+     ],
+     "outputs": [
+      "CO02_z019"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "e014",
+     "guard": [],
+     "outputs": [
+      "CO02_z014"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "e008",
+     "guard": [],
+     "outputs": [
+      "CO02_z016"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "e009",
+     "guard": [],
+     "outputs": [
+      "CO02_z017"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "e007",
+     "guard": [],
+     "outputs": [
+      "CO02_z015"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "e032",
+     "guard": [],
+     "outputs": [
+      "CO04_z005"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e031",
+     "guard": [
+      "!CO04_x011_gt_0"
+     ],
+     "outputs": [
+      "CO04_z002"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "event": "e031",
+     "guard": [
+      "CO04_x011_gt_0"
+     ],
+     "outputs": [
+      "CO04_z004"
+     ]
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "UniWashingMachine",
+  "ActivWashingMachine"
+ ]
+}

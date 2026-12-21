@@ -12,8 +12,9 @@ class StateAutomatons(
         automatons.flatMap { automaton -> automaton.id.map { id -> id to automaton } }.toMap()
 
 
+    // Keyed by identity: Automaton is a data class, and hashing it walks all its states and transitions.
     private val currentStateByAutomaton: MutableMap<Automaton, State> =
-        automatons.associateWith { it.startState }.toMutableMap()
+        java.util.IdentityHashMap<Automaton, State>().apply { automatons.forEach { put(it, it.startState) } }
 
     // Values of environment conditions (guards like x01) for the next step;
     // "!x01" is the negation of "x01". A condition without a value holds

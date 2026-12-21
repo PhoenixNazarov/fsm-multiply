@@ -68,18 +68,24 @@ fun orderConstraints(system: List<Automaton>): List<OrderConstraint> {
                 res += OrderConstraint(e.automationId, a.key(), true, "${e.automationId} адресует ${a.key()} событие ${e.id}")
         }
     }
-    // 3. guards between automata nested in the same state
+    // 3. reaction order of automata nested in the same state: on a common event of the parent the automaton
+    // listed earlier reacts first, and a guard of the one listed later sees its new state. In the product the
+    // automaton multiplied later reacts first, so the one listed earlier must be multiplied later. A guard on
+    // the state of a sibling needs nothing else: it sees the sibling's state as in the original system.
     for (p in system) for (s in p.states) {
         val siblings = s.nestedFsmIds.filter { it in ids }
-        for (y in siblings) {
-            val ya = system.first { it.key() == y }
-            ya.transitions.flatMap { it.inputIds }.distinct()
-                .mapNotNull { id -> ya.events.find { it.id == id } as? AutomationStateEventInput }
-                .filter { it.automationId in siblings && it.automationId != y }
-                .forEach {
-                    res += OrderConstraint(it.automationId, y, false,
-                        "гвард $y ссылается на состояние ${it.automationId}, вложенного в то же состояние «${s.name}» автомата ${p.key()}")
-                }
+        fun fromParent(x: String): Set<String> {
+            val xa = system.first { it.key() == x }
+            val reacts = xa.transitions.map { it.eventId }.toSet()
+            return xa.events.filterIsInstance<AutomationEventInput>()
+                .filter { it.automationId == p.key() && it.id in reacts }.map { it.id }.toSet()
+        }
+        for (i in siblings.indices) for (j in i + 1 until siblings.size) {
+            val common = fromParent(siblings[i]) intersect fromParent(siblings[j])
+            if (common.isNotEmpty())
+                res += OrderConstraint(siblings[j], siblings[i], false,
+                    "${siblings[i]} и ${siblings[j]} вложены в состояние «${s.name}» автомата ${p.key()} и реагируют на " +
+                        "общее событие ${common.sorted().joinToString()}: ${siblings[i]} реагирует раньше")
         }
     }
     return res.distinct()

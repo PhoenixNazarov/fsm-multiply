@@ -1,0 +1,552 @@
+{
+ "name": "tracklayer/Tracklayer",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/tracklayer/",
+  "file": "Tracklayer.unimod"
+ },
+ "automata": [
+  {
+   "id": "A1",
+   "name": "A1",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "1. Initialization",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "3. Pause",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "s2",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "2. Work",
+     "nested": [
+      "A2"
+     ]
+    }
+   ],
+   "events": [
+    {
+     "id": "e100",
+     "kind": "env"
+    },
+    {
+     "id": "e102",
+     "kind": "env"
+    },
+    {
+     "id": "e101",
+     "kind": "env"
+    },
+    {
+     "id": "e203",
+     "kind": "env"
+    },
+    {
+     "id": "e202",
+     "kind": "env"
+    },
+    {
+     "id": "e200",
+     "kind": "env"
+    },
+    {
+     "id": "e201",
+     "kind": "env"
+    },
+    {
+     "id": "e204",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z3",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z4",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e100",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 3,
+     "event": "e102",
+     "guard": [],
+     "outputs": [
+      "o2_z2",
+      "o2_z4"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e102",
+     "guard": [],
+     "outputs": [
+      "o2_z1",
+      "o2_z4"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e100",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "o2_z2",
+      "o2_z4"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "e102",
+     "guard": [],
+     "outputs": [
+      "o2_z1",
+      "o2_z4"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "o2_z3",
+      "o2_z4"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 2,
+     "event": "e100",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "start": 4,
+   "states": [
+    {
+     "id": 0,
+     "name": "2. Moving forward",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "7. Shutting down",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "3. Taking off old rails",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "6. Loading",
+     "nested": []
+    },
+    {
+     "id": 4,
+     "name": "1. Initialization",
+     "nested": []
+    },
+    {
+     "id": 5,
+     "name": "4. Putting new rails",
+     "nested": []
+    },
+    {
+     "id": 6,
+     "name": "5. Moving backward",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e203",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "e101",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "e202",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "e200",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "e102",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "e201",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "e204",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "o1_x1_gt_0",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x1_gt_0",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z3",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z4",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z5",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z6",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z4",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e203",
+     "guard": [],
+     "outputs": [
+      "o2_z4",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e202",
+     "guard": [],
+     "outputs": [
+      "o1_z2"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e200",
+     "guard": [],
+     "outputs": [
+      "o1_z4"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 4,
+     "event": "e102",
+     "guard": [],
+     "outputs": [
+      "o1_z6"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 5,
+     "event": "e201",
+     "guard": [],
+     "outputs": [
+      "o1_z3"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e203",
+     "guard": [],
+     "outputs": [
+      "o2_z4",
+      "o1_z2"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "o1_z2"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 4,
+     "event": "e102",
+     "guard": [],
+     "outputs": [
+      "o1_z6"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "o1_z4"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 4,
+     "event": "e102",
+     "guard": [],
+     "outputs": [
+      "o1_z6"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 5,
+     "event": "e203",
+     "guard": [],
+     "outputs": [
+      "o2_z4",
+      "o1_z3"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "e204",
+     "guard": [],
+     "outputs": [
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "e203",
+     "guard": [],
+     "outputs": [
+      "o2_z4",
+      "o1_z5"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "o1_z5"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "event": "e102",
+     "guard": [],
+     "outputs": [
+      "o1_z6"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "e203",
+     "guard": [
+      "o1_x1_gt_0"
+     ],
+     "outputs": [
+      "o2_z4",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 6,
+     "event": "e203",
+     "guard": [
+      "!o1_x1_gt_0"
+     ],
+     "outputs": [
+      "o2_z4",
+      "o1_z2"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "o1_z6"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "event": "e102",
+     "guard": [],
+     "outputs": [
+      "o1_z6",
+      "o1_z6"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 0,
+     "event": "e203",
+     "guard": [
+      "o1_x1_gt_0"
+     ],
+     "outputs": [
+      "o2_z4",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 6,
+     "event": "e203",
+     "guard": [
+      "!o1_x1_gt_0"
+     ],
+     "outputs": [
+      "o2_z4",
+      "o1_z2"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e102",
+     "guard": [],
+     "outputs": [
+      "o1_z6"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "o1_z3"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 3,
+     "event": "e202",
+     "guard": [],
+     "outputs": [
+      "o1_z5"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 4,
+     "event": "e102",
+     "guard": [],
+     "outputs": [
+      "o1_z6"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "event": "e203",
+     "guard": [],
+     "outputs": [
+      "o2_z4",
+      "o1_z2"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 6,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "o1_z2"
+     ]
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "A1",
+  "A2"
+ ]
+}

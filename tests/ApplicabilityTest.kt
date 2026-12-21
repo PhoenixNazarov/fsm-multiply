@@ -86,26 +86,54 @@ class ApplicabilityTest {
         assertThrows<InapplicableException> { multiplySystem(listOf(a, b), manual = true) }
     }
 
+    // X switches on every e; Y reads the state of X on the same e.
+    private fun toggler() = AutomatonBuilder("X", listOf("X"))
+        .automationEvent("e", "P")
+        .environmentEvent("zX")
+        .state(0, "X0").state(1, "X1")
+        .transition(0, 1, "e", enterEventsId = listOf("zX"))
+        .transition(1, 0, "e", enterEventsId = listOf("zX"))
+        .build()
+
+    private fun reader() = AutomatonBuilder("Y", listOf("Y"))
+        .automationEvent("e", "P")
+        .automationStateEvent("x=1", "X", "X in 1", 1)
+        .automationStateEvent("x!=1", "X", "X not in 1", 1, eq = false)
+        .environmentEvent("zY1").environmentEvent("zY0")
+        .state(0, "Y0")
+        .transition(0, 0, "e", listOf("x=1"), listOf("zY1"))
+        .transition(0, 0, "e", listOf("x!=1"), listOf("zY0"))
+        .build()
+
+    // X is listed before Y in the same state, so X reacts first and the guard of Y sees the new state of X.
+    // In the product the automaton multiplied later reacts first: X must enter after Y.
     @Test
-    fun `no suitable order - siblings refer to each other`() {
+    fun `sibling listed earlier is multiplied later`() {
         val p = AutomatonBuilder("P", listOf("P"))
+            .environmentEvent("e")
             .state(0, "S", nestedFsmIds = listOf("X", "Y"))
             .build()
-        val x = AutomatonBuilder("X", listOf("X"))
+        val system = listOf(p, toggler(), reader())
+        val r = checkApplicability(system)
+        assertEquals(listOf("P", "Y", "X"), r.order)
+        assertTrue(checkEquivalence(system, multiplySystem(system)))
+        assertFalse(checkEquivalence(system, multiplyChain(p, toggler(), reader())))
+    }
+
+    // The same two automata are listed in different orders in two states: no order fits both.
+    @Test
+    fun `no suitable order - siblings listed in different orders`() {
+        val p = AutomatonBuilder("P", listOf("P"))
             .environmentEvent("e")
-            .automationStateEvent("y=1", "Y", "Y in 1", 1)
-            .state(0, "X0").state(1, "X1")
-            .transition(0, 1, "e", listOf("y=1"))
+            .environmentEvent("f")
+            .state(0, "S", nestedFsmIds = listOf("X", "Y"))
+            .state(1, "T", nestedFsmIds = listOf("Y", "X"))
+            .transition(0, 1, "f").transition(1, 0, "f")
             .build()
-        val y = AutomatonBuilder("Y", listOf("Y"))
-            .environmentEvent("e")
-            .automationStateEvent("x=1", "X", "X in 1", 1)
-            .state(0, "Y0").state(1, "Y1")
-            .transition(0, 1, "e", listOf("x=1"))
-            .build()
-        val r = checkApplicability(listOf(p, x, y))
+        val system = listOf(p, toggler(), reader())
+        val r = checkApplicability(system)
         assertNull(r.order)
         assertFalse(r.manual)
-        assertThrows<InapplicableException> { multiplySystem(listOf(p, x, y), manual = true) }
+        assertThrows<InapplicableException> { multiplySystem(system, manual = true) }
     }
 }

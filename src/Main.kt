@@ -347,7 +347,6 @@ data class CalculateAutomaton(
                 try {
                     automaton.getEvent(it.eventId)
                 } catch (e: Exception) {
-                    println(it)
                     EnvironmentEventInput(it.eventId, "jfox")
                 }
             }

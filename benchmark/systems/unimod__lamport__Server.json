@@ -1,0 +1,107 @@
+{
+ "name": "lamport/Server",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/lamport/",
+  "file": "Server.unimod"
+ },
+ "automata": [
+  {
+   "id": "A0",
+   "name": "A0",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Manual control",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Timer control",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e1",
+     "kind": "env"
+    },
+    {
+     "id": "e2",
+     "kind": "env"
+    },
+    {
+     "id": "e3",
+     "kind": "env"
+    },
+    {
+     "id": "e101",
+     "kind": "env"
+    },
+    {
+     "id": "o0_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o0_z2",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e2",
+     "guard": [],
+     "outputs": [
+      "o0_z2"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e3",
+     "guard": [],
+     "outputs": [
+      "o0_z1"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e1",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e1",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e3",
+     "guard": [],
+     "outputs": [
+      "o0_z1"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "o0_z2"
+     ]
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "A0"
+ ]
+}

@@ -1,0 +1,762 @@
+{
+ "name": "bankomat/Model_Bankomat",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/bankomat/",
+  "file": "Model_Bankomat.unimod"
+ },
+ "automata": [
+  {
+   "id": "AClient",
+   "name": "AClient",
+   "start": 6,
+   "states": [
+    {
+     "id": 0,
+     "name": "12. Печать чека 2",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "13. Возврат карты",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "3. Авторизация",
+     "nested": [
+      "AServer"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "9. Запрос денег",
+     "nested": [
+      "AServer"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "11. Печатать чек",
+     "nested": []
+    },
+    {
+     "id": 5,
+     "name": "4. Главное меню",
+     "nested": []
+    },
+    {
+     "id": 6,
+     "name": "1. Вставьте карту",
+     "nested": []
+    },
+    {
+     "id": 7,
+     "name": "5. Запрос Баланса",
+     "nested": [
+      "AServer"
+     ]
+    },
+    {
+     "id": 8,
+     "name": "2. Ввод pin кода",
+     "nested": []
+    },
+    {
+     "id": 9,
+     "name": "7. Печать чека 1",
+     "nested": []
+    },
+    {
+     "id": 10,
+     "name": "8. Ввод суммы",
+     "nested": []
+    },
+    {
+     "id": 11,
+     "name": "s2",
+     "nested": []
+    },
+    {
+     "id": 12,
+     "name": "10. Выдача денег",
+     "nested": []
+    },
+    {
+     "id": 13,
+     "name": "6. Вывод на экран",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e22",
+     "kind": "env"
+    },
+    {
+     "id": "e23",
+     "kind": "env"
+    },
+    {
+     "id": "e15",
+     "kind": "env"
+    },
+    {
+     "id": "e9",
+     "kind": "env"
+    },
+    {
+     "id": "e8",
+     "kind": "env"
+    },
+    {
+     "id": "e24",
+     "kind": "env"
+    },
+    {
+     "id": "e3",
+     "kind": "env"
+    },
+    {
+     "id": "e21",
+     "kind": "env"
+    },
+    {
+     "id": "e13",
+     "kind": "env"
+    },
+    {
+     "id": "e4",
+     "kind": "env"
+    },
+    {
+     "id": "e2",
+     "kind": "env"
+    },
+    {
+     "id": "e14",
+     "kind": "env"
+    },
+    {
+     "id": "e10",
+     "kind": "env"
+    },
+    {
+     "id": "e7",
+     "kind": "env"
+    },
+    {
+     "id": "e0",
+     "kind": "env"
+    },
+    {
+     "id": "e11",
+     "kind": "env"
+    },
+    {
+     "id": "e6",
+     "kind": "env"
+    },
+    {
+     "id": "e12",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z0",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z10",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z11",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z12",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z13",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z4",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z6",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z7",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z8",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z3",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z5",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z9",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e8",
+     "guard": [],
+     "outputs": [
+      "o1_z13"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 6,
+     "event": "e7",
+     "guard": [],
+     "outputs": [
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 5,
+     "event": "e10",
+     "guard": [],
+     "outputs": [
+      "o1_z4"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e11",
+     "guard": [],
+     "outputs": [
+      "o1_z13"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 12,
+     "event": "e13",
+     "guard": [],
+     "outputs": [
+      "o1_z10"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "event": "e14",
+     "guard": [],
+     "outputs": [
+      "o1_z13"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "e3",
+     "guard": [],
+     "outputs": [
+      "o1_z12"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "e2",
+     "guard": [],
+     "outputs": [
+      "o1_z13"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 1,
+     "event": "e2",
+     "guard": [],
+     "outputs": [
+      "o1_z13"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 7,
+     "event": "e3",
+     "guard": [],
+     "outputs": [
+      "o2_z5"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 10,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o1_z8"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 11,
+     "event": "e0",
+     "guard": [],
+     "outputs": [
+      "o1_z0"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 8,
+     "event": "e6",
+     "guard": [],
+     "outputs": [
+      "o1_z2"
+     ]
+    },
+    {
+     "from": 7,
+     "to": 1,
+     "event": "e15",
+     "guard": [],
+     "outputs": [
+      "o1_z13"
+     ]
+    },
+    {
+     "from": 7,
+     "to": 13,
+     "event": "e12",
+     "guard": [],
+     "outputs": [
+      "o1_z6"
+     ]
+    },
+    {
+     "from": 8,
+     "to": 2,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o2_z3"
+     ]
+    },
+    {
+     "from": 8,
+     "to": 1,
+     "event": "e2",
+     "guard": [],
+     "outputs": [
+      "o1_z13"
+     ]
+    },
+    {
+     "from": 9,
+     "to": 1,
+     "event": "e8",
+     "guard": [],
+     "outputs": [
+      "o1_z13"
+     ]
+    },
+    {
+     "from": 10,
+     "to": 1,
+     "event": "e2",
+     "guard": [],
+     "outputs": [
+      "o1_z13"
+     ]
+    },
+    {
+     "from": 10,
+     "to": 3,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o2_z9"
+     ]
+    },
+    {
+     "from": 12,
+     "to": 4,
+     "event": "e9",
+     "guard": [],
+     "outputs": [
+      "o1_z11"
+     ]
+    },
+    {
+     "from": 13,
+     "to": 9,
+     "event": "e3",
+     "guard": [],
+     "outputs": [
+      "o1_z7"
+     ]
+    },
+    {
+     "from": 13,
+     "to": 1,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o1_z13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "AServer",
+   "name": "AServer",
+   "start": 1,
+   "states": [
+    {
+     "id": 0,
+     "name": "s2",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Чтение запроса",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "Ответ клиенту",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "Баланс",
+     "nested": []
+    },
+    {
+     "id": 4,
+     "name": "Авторизация",
+     "nested": []
+    },
+    {
+     "id": 5,
+     "name": "Снятие денег",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e22",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "e23",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "e21",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "e15",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "e9",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "e8",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "e24",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "e3",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "e13",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "e4",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "e2",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "e14",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "e10",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "e7",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "e0",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "e11",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "e6",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "e12",
+     "kind": "from",
+     "automaton": "AClient"
+    },
+    {
+     "id": "o3_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z3",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z4",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e22",
+     "guard": [],
+     "outputs": [
+      "o3_z2"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 5,
+     "event": "e23",
+     "guard": [],
+     "outputs": [
+      "o3_z3"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 4,
+     "event": "e21",
+     "guard": [],
+     "outputs": [
+      "o3_z1"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e22",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e23",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e15",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e9",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e8",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e24",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e3",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e21",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e13",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e4",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e2",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e14",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e10",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e7",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e0",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e11",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e6",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e12",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 3,
+     "to": 2,
+     "event": "e24",
+     "guard": [],
+     "outputs": [
+      "o3_z4"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 2,
+     "event": "e24",
+     "guard": [],
+     "outputs": [
+      "o3_z4"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 2,
+     "event": "e24",
+     "guard": [],
+     "outputs": [
+      "o3_z4"
+     ]
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "AClient",
+  "AServer"
+ ]
+}

@@ -1,0 +1,395 @@
+{
+ "name": "la_redada/CarModel2",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/la_redada/",
+  "file": "CarModel2.unimod"
+ },
+ "automata": [
+  {
+   "id": "A1",
+   "name": "A1",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "create new",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "crash",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "move to player",
+     "nested": [
+      "A2"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "leave bounds",
+     "nested": []
+    },
+    {
+     "id": 4,
+     "name": "do maneuver",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e1",
+     "kind": "env"
+    },
+    {
+     "id": "e3",
+     "kind": "env"
+    },
+    {
+     "id": "e5",
+     "kind": "env"
+    },
+    {
+     "id": "e101",
+     "kind": "env"
+    },
+    {
+     "id": "o1_x1",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_x2",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x2",
+     "kind": "env"
+    },
+    {
+     "id": "o1_x3",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x3",
+     "kind": "env"
+    },
+    {
+     "id": "o1_x4",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x4",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z3",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z4",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z5",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z6",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z7",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z9",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e1",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e3",
+     "guard": [],
+     "outputs": [
+      "o1_z7"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e5",
+     "guard": [],
+     "outputs": [
+      "o1_z6",
+      "o1_z4"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e101",
+     "guard": [
+      "o1_x3"
+     ],
+     "outputs": [
+      "o1_z6",
+      "o1_z4"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "event": "e101",
+     "guard": [
+      "o1_x2",
+      "!o1_x3"
+     ],
+     "outputs": [
+      "o1_z4",
+      "o1_z7"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 4,
+     "event": "e101",
+     "guard": [
+      "o1_x1",
+      "!o1_x2",
+      "!o1_x3"
+     ],
+     "outputs": [
+      "o1_z3",
+      "o1_z9",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 2,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "o1_z5"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "e101",
+     "guard": [
+      "o1_x3"
+     ],
+     "outputs": [
+      "o1_z6",
+      "o1_z4"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 2,
+     "event": "e101",
+     "guard": [
+      "!o1_x2",
+      "!o1_x3",
+      "o1_x4"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 4,
+     "to": 3,
+     "event": "e101",
+     "guard": [
+      "o1_x2",
+      "!o1_x3"
+     ],
+     "outputs": [
+      "o1_z4",
+      "o1_z7"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "event": "e101",
+     "guard": [
+      "!o1_x2",
+      "!o1_x3",
+      "!o1_x4"
+     ],
+     "outputs": [
+      "o1_z3",
+      "o1_z9",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "e5",
+     "guard": [],
+     "outputs": [
+      "o1_z6",
+      "o1_z4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "move to player",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "advance",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e101",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "o1_x1",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_x2",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x2",
+     "kind": "env"
+    },
+    {
+     "id": "o1_x3",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x3",
+     "kind": "env"
+    },
+    {
+     "id": "o1_x5",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x5",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z8",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e101",
+     "guard": [
+      "!o1_x1",
+      "!o1_x2",
+      "!o1_x3",
+      "!o1_x5"
+     ],
+     "outputs": [
+      "o1_z2",
+      "o1_z8",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e101",
+     "guard": [
+      "!o1_x1",
+      "!o1_x2",
+      "!o1_x3",
+      "o1_x5"
+     ],
+     "outputs": [
+      "o1_z8",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e101",
+     "guard": [
+      "!o1_x1",
+      "!o1_x2",
+      "!o1_x3",
+      "!o1_x5"
+     ],
+     "outputs": [
+      "o1_z2",
+      "o1_z8",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e101",
+     "guard": [
+      "!o1_x1",
+      "!o1_x2",
+      "!o1_x3",
+      "o1_x5"
+     ],
+     "outputs": [
+      "o1_z8",
+      "o1_z1"
+     ]
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "A1",
+  "A2"
+ ]
+}

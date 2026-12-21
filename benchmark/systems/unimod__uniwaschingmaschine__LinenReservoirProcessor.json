@@ -1,0 +1,372 @@
+{
+ "name": "uniwaschingmaschine/LinenReservoirProcessor",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/uniwaschingmaschine/",
+  "file": "LinenReservoirProcessor.unimod"
+ },
+ "automata": [
+  {
+   "id": "ReservoirMachine",
+   "name": "ReservoirMachine",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "WantReservoirOpen",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "LinenLoading",
+     "nested": [
+      "LinenLoadingMachine"
+     ]
+    }
+   ],
+   "events": [
+    {
+     "id": "e100",
+     "kind": "env"
+    },
+    {
+     "id": "e101",
+     "kind": "env"
+    },
+    {
+     "id": "e112",
+     "kind": "env"
+    },
+    {
+     "id": "e115",
+     "kind": "env"
+    },
+    {
+     "id": "e111",
+     "kind": "env"
+    },
+    {
+     "id": "e110",
+     "kind": "env"
+    },
+    {
+     "id": "e114",
+     "kind": "env"
+    },
+    {
+     "id": "e113",
+     "kind": "env"
+    },
+    {
+     "id": "CO10_z100",
+     "kind": "env"
+    },
+    {
+     "id": "CO10_z101",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e100",
+     "guard": [],
+     "outputs": [
+      "CO10_z100"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "CO10_z101"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LinenLoadingMachine",
+   "name": "LinenLoadingMachine",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "RoughLinenLoaded",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "MediumLinenLoaded",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "DelicatLinenLoaded",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e112",
+     "kind": "from",
+     "automaton": "ReservoirMachine"
+    },
+    {
+     "id": "e115",
+     "kind": "from",
+     "automaton": "ReservoirMachine"
+    },
+    {
+     "id": "e111",
+     "kind": "from",
+     "automaton": "ReservoirMachine"
+    },
+    {
+     "id": "e110",
+     "kind": "from",
+     "automaton": "ReservoirMachine"
+    },
+    {
+     "id": "e114",
+     "kind": "from",
+     "automaton": "ReservoirMachine"
+    },
+    {
+     "id": "e113",
+     "kind": "from",
+     "automaton": "ReservoirMachine"
+    },
+    {
+     "id": "CO11_x110_gt_1",
+     "kind": "env"
+    },
+    {
+     "id": "!CO11_x110_gt_1",
+     "kind": "env"
+    },
+    {
+     "id": "CO11_x111_gt_0",
+     "kind": "env"
+    },
+    {
+     "id": "!CO11_x111_gt_0",
+     "kind": "env"
+    },
+    {
+     "id": "CO11_x111_gt_1",
+     "kind": "env"
+    },
+    {
+     "id": "!CO11_x111_gt_1",
+     "kind": "env"
+    },
+    {
+     "id": "CO11_z100",
+     "kind": "env"
+    },
+    {
+     "id": "CO11_z101",
+     "kind": "env"
+    },
+    {
+     "id": "CO11_z102",
+     "kind": "env"
+    },
+    {
+     "id": "CO11_z103",
+     "kind": "env"
+    },
+    {
+     "id": "CO11_z104",
+     "kind": "env"
+    },
+    {
+     "id": "CO11_z105",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e112",
+     "guard": [],
+     "outputs": [
+      "CO11_z102"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e115",
+     "guard": [],
+     "outputs": [
+      "CO11_z105"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e111",
+     "guard": [],
+     "outputs": [
+      "CO11_z101"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e110",
+     "guard": [],
+     "outputs": [
+      "CO11_z100"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e114",
+     "guard": [
+      "!CO11_x111_gt_1"
+     ],
+     "outputs": [
+      "CO11_z104"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e114",
+     "guard": [
+      "CO11_x111_gt_1"
+     ],
+     "outputs": [
+      "CO11_z104"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e111",
+     "guard": [],
+     "outputs": [
+      "CO11_z101"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e115",
+     "guard": [],
+     "outputs": [
+      "CO11_z105"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e112",
+     "guard": [],
+     "outputs": [
+      "CO11_z102"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e110",
+     "guard": [],
+     "outputs": [
+      "CO11_z100"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e113",
+     "guard": [
+      "!CO11_x110_gt_1",
+      "!CO11_x111_gt_0"
+     ],
+     "outputs": [
+      "CO11_z103"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e113",
+     "guard": [
+      "!CO11_x110_gt_1",
+      "CO11_x111_gt_0"
+     ],
+     "outputs": [
+      "CO11_z103"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e113",
+     "guard": [
+      "CO11_x110_gt_1"
+     ],
+     "outputs": [
+      "CO11_z103"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e111",
+     "guard": [],
+     "outputs": [
+      "CO11_z101"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e112",
+     "guard": [],
+     "outputs": [
+      "CO11_z102"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e115",
+     "guard": [],
+     "outputs": [
+      "CO11_z105"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e114",
+     "guard": [],
+     "outputs": [
+      "CO11_z104"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e110",
+     "guard": [],
+     "outputs": [
+      "CO11_z100"
+     ]
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "ReservoirMachine",
+  "LinenLoadingMachine"
+ ]
+}

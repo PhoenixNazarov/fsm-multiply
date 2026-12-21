@@ -1,0 +1,793 @@
+{
+ "name": "Игровой автомат с джекпотом",
+ "source": {
+  "origin": "this repository (tests/)"
+ },
+ "automata": [
+  {
+   "id": "A0",
+   "name": "Игровая машина",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Ожидание",
+     "enter": ["z03", "z13", "z12", "e14"],
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Прием жетонов",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "Игра",
+     "enter": ["e0"],
+     "nested": ["A3", "A4", "A2"]
+    },
+    {
+     "id": 3,
+     "name": "Ошибка",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 4,
+     "name": "Выдача жетона",
+     "enter": [],
+     "nested": ["A4"]
+    }
+   ],
+   "events": [
+    {
+     "id": "e0",
+     "kind": "from",
+     "automaton": "A2",
+     "description": "Начало игры"
+    },
+    {
+     "id": "e11",
+     "kind": "from",
+     "automaton": "A1",
+     "description": "Опущен жетон"
+    },
+    {
+     "id": "e01",
+     "kind": "env",
+     "description": "Нажата кнопка «Игра»"
+    },
+    {
+     "id": "d02",
+     "kind": "env",
+     "description": "Нажата кнопка «Возврат»"
+    },
+    {
+     "id": "e03",
+     "kind": "env",
+     "description": "Нажата кнопка «Тех. сброс»"
+    },
+    {
+     "id": "e05",
+     "kind": "env",
+     "description": "Сработал таймер третьего барабана"
+    },
+    {
+     "id": "e06",
+     "kind": "env",
+     "description": "Выдан жетон из банка"
+    },
+    {
+     "id": "z02",
+     "kind": "env",
+     "description": "Закрыть монетоприемник"
+    },
+    {
+     "id": "z03",
+     "kind": "env",
+     "description": "Открыть монетоприемник"
+    },
+    {
+     "id": "z04",
+     "kind": "env",
+     "description": "Выдать жетон из банка"
+    },
+    {
+     "id": "z05",
+     "kind": "env",
+     "description": "Сбросить сумму выигрыша"
+    },
+    {
+     "id": "z12",
+     "kind": "env",
+     "description": "Обновить индикатор «Ставка»"
+    },
+    {
+     "id": "z13",
+     "kind": "env",
+     "description": "Сбросить ставку"
+    },
+    {
+     "id": "z15",
+     "kind": "env",
+     "description": "Обновить индикатор «Банк»"
+    },
+    {
+     "id": "z28",
+     "kind": "env",
+     "description": "Обновить индикатор «Выигрыш»"
+    },
+    {
+     "id": "x01",
+     "kind": "env",
+     "description": "Cумма выдачи выигрыша больше нуля"
+    },
+    {
+     "id": "x02",
+     "kind": "env",
+     "description": "В банке есть жетоны"
+    },
+    {
+     "id": "!x01",
+     "kind": "env",
+     "description": "Cумма выдачи выигрыша не больше нуля"
+    },
+    {
+     "id": "!x02",
+     "kind": "env",
+     "description": "В банке нет жетонов"
+    },
+    {
+     "id": "e02",
+     "kind": "from",
+     "automaton": "A1",
+     "description": "Нажата кнопка «Возврат»"
+    },
+    {
+     "id": "e12",
+     "kind": "from",
+     "automaton": "A1",
+     "description": "Необходимо перевести жетоны в банк"
+    },
+    {
+     "id": "e14",
+     "kind": "from",
+     "automaton": "A1",
+     "description": "Открыть монетоприемник"
+    },
+    {
+     "id": "e33",
+     "kind": "from",
+     "automaton": "A3",
+     "description": "Выплата жетонов завершена"
+    },
+    {
+     "id": "y1=1",
+     "kind": "state",
+     "automaton": "A1",
+     "state": 1,
+     "eq": true,
+     "description": "Жетон принят"
+    },
+    {
+     "id": "y1=2",
+     "kind": "state",
+     "automaton": "A1",
+     "state": 2,
+     "eq": true,
+     "description": "Жетон не распознан"
+    },
+    {
+     "id": "y1!=2",
+     "kind": "state",
+     "automaton": "A1",
+     "state": 2,
+     "eq": false,
+     "description": "y1!=2"
+    },
+    {
+     "id": "y2=0",
+     "kind": "state",
+     "automaton": "A2",
+     "state": 0,
+     "eq": true,
+     "description": "Барабаны прокручены"
+    },
+    {
+     "id": "y3=1",
+     "kind": "state",
+     "automaton": "A3",
+     "state": 1,
+     "eq": true,
+     "description": "A3 выплачивает джекпот"
+    },
+    {
+     "id": "y3!=1",
+     "kind": "state",
+     "automaton": "A3",
+     "state": 1,
+     "eq": false,
+     "description": "A3 не выплачивает джекпот"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e11",
+     "guard": ["y1=1"],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 3,
+     "event": "e11",
+     "guard": ["y1=2"],
+     "outputs": ["z02"]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "d02",
+     "guard": [],
+     "outputs": ["z02", "e02"]
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e01",
+     "guard": ["y1=1"],
+     "outputs": ["e12"]
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e11",
+     "guard": ["y1=2"],
+     "outputs": ["z02"]
+    },
+    {
+     "from": 2,
+     "to": 4,
+     "event": "e05",
+     "guard": ["y2=0", "x01", "x02"],
+     "outputs": ["z04"]
+    },
+    {
+     "from": 2,
+     "to": 4,
+     "event": "e05",
+     "guard": ["y2=0", "!x01", "y3=1"],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e05",
+     "guard": ["y2=0", "!x01", "y3!=1"],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "event": "e05",
+     "guard": ["y2=0", "x01", "!x02"],
+     "outputs": ["z28", "z15", "e33"]
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "e03",
+     "guard": ["y1!=2"],
+     "outputs": ["z05", "z28", "z15"]
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "d02",
+     "guard": ["y1=2"],
+     "outputs": ["e02"]
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "event": "e06",
+     "guard": ["x01", "x02"],
+     "outputs": ["z04", "z28", "z15"]
+    },
+    {
+     "from": 4,
+     "to": 3,
+     "event": "e06",
+     "guard": ["x01", "!x02"],
+     "outputs": ["z28", "z15", "e33"]
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "e06",
+     "guard": ["!x01"],
+     "outputs": ["z28", "z15", "e33"]
+    }
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "Монетоприемник",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Монетоприемник пуст",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "Монетоприемник закрыт",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Жетон принят",
+     "enter": ["e11"],
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "Жетон не распознан",
+     "enter": ["e11"],
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e02",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Нажата кнопка «Возврат»"
+    },
+    {
+     "id": "e14",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Открыть монетоприемник"
+    },
+    {
+     "id": "e11",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Опущен жетон"
+    },
+    {
+     "id": "e12",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Необходимо перевести жетоны в банк"
+    },
+    {
+     "id": "y3!=1",
+     "kind": "state",
+     "automaton": "A3",
+     "state": 1,
+     "eq": false,
+     "description": "A3 не в состоянии Выплата джекпота"
+    },
+    {
+     "id": "e10",
+     "kind": "env",
+     "description": "Опущен жетон"
+    },
+    {
+     "id": "z02",
+     "kind": "env",
+     "description": "Закрыть монетоприемник"
+    },
+    {
+     "id": "z12",
+     "kind": "env",
+     "description": "Обновить индикатор «Ставка»"
+    },
+    {
+     "id": "z16",
+     "kind": "env",
+     "description": "Поместить жетоны в банк"
+    },
+    {
+     "id": "z14",
+     "kind": "env",
+     "description": "Вернуть деньги"
+    },
+    {
+     "id": "z15",
+     "kind": "env",
+     "description": "Обновить индикатор «Банк»"
+    },
+    {
+     "id": "x11",
+     "kind": "env",
+     "description": "Жетон подлинный"
+    },
+    {
+     "id": "!x11",
+     "kind": "env",
+     "description": "Жетон не подлинный"
+    },
+    {
+     "id": "z30",
+     "kind": "env",
+     "description": "Увеличить сумму джекпота"
+    },
+    {
+     "id": "z31",
+     "kind": "env",
+     "description": "Обновить индикатор «Джекпот»"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e10",
+     "guard": ["x11", "y3!=1"],
+     "outputs": ["z12", "z30", "z31"]
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e10",
+     "guard": ["!x11", "y3!=1"],
+     "outputs": ["z12"]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e10",
+     "guard": ["x11", "y3!=1"],
+     "outputs": ["z12", "z30", "z31"]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e02",
+     "guard": [],
+     "outputs": ["z14"]
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e12",
+     "guard": [],
+     "outputs": ["z02", "z16", "z15"]
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e10",
+     "guard": ["!x11", "y3!=1"],
+     "outputs": ["z12"]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e02",
+     "guard": [],
+     "outputs": ["z14"]
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "e14",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "Игровые барабаны",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Барабаны остановлены",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Барабаны запущены",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "Первый барабан остановлен",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "Второй барабан остановлен",
+     "enter": [],
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "z20",
+     "kind": "env",
+     "description": "Запустить барабаны"
+    },
+    {
+     "id": "z21",
+     "kind": "env",
+     "description": "Запустить таймер первого барабана"
+    },
+    {
+     "id": "z23",
+     "kind": "env",
+     "description": "Запустить таймер второго барабана"
+    },
+    {
+     "id": "z25",
+     "kind": "env",
+     "description": "Запустить таймер третьего барабана"
+    },
+    {
+     "id": "z27",
+     "kind": "env",
+     "description": "Установить сумму выигрыша"
+    },
+    {
+     "id": "z28",
+     "kind": "env",
+     "description": "Обновить индикатор «Выигрыш»"
+    },
+    {
+     "id": "e0",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Начало игры"
+    },
+    {
+     "id": "e01",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Нажата кнопка «Игра»"
+    },
+    {
+     "id": "e05",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Сработал таймер третьего барабана"
+    },
+    {
+     "id": "e23",
+     "kind": "env",
+     "description": "Сработал таймер второго барабана"
+    },
+    {
+     "id": "e22",
+     "kind": "env",
+     "description": "Сработал таймер первого барабана"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e0",
+     "guard": [],
+     "outputs": ["z20"]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e01",
+     "guard": [],
+     "outputs": ["z21"]
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e22",
+     "guard": [],
+     "outputs": ["z23"]
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "event": "e23",
+     "guard": [],
+     "outputs": ["z25"]
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "e05",
+     "guard": [],
+     "outputs": ["z27", "z28"]
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "name": "Джекпот-счётчик",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Накопление",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Выплата джекпота",
+     "enter": [],
+     "nested": ["A4"]
+    }
+   ],
+   "events": [
+    {
+     "id": "e05",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Сработал таймер третьего барабана"
+    },
+    {
+     "id": "y2=3",
+     "kind": "state",
+     "automaton": "A2",
+     "state": 3,
+     "eq": true,
+     "description": "Второй барабан остановлен"
+    },
+    {
+     "id": "e33",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Выплата жетонов завершена"
+    },
+    {
+     "id": "z30",
+     "kind": "env",
+     "description": "Увеличить сумму джекпота"
+    },
+    {
+     "id": "z31",
+     "kind": "env",
+     "description": "Обновить индикатор «Джекпот»"
+    },
+    {
+     "id": "z32",
+     "kind": "env",
+     "description": "Обнулить джекпот"
+    },
+    {
+     "id": "x30",
+     "kind": "env",
+     "description": "Случайная проверка джекпот-комбинации (специальный рандомайзер)"
+    },
+    {
+     "id": "!x30",
+     "kind": "env",
+     "description": "Случайная проверка джекпот-комбинации не прошла"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e05",
+     "guard": ["y2=3", "x30"],
+     "outputs": ["z31"]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e05",
+     "guard": ["y2=3", "!x30"],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e33",
+     "guard": [],
+     "outputs": ["z32", "z31"]
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "name": "Звуки",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Ожидание",
+     "enter": [],
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e01",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Нажата кнопка «Игра»"
+    },
+    {
+     "id": "e06",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Выдан жетон из банка"
+    },
+    {
+     "id": "e33",
+     "kind": "from",
+     "automaton": "A3",
+     "description": "Выплата жетонов завершена"
+    },
+    {
+     "id": "y0=2",
+     "kind": "state",
+     "automaton": "A0",
+     "state": 2,
+     "eq": true,
+     "description": "Игра"
+    },
+    {
+     "id": "y0=4",
+     "kind": "state",
+     "automaton": "A0",
+     "state": 4,
+     "eq": true,
+     "description": "Выдача жетона"
+    },
+    {
+     "id": "z41",
+     "kind": "env",
+     "description": "Проиграть звук начала вращения барабанов"
+    },
+    {
+     "id": "z40",
+     "kind": "env",
+     "description": "Проиграть звук выдачи жетона"
+    },
+    {
+     "id": "z42",
+     "kind": "env",
+     "description": "Проиграть туш джекпота"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e01",
+     "guard": ["y0=2"],
+     "outputs": ["z41"]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e06",
+     "guard": ["y0=4"],
+     "outputs": ["z40"]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e33",
+     "guard": [],
+     "outputs": ["z42"]
+    }
+   ]
+  }
+ ]
+}

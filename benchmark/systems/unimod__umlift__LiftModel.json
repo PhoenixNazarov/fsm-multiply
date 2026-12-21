@@ -1,0 +1,273 @@
+{
+ "name": "umlift/LiftModel",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/umlift/",
+  "file": "LiftModel.unimod"
+ },
+ "automata": [
+  {
+   "id": "liftAutomat",
+   "name": "liftAutomat",
+   "start": 3,
+   "states": [
+    {
+     "id": 0,
+     "name": "Сломался по пути вверх",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Движение вверх",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "Посадка пассажиров 1",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "Выбор направления",
+     "nested": []
+    },
+    {
+     "id": 4,
+     "name": "Движение вниз",
+     "nested": []
+    },
+    {
+     "id": 5,
+     "name": "Посадка пассажиров 2",
+     "nested": []
+    },
+    {
+     "id": 6,
+     "name": "FinalState",
+     "nested": []
+    },
+    {
+     "id": 7,
+     "name": "Сломался по пути вниз",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "HasBeenRepaired",
+     "kind": "env"
+    },
+    {
+     "id": "HasBroken",
+     "kind": "env"
+    },
+    {
+     "id": "OpenTheDoors",
+     "kind": "env"
+    },
+    {
+     "id": "QueueIsEmpty",
+     "kind": "env"
+    },
+    {
+     "id": "CloseTheDoors",
+     "kind": "env"
+    },
+    {
+     "id": "GoUp",
+     "kind": "env"
+    },
+    {
+     "id": "NewTaskAdded",
+     "kind": "env"
+    },
+    {
+     "id": "GoDown",
+     "kind": "env"
+    },
+    {
+     "id": "Exit",
+     "kind": "env"
+    },
+    {
+     "id": "oForm_closeForm",
+     "kind": "env"
+    },
+    {
+     "id": "oForm_showBreakageMsg",
+     "kind": "env"
+    },
+    {
+     "id": "oForm_updateButtons",
+     "kind": "env"
+    },
+    {
+     "id": "oLift_changeDirection",
+     "kind": "env"
+    },
+    {
+     "id": "oLift_chooseDirection",
+     "kind": "env"
+    },
+    {
+     "id": "oLift_closeTheDoors",
+     "kind": "env"
+    },
+    {
+     "id": "oLift_goDown",
+     "kind": "env"
+    },
+    {
+     "id": "oLift_goUp",
+     "kind": "env"
+    },
+    {
+     "id": "oLift_openTheDoors",
+     "kind": "env"
+    },
+    {
+     "id": "oLift_waitOpened",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 1,
+     "event": "HasBeenRepaired",
+     "guard": [],
+     "outputs": [
+      "oLift_goUp"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "HasBroken",
+     "guard": [],
+     "outputs": [
+      "oForm_showBreakageMsg"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "OpenTheDoors",
+     "guard": [],
+     "outputs": [
+      "oForm_updateButtons",
+      "oLift_openTheDoors",
+      "oLift_waitOpened"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "QueueIsEmpty",
+     "guard": [],
+     "outputs": [
+      "oLift_changeDirection",
+      "oLift_chooseDirection"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "CloseTheDoors",
+     "guard": [],
+     "outputs": [
+      "oLift_closeTheDoors",
+      "oLift_goUp"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "event": "GoUp",
+     "guard": [],
+     "outputs": [
+      "oLift_goUp"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "NewTaskAdded",
+     "guard": [],
+     "outputs": [
+      "oLift_chooseDirection"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "event": "GoDown",
+     "guard": [],
+     "outputs": [
+      "oLift_goDown"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "event": "Exit",
+     "guard": [],
+     "outputs": [
+      "oForm_closeForm"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 3,
+     "event": "QueueIsEmpty",
+     "guard": [],
+     "outputs": [
+      "oLift_changeDirection",
+      "oLift_chooseDirection"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "event": "OpenTheDoors",
+     "guard": [],
+     "outputs": [
+      "oForm_updateButtons",
+      "oLift_openTheDoors",
+      "oLift_waitOpened"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 7,
+     "event": "HasBroken",
+     "guard": [],
+     "outputs": [
+      "oForm_showBreakageMsg"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "CloseTheDoors",
+     "guard": [],
+     "outputs": [
+      "oLift_closeTheDoors",
+      "oLift_goDown"
+     ]
+    },
+    {
+     "from": 7,
+     "to": 4,
+     "event": "HasBeenRepaired",
+     "guard": [],
+     "outputs": [
+      "oLift_goDown"
+     ]
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "liftAutomat"
+ ]
+}

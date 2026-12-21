@@ -1,0 +1,450 @@
+{
+ "name": "plates/Core",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/plates/",
+  "file": "Core.unimod"
+ },
+ "automata": [
+  {
+   "id": "A1",
+   "name": "A1",
+   "start": 2,
+   "states": [
+    {
+     "id": 0,
+     "name": "3. The game is paused",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "2. The game continues",
+     "nested": [
+      "A2"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "1. The game isn't started or is finished",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "s2",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e3",
+     "kind": "env"
+    },
+    {
+     "id": "e1",
+     "kind": "env"
+    },
+    {
+     "id": "e4",
+     "kind": "env"
+    },
+    {
+     "id": "e101",
+     "kind": "env"
+    },
+    {
+     "id": "e2",
+     "kind": "env"
+    },
+    {
+     "id": "e400",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z10",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z12",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z310",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z311",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z320",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z321",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z322",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z323",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z330",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z331",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z340",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z341",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z1",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e3",
+     "guard": [],
+     "outputs": [
+      "o1_z311",
+      "o1_z320",
+      "o1_z322",
+      "o1_z330",
+      "o1_z341"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e2",
+     "guard": [],
+     "outputs": [
+      "o1_z310",
+      "o1_z321",
+      "o1_z322",
+      "o1_z331",
+      "o1_z340"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 3,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o1_z10"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e3",
+     "guard": [],
+     "outputs": [
+      "o1_z311",
+      "o1_z320",
+      "o1_z322",
+      "o1_z330",
+      "o1_z341"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e2",
+     "guard": [],
+     "outputs": [
+      "o1_z310",
+      "o1_z321",
+      "o1_z323",
+      "o1_z331"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o1_z10"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e1",
+     "guard": [],
+     "outputs": [
+      "o2_z1",
+      "o1_z12",
+      "o1_z310",
+      "o1_z321",
+      "o1_z322",
+      "o1_z331",
+      "o1_z340"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o1_z10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "start": 1,
+   "states": [
+    {
+     "id": 0,
+     "name": "3. Game continues",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "1. Game isn't started",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "2. Call Managers",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "4. Display game result",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e101",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "e400",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "e3",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "e1",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "e4",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "e2",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "o2_x1_gt_0",
+     "kind": "env"
+    },
+    {
+     "id": "!o2_x1_gt_0",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z12",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z4",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z01",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z02",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z04",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z05",
+     "kind": "env"
+    },
+    {
+     "id": "om1_z1",
+     "kind": "env"
+    },
+    {
+     "id": "om1_z2",
+     "kind": "env"
+    },
+    {
+     "id": "om2_z1",
+     "kind": "env"
+    },
+    {
+     "id": "om2_z2",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e101",
+     "guard": [
+      "o2_x1_gt_0"
+     ],
+     "outputs": [
+      "om1_z2",
+      "om2_z2"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 3,
+     "event": "e101",
+     "guard": [
+      "!o2_x1_gt_0"
+     ],
+     "outputs": [
+      "o1_z4"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e400",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "om1_z1",
+      "om2_z1",
+      "om1_z2",
+      "om2_z2"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e400",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e3",
+     "guard": [],
+     "outputs": [
+      "o2_z01",
+      "o2_z02",
+      "o2_z01",
+      "o2_z04",
+      "o2_z05",
+      "o1_z12"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e1",
+     "guard": [],
+     "outputs": [
+      "o2_z01",
+      "o2_z02",
+      "o2_z01",
+      "o2_z04",
+      "o2_z05",
+      "o1_z12"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o2_z01",
+      "o2_z02",
+      "o2_z01",
+      "o2_z04",
+      "o2_z05",
+      "o1_z12"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "o2_z01",
+      "o2_z02",
+      "o2_z01",
+      "o2_z04",
+      "o2_z05",
+      "o1_z12"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e2",
+     "guard": [],
+     "outputs": [
+      "o2_z01",
+      "o2_z02",
+      "o2_z01",
+      "o2_z04",
+      "o2_z05",
+      "o1_z12"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "event": "e400",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "A1",
+  "A2"
+ ]
+}

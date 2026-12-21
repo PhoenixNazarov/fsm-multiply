@@ -1,0 +1,1085 @@
+{
+ "name": "plates/FlyingPlate",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/plates/",
+  "file": "FlyingPlate.unimod",
+  "note": "model is incomplete: nested machines AC, AG1, AG2 are missing in the archive and were dropped"
+ },
+ "automata": [
+  {
+   "id": "AFP",
+   "name": "AFP",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Alive",
+     "nested": [
+      "AL",
+      "AR"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "Landed succesfully",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "Crashed",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e2",
+     "kind": "env"
+    },
+    {
+     "id": "e31",
+     "kind": "env"
+    },
+    {
+     "id": "e5",
+     "kind": "env"
+    },
+    {
+     "id": "e10",
+     "kind": "env"
+    },
+    {
+     "id": "e4",
+     "kind": "env"
+    },
+    {
+     "id": "e43",
+     "kind": "env"
+    },
+    {
+     "id": "e6",
+     "kind": "env"
+    },
+    {
+     "id": "e101",
+     "kind": "env"
+    },
+    {
+     "id": "e41",
+     "kind": "env"
+    },
+    {
+     "id": "e7",
+     "kind": "env"
+    },
+    {
+     "id": "e42",
+     "kind": "env"
+    },
+    {
+     "id": "e3",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e41",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e42",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  },
+  {
+   "id": "AL",
+   "name": "AL",
+   "start": 1,
+   "states": [
+    {
+     "id": 0,
+     "name": "Second in the group",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Ready",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "Going alone",
+     "nested": [
+      "A1",
+      "A3"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "First in the group",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e31",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e2",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e5",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e10",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e4",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e43",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e6",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e101",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e41",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e7",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e42",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e3",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "o1_x21",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x21",
+     "kind": "env"
+    },
+    {
+     "id": "o1_x22",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x22",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e31",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e2",
+     "guard": [
+      "!o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e2",
+     "guard": [
+      "o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e2",
+     "guard": [
+      "!o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e31",
+     "guard": [
+      "!o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e31",
+     "guard": [
+      "o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e31",
+     "guard": [
+      "!o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e5",
+     "guard": [
+      "!o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e5",
+     "guard": [
+      "o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e5",
+     "guard": [
+      "!o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e10",
+     "guard": [
+      "!o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e10",
+     "guard": [
+      "o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e10",
+     "guard": [
+      "!o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e4",
+     "guard": [
+      "!o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e4",
+     "guard": [
+      "o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e4",
+     "guard": [
+      "!o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e43",
+     "guard": [
+      "!o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e43",
+     "guard": [
+      "o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e43",
+     "guard": [
+      "!o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e6",
+     "guard": [
+      "!o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e6",
+     "guard": [
+      "o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e6",
+     "guard": [
+      "!o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e101",
+     "guard": [
+      "!o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e101",
+     "guard": [
+      "o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e101",
+     "guard": [
+      "!o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e41",
+     "guard": [
+      "!o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e41",
+     "guard": [
+      "o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e41",
+     "guard": [
+      "!o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e7",
+     "guard": [
+      "!o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e7",
+     "guard": [
+      "o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e7",
+     "guard": [
+      "!o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e42",
+     "guard": [
+      "!o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e42",
+     "guard": [
+      "o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e42",
+     "guard": [
+      "!o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e3",
+     "guard": [
+      "!o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e3",
+     "guard": [
+      "o1_x21",
+      "o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e3",
+     "guard": [
+      "!o1_x22"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 3,
+     "to": 2,
+     "event": "e31",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  },
+  {
+   "id": "AR",
+   "name": "AR",
+   "start": 1,
+   "states": [
+    {
+     "id": 0,
+     "name": "Radar doesn't work",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Radar works",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e2",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e31",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e5",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e10",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e4",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e43",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e6",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e101",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e41",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e7",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e42",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "e3",
+     "kind": "from",
+     "automaton": "AFP"
+    },
+    {
+     "id": "o1_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z101",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e2",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e31",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e5",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e10",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e4",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e43",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e6",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e101",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e41",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e7",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e42",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e3",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e43",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e101",
+     "guard": [],
+     "outputs": [
+      "o1_z101",
+      "o1_z1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "start": 2,
+   "states": [
+    {
+     "id": 0,
+     "name": "Right wall is near",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Left wall is near",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "No wall is near",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e10",
+     "kind": "from",
+     "automaton": "AL"
+    },
+    {
+     "id": "e4",
+     "kind": "from",
+     "automaton": "AL"
+    },
+    {
+     "id": "e5",
+     "kind": "from",
+     "automaton": "AL"
+    },
+    {
+     "id": "e2",
+     "kind": "from",
+     "automaton": "AL"
+    },
+    {
+     "id": "e3",
+     "kind": "from",
+     "automaton": "AL"
+    },
+    {
+     "id": "o1_x2_ge_0",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x2_ge_0",
+     "kind": "env"
+    },
+    {
+     "id": "o1_x2_gt_0",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x2_gt_0",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z10",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z11",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z14",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z3",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e10",
+     "guard": [],
+     "outputs": [
+      "o1_z10",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o1_z10",
+      "o1_z11"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e5",
+     "guard": [],
+     "outputs": [
+      "o1_z3",
+      "o1_z14"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o1_z2",
+      "o1_z14"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e10",
+     "guard": [],
+     "outputs": [
+      "o1_z10",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e5",
+     "guard": [],
+     "outputs": [
+      "o1_z10",
+      "o1_z11"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e2",
+     "guard": [
+      "o1_x2_gt_0"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e2",
+     "guard": [
+      "!o1_x2_gt_0"
+     ],
+     "outputs": [
+      "o1_z2",
+      "o1_z2",
+      "o1_z11"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e5",
+     "guard": [],
+     "outputs": [
+      "o1_z3",
+      "o1_z14"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o1_z2",
+      "o1_z14"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e10",
+     "guard": [],
+     "outputs": [
+      "o1_z10",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e3",
+     "guard": [
+      "o1_x2_ge_0"
+     ],
+     "outputs": [
+      "o1_z3",
+      "o1_z3",
+      "o1_z11"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e3",
+     "guard": [
+      "!o1_x2_ge_0"
+     ],
+     "outputs": []
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "name": "A3",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Watching",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e6",
+     "kind": "from",
+     "automaton": "AL"
+    },
+    {
+     "id": "e101",
+     "kind": "from",
+     "automaton": "AL"
+    },
+    {
+     "id": "e7",
+     "kind": "from",
+     "automaton": "AL"
+    },
+    {
+     "id": "o1_x3_ge_2000",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x3_ge_2000",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z11",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z12",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z2",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e6",
+     "guard": [],
+     "outputs": [
+      "o1_z2",
+      "o1_z11"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e101",
+     "guard": [
+      "!o1_x3_ge_2000"
+     ],
+     "outputs": [
+      "o1_z12"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e101",
+     "guard": [
+      "o1_x3_ge_2000"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e7",
+     "guard": [],
+     "outputs": [
+      "o1_z11"
+     ]
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "AFP",
+  "AL",
+  "AR",
+  "A1",
+  "A3"
+ ]
+}

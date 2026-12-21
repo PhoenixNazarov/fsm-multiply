@@ -1,0 +1,299 @@
+{
+ "name": "evolution/BugModel",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/evolution/",
+  "file": "BugModel.unimod"
+ },
+ "automata": [
+  {
+   "id": "A1",
+   "name": "A1",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Waiting action",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Do not eat",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "Moving",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "Decision about eating",
+     "nested": []
+    },
+    {
+     "id": 4,
+     "name": "Dying",
+     "nested": []
+    },
+    {
+     "id": 5,
+     "name": "s2",
+     "nested": []
+    },
+    {
+     "id": 6,
+     "name": "Eating",
+     "nested": []
+    },
+    {
+     "id": 7,
+     "name": "Division",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e1",
+     "kind": "env"
+    },
+    {
+     "id": "e401",
+     "kind": "env"
+    },
+    {
+     "id": "e5",
+     "kind": "env"
+    },
+    {
+     "id": "e400",
+     "kind": "env"
+    },
+    {
+     "id": "e201",
+     "kind": "env"
+    },
+    {
+     "id": "e200",
+     "kind": "env"
+    },
+    {
+     "id": "e301",
+     "kind": "env"
+    },
+    {
+     "id": "e300",
+     "kind": "env"
+    },
+    {
+     "id": "o1_x1_ge_50",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x1_ge_50",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z3",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z4",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z5",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z6",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z7",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z8",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e1",
+     "guard": [],
+     "outputs": [
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e401",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 4,
+     "event": "e5",
+     "guard": [],
+     "outputs": [
+      "o1_z6"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 7,
+     "event": "e400",
+     "guard": [],
+     "outputs": [
+      "o1_z4"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e201",
+     "guard": [],
+     "outputs": [
+      "o1_z5"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "event": "e200",
+     "guard": [],
+     "outputs": [
+      "o1_z2"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "event": "e301",
+     "guard": [],
+     "outputs": [
+      "o1_z5"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "event": "e300",
+     "guard": [],
+     "outputs": [
+      "o1_z3"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "event": "e1",
+     "guard": [
+      "!o1_x1_ge_50"
+     ],
+     "outputs": [
+      "o1_z8"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "event": "e1",
+     "guard": [
+      "o1_x1_ge_50"
+     ],
+     "outputs": [
+      "o1_z7"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 0,
+     "event": "e401",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 6,
+     "to": 7,
+     "event": "e400",
+     "guard": [],
+     "outputs": [
+      "o1_z4"
+     ]
+    },
+    {
+     "from": 7,
+     "to": 0,
+     "event": "e1",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 7,
+     "to": 0,
+     "event": "e401",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 7,
+     "to": 0,
+     "event": "e5",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 7,
+     "to": 0,
+     "event": "e400",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 7,
+     "to": 0,
+     "event": "e201",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 7,
+     "to": 0,
+     "event": "e200",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 7,
+     "to": 0,
+     "event": "e301",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 7,
+     "to": 0,
+     "event": "e300",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "A1"
+ ]
+}
