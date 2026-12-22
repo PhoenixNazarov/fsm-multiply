@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="757.39px" height="300px" viewBox="0 0 757.39 300">
+<rect x="0" y="0" width="757.39" height="300" fill="#ffffff"/>
+<g fill="#000000">
+<rect x="345.55" y="6" width="101.94" height="2"/>
+<rect x="345.55" y="292" width="101.94" height="2"/>
+<rect x="345.55" y="6" width="2" height="288"/>
+<rect x="445.48" y="6" width="2" height="288"/>
+<rect x="345.55" y="28" width="101.94" height="2"/>
+<rect x="6" y="30" width="70.27" height="2"/>
+<rect x="6" y="76" width="70.27" height="2"/>
+<rect x="6" y="30" width="2" height="48"/>
+<rect x="74.27" y="30" width="2" height="48"/>
+<rect x="76.27" y="30" width="269.28" height="2"/>
+<rect x="76.27" y="52" width="269.28" height="2"/>
+<rect x="76.27" y="76" width="269.28" height="2"/>
+<rect x="6" y="102" width="70.27" height="2"/>
+<rect x="6" y="172" width="70.27" height="2"/>
+<rect x="6" y="102" width="2" height="72"/>
+<rect x="74.27" y="102" width="2" height="72"/>
+<rect x="76.27" y="102" width="269.28" height="2"/>
+<rect x="76.27" y="124" width="269.28" height="2"/>
+<rect x="76.27" y="148" width="269.28" height="2"/>
+<rect x="76.27" y="172" width="269.28" height="2"/>
+<rect x="6" y="198" width="70.27" height="2"/>
+<rect x="6" y="220" width="70.27" height="2"/>
+<rect x="6" y="198" width="2" height="24"/>
+<rect x="74.27" y="198" width="2" height="24"/>
+<rect x="76.27" y="198" width="269.28" height="2"/>
+<rect x="76.27" y="220" width="269.28" height="2"/>
+<rect x="681.12" y="30" width="70.27" height="2"/>
+<rect x="681.12" y="196" width="70.27" height="2"/>
+<rect x="681.12" y="30" width="2" height="168"/>
+<rect x="749.39" y="30" width="2" height="168"/>
+<rect x="447.48" y="30" width="233.64" height="2"/>
+<rect x="447.48" y="52" width="233.64" height="2"/>
+<rect x="447.48" y="76" width="233.64" height="2"/>
+<rect x="447.48" y="100" width="233.64" height="2"/>
+<rect x="447.48" y="124" width="233.64" height="2"/>
+<rect x="447.48" y="148" width="233.64" height="2"/>
+<rect x="447.48" y="172" width="233.64" height="2"/>
+<rect x="447.48" y="196" width="233.64" height="2"/>
+<rect x="681.12" y="222" width="70.27" height="2"/>
+<rect x="681.12" y="292" width="70.27" height="2"/>
+<rect x="681.12" y="222" width="2" height="72"/>
+<rect x="749.39" y="222" width="2" height="72"/>
+<rect x="447.48" y="222" width="233.64" height="2"/>
+<rect x="447.48" y="244" width="233.64" height="2"/>
+<rect x="447.48" y="268" width="233.64" height="2"/>
+<rect x="447.48" y="292" width="233.64" height="2"/>
+</g>
+<g font-family="&#x27;Times New Roman&#x27;, &#x27;Liberation Serif&#x27;, serif" font-size="15" fill="#000000">
+<text x="387.34" y="16.5" dominant-baseline="central">A1</text>
+<text x="22" y="53.5" dominant-baseline="central">Среда</text>
+<text x="242.48" y="41.5" dominant-baseline="central">Опущен жетон</text>
+<text x="355.55" y="41.5" dominant-baseline="central">e10</text>
+<text x="220.17" y="64.5" dominant-baseline="central">Жетон подлинный</text>
+<text x="355.55" y="65.5" dominant-baseline="central">x11</text>
+<text x="31.95" y="137.5" dominant-baseline="central">A0</text>
+<text x="172.12" y="113.5" dominant-baseline="central">Нажата кнопка «Возврат»</text>
+<text x="355.55" y="113.5" dominant-baseline="central">e02</text>
+<text x="94.27" y="136.5" dominant-baseline="central">Необходимо перевести жетоны в банк</text>
+<text x="355.55" y="137.5" dominant-baseline="central">e12</text>
+<text x="169.56" y="160.5" dominant-baseline="central">Открыть монетоприемник</text>
+<text x="355.55" y="161.5" dominant-baseline="central">e14</text>
+<text x="31.95" y="209.5" dominant-baseline="central">A3</text>
+<text x="218.06" y="209.5" dominant-baseline="central">Выплата джекпота</text>
+<text x="355.55" y="209.5" dominant-baseline="central">y3=1</text>
+<text x="697.12" y="113.5" dominant-baseline="central">Среда</text>
+<text x="455.48" y="41.5" dominant-baseline="central">Закрыть монетоприемник</text>
+<text x="415.81" y="41.5" dominant-baseline="central">z02</text>
+<text x="455.48" y="64.5" dominant-baseline="central">Обновить индикатор «Ставка»</text>
+<text x="415.81" y="65.5" dominant-baseline="central">z12</text>
+<text x="455.48" y="88.5" dominant-baseline="central">Вернуть деньги</text>
+<text x="415.81" y="89.5" dominant-baseline="central">z14</text>
+<text x="455.48" y="112.5" dominant-baseline="central">Обновить индикатор «Банк»</text>
+<text x="415.81" y="113.5" dominant-baseline="central">z15</text>
+<text x="455.48" y="136.5" dominant-baseline="central">Поместить жетоны в банк</text>
+<text x="415.81" y="137.5" dominant-baseline="central">z16</text>
+<text x="455.48" y="160.5" dominant-baseline="central">Увеличить сумму джекпота</text>
+<text x="415.81" y="161.5" dominant-baseline="central">z30</text>
+<text x="455.48" y="184.5" dominant-baseline="central">Обновить индикатор «Джекпот»</text>
+<text x="415.81" y="185.5" dominant-baseline="central">z31</text>
+<text x="707.08" y="257.5" dominant-baseline="central">A0</text>
+<text x="455.48" y="233.5" dominant-baseline="central">Опущен жетон</text>
+<text x="416.38" y="233.5" dominant-baseline="central">e11</text>
+<text x="455.48" y="256.5" dominant-baseline="central">Жетон принят</text>
+<text x="406.52" y="257.5" dominant-baseline="central">y1=1</text>
+<text x="455.48" y="280.5" dominant-baseline="central">Жетон не распознан</text>
+<text x="406.52" y="281.5" dominant-baseline="central">y1=2</text>
+</g>
+</svg>

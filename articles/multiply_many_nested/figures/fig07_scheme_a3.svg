@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="837.08px" height="180px" viewBox="0 0 837.08 180">
+<rect x="0" y="0" width="837.08" height="180" fill="#ffffff"/>
+<g fill="#000000">
+<rect x="425.23" y="6" width="101.94" height="2"/>
+<rect x="425.23" y="172" width="101.94" height="2"/>
+<rect x="425.23" y="6" width="2" height="168"/>
+<rect x="525.17" y="6" width="2" height="168"/>
+<rect x="425.23" y="28" width="101.94" height="2"/>
+<rect x="6" y="30" width="70.27" height="2"/>
+<rect x="6" y="52" width="70.27" height="2"/>
+<rect x="6" y="30" width="2" height="24"/>
+<rect x="74.27" y="30" width="2" height="24"/>
+<rect x="76.27" y="30" width="348.97" height="2"/>
+<rect x="76.27" y="52" width="348.97" height="2"/>
+<rect x="6" y="78" width="70.27" height="2"/>
+<rect x="6" y="124" width="70.27" height="2"/>
+<rect x="6" y="78" width="2" height="48"/>
+<rect x="74.27" y="78" width="2" height="48"/>
+<rect x="76.27" y="78" width="348.97" height="2"/>
+<rect x="76.27" y="100" width="348.97" height="2"/>
+<rect x="76.27" y="124" width="348.97" height="2"/>
+<rect x="6" y="150" width="70.27" height="2"/>
+<rect x="6" y="172" width="70.27" height="2"/>
+<rect x="6" y="150" width="2" height="24"/>
+<rect x="74.27" y="150" width="2" height="24"/>
+<rect x="76.27" y="150" width="348.97" height="2"/>
+<rect x="76.27" y="172" width="348.97" height="2"/>
+<rect x="760.81" y="30" width="70.27" height="2"/>
+<rect x="760.81" y="76" width="70.27" height="2"/>
+<rect x="760.81" y="30" width="2" height="48"/>
+<rect x="829.08" y="30" width="2" height="48"/>
+<rect x="527.17" y="30" width="233.64" height="2"/>
+<rect x="527.17" y="52" width="233.64" height="2"/>
+<rect x="527.17" y="76" width="233.64" height="2"/>
+<rect x="760.81" y="102" width="70.27" height="2"/>
+<rect x="760.81" y="124" width="70.27" height="2"/>
+<rect x="760.81" y="102" width="2" height="24"/>
+<rect x="829.08" y="102" width="2" height="24"/>
+<rect x="527.17" y="102" width="233.64" height="2"/>
+<rect x="527.17" y="124" width="233.64" height="2"/>
+<rect x="760.81" y="150" width="70.27" height="2"/>
+<rect x="760.81" y="172" width="70.27" height="2"/>
+<rect x="760.81" y="150" width="2" height="24"/>
+<rect x="829.08" y="150" width="2" height="24"/>
+<rect x="527.17" y="150" width="233.64" height="2"/>
+<rect x="527.17" y="172" width="233.64" height="2"/>
+</g>
+<g font-family="&#x27;Times New Roman&#x27;, &#x27;Liberation Serif&#x27;, serif" font-size="15" fill="#000000">
+<text x="467.03" y="16.5" dominant-baseline="central">A3</text>
+<text x="22" y="41.5" dominant-baseline="central">Среда</text>
+<text x="94.27" y="41.5" dominant-baseline="central">Случайная проверка джекпот-комбинации прошла</text>
+<text x="435.23" y="41.5" dominant-baseline="central">x30</text>
+<text x="31.95" y="101.5" dominant-baseline="central">A0</text>
+<text x="189.14" y="89.5" dominant-baseline="central">Сработал таймер третьего барабана</text>
+<text x="435.23" y="89.5" dominant-baseline="central">e05</text>
+<text x="234.55" y="112.5" dominant-baseline="central">Выплата жетонов завершена</text>
+<text x="435.23" y="113.5" dominant-baseline="central">e33</text>
+<text x="31.95" y="161.5" dominant-baseline="central">A2</text>
+<text x="239.56" y="161.5" dominant-baseline="central">Второй барабан остановлен</text>
+<text x="435.23" y="161.5" dominant-baseline="central">y2=3</text>
+<text x="776.81" y="53.5" dominant-baseline="central">Среда</text>
+<text x="535.17" y="41.5" dominant-baseline="central">Обновить индикатор «Джекпот»</text>
+<text x="495.5" y="41.5" dominant-baseline="central">z31</text>
+<text x="535.17" y="64.5" dominant-baseline="central">Обнулить джекпот</text>
+<text x="495.5" y="65.5" dominant-baseline="central">z32</text>
+<text x="786.77" y="113.5" dominant-baseline="central">A0</text>
+<text x="535.17" y="113.5" dominant-baseline="central">Выплата джекпота</text>
+<text x="486.2" y="113.5" dominant-baseline="central">y3=1</text>
+<text x="786.77" y="161.5" dominant-baseline="central">A1</text>
+<text x="535.17" y="161.5" dominant-baseline="central">Выплата джекпота</text>
+<text x="486.2" y="161.5" dominant-baseline="central">y3=1</text>
+</g>
+</svg>

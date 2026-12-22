@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="955.64px" height="540px" viewBox="0 0 955.64 540">
+<rect x="0" y="0" width="955.64" height="540" fill="#ffffff"/>
+<g fill="#000000">
+<rect x="425.23" y="6" width="148.36" height="2"/>
+<rect x="425.23" y="532" width="148.36" height="2"/>
+<rect x="425.23" y="6" width="2" height="528"/>
+<rect x="571.59" y="6" width="2" height="528"/>
+<rect x="425.23" y="28" width="148.36" height="2"/>
+<rect x="6" y="30" width="70.27" height="2"/>
+<rect x="6" y="316" width="70.27" height="2"/>
+<rect x="6" y="30" width="2" height="288"/>
+<rect x="74.27" y="30" width="2" height="288"/>
+<rect x="76.27" y="30" width="348.97" height="2"/>
+<rect x="76.27" y="52" width="348.97" height="2"/>
+<rect x="76.27" y="76" width="348.97" height="2"/>
+<rect x="76.27" y="100" width="348.97" height="2"/>
+<rect x="76.27" y="124" width="348.97" height="2"/>
+<rect x="76.27" y="148" width="348.97" height="2"/>
+<rect x="76.27" y="172" width="348.97" height="2"/>
+<rect x="76.27" y="196" width="348.97" height="2"/>
+<rect x="76.27" y="220" width="348.97" height="2"/>
+<rect x="76.27" y="244" width="348.97" height="2"/>
+<rect x="76.27" y="268" width="348.97" height="2"/>
+<rect x="76.27" y="292" width="348.97" height="2"/>
+<rect x="76.27" y="316" width="348.97" height="2"/>
+<rect x="879.38" y="30" width="70.27" height="2"/>
+<rect x="879.38" y="532" width="70.27" height="2"/>
+<rect x="879.38" y="30" width="2" height="504"/>
+<rect x="947.64" y="30" width="2" height="504"/>
+<rect x="573.59" y="30" width="305.78" height="2"/>
+<rect x="573.59" y="52" width="305.78" height="2"/>
+<rect x="573.59" y="76" width="305.78" height="2"/>
+<rect x="573.59" y="100" width="305.78" height="2"/>
+<rect x="573.59" y="124" width="305.78" height="2"/>
+<rect x="573.59" y="148" width="305.78" height="2"/>
+<rect x="573.59" y="172" width="305.78" height="2"/>
+<rect x="573.59" y="196" width="305.78" height="2"/>
+<rect x="573.59" y="220" width="305.78" height="2"/>
+<rect x="573.59" y="244" width="305.78" height="2"/>
+<rect x="573.59" y="268" width="305.78" height="2"/>
+<rect x="573.59" y="292" width="305.78" height="2"/>
+<rect x="573.59" y="316" width="305.78" height="2"/>
+<rect x="573.59" y="340" width="305.78" height="2"/>
+<rect x="573.59" y="364" width="305.78" height="2"/>
+<rect x="573.59" y="388" width="305.78" height="2"/>
+<rect x="573.59" y="412" width="305.78" height="2"/>
+<rect x="573.59" y="436" width="305.78" height="2"/>
+<rect x="573.59" y="460" width="305.78" height="2"/>
+<rect x="573.59" y="484" width="305.78" height="2"/>
+<rect x="573.59" y="508" width="305.78" height="2"/>
+<rect x="573.59" y="532" width="305.78" height="2"/>
+</g>
+<g font-family="&#x27;Times New Roman&#x27;, &#x27;Liberation Serif&#x27;, serif" font-size="15" fill="#000000">
+<text x="425.23" y="16.5" dominant-baseline="central">A0 * A1 * A2 * A3 * A4</text>
+<text x="22" y="173.5" dominant-baseline="central">Среда</text>
+<text x="271.5" y="41.5" dominant-baseline="central">Нажата кнопка «Игра»</text>
+<text x="435.23" y="41.5" dominant-baseline="central">e01</text>
+<text x="251.81" y="64.5" dominant-baseline="central">Нажата кнопка «Возврат»</text>
+<text x="435.23" y="65.5" dominant-baseline="central">e02</text>
+<text x="236.09" y="88.5" dominant-baseline="central">Нажата кнопка «Тех. сброс»</text>
+<text x="435.23" y="89.5" dominant-baseline="central">e03</text>
+<text x="189.14" y="112.5" dominant-baseline="central">Сработал таймер третьего барабана</text>
+<text x="435.23" y="113.5" dominant-baseline="central">e05</text>
+<text x="274.88" y="136.5" dominant-baseline="central">Выдан жетон из банка</text>
+<text x="435.23" y="137.5" dominant-baseline="central">e06</text>
+<text x="322.17" y="160.5" dominant-baseline="central">Опущен жетон</text>
+<text x="435.23" y="161.5" dominant-baseline="central">e10</text>
+<text x="193.42" y="184.5" dominant-baseline="central">Сработал таймер первого барабана</text>
+<text x="435.23" y="185.5" dominant-baseline="central">e22</text>
+<text x="194.53" y="208.5" dominant-baseline="central">Сработал таймер второго барабана</text>
+<text x="435.23" y="209.5" dominant-baseline="central">e23</text>
+<text x="169.48" y="232.5" dominant-baseline="central">Сумма выдачи выигрыша больше нуля</text>
+<text x="435.23" y="233.5" dominant-baseline="central">x01</text>
+<text x="284.22" y="256.5" dominant-baseline="central">В банке есть жетоны</text>
+<text x="435.23" y="257.5" dominant-baseline="central">x02</text>
+<text x="299.86" y="280.5" dominant-baseline="central">Жетон подлинный</text>
+<text x="435.23" y="281.5" dominant-baseline="central">x11</text>
+<text x="94.27" y="304.5" dominant-baseline="central">Случайная проверка джекпот-комбинации прошла</text>
+<text x="435.23" y="305.5" dominant-baseline="central">x30</text>
+<text x="895.38" y="281.5" dominant-baseline="central">Среда</text>
+<text x="581.59" y="41.5" dominant-baseline="central">Закрыть монетоприемник</text>
+<text x="541.92" y="41.5" dominant-baseline="central">z02</text>
+<text x="581.59" y="64.5" dominant-baseline="central">Открыть монетоприемник</text>
+<text x="541.92" y="65.5" dominant-baseline="central">z03</text>
+<text x="581.59" y="88.5" dominant-baseline="central">Выдать жетон из банка</text>
+<text x="541.92" y="89.5" dominant-baseline="central">z04</text>
+<text x="581.59" y="112.5" dominant-baseline="central">Сбросить сумму выигрыша</text>
+<text x="541.92" y="113.5" dominant-baseline="central">z05</text>
+<text x="581.59" y="136.5" dominant-baseline="central">Обновить индикатор «Ставка»</text>
+<text x="541.92" y="137.5" dominant-baseline="central">z12</text>
+<text x="581.59" y="160.5" dominant-baseline="central">Сбросить ставку</text>
+<text x="541.92" y="161.5" dominant-baseline="central">z13</text>
+<text x="581.59" y="184.5" dominant-baseline="central">Вернуть деньги</text>
+<text x="541.92" y="185.5" dominant-baseline="central">z14</text>
+<text x="581.59" y="208.5" dominant-baseline="central">Обновить индикатор «Банк»</text>
+<text x="541.92" y="209.5" dominant-baseline="central">z15</text>
+<text x="581.59" y="232.5" dominant-baseline="central">Поместить жетоны в банк</text>
+<text x="541.92" y="233.5" dominant-baseline="central">z16</text>
+<text x="581.59" y="256.5" dominant-baseline="central">Запустить барабаны</text>
+<text x="541.92" y="257.5" dominant-baseline="central">z20</text>
+<text x="581.59" y="280.5" dominant-baseline="central">Запустить таймер первого барабана</text>
+<text x="541.92" y="281.5" dominant-baseline="central">z21</text>
+<text x="581.59" y="304.5" dominant-baseline="central">Запустить таймер второго барабана</text>
+<text x="541.92" y="305.5" dominant-baseline="central">z23</text>
+<text x="581.59" y="328.5" dominant-baseline="central">Запустить таймер третьего барабана</text>
+<text x="541.92" y="329.5" dominant-baseline="central">z25</text>
+<text x="581.59" y="352.5" dominant-baseline="central">Установить сумму выигрыша</text>
+<text x="541.92" y="353.5" dominant-baseline="central">z27</text>
+<text x="581.59" y="376.5" dominant-baseline="central">Обновить индикатор «Выигрыш»</text>
+<text x="541.92" y="377.5" dominant-baseline="central">z28</text>
+<text x="581.59" y="400.5" dominant-baseline="central">Увеличить сумму джекпота</text>
+<text x="541.92" y="401.5" dominant-baseline="central">z30</text>
+<text x="581.59" y="424.5" dominant-baseline="central">Обновить индикатор «Джекпот»</text>
+<text x="541.92" y="425.5" dominant-baseline="central">z31</text>
+<text x="581.59" y="448.5" dominant-baseline="central">Обнулить джекпот</text>
+<text x="541.92" y="449.5" dominant-baseline="central">z32</text>
+<text x="581.59" y="472.5" dominant-baseline="central">Проиграть звук выдачи жетона</text>
+<text x="541.92" y="473.5" dominant-baseline="central">z40</text>
+<text x="581.59" y="496.5" dominant-baseline="central">Проиграть звук начала вращения барабанов</text>
+<text x="541.92" y="497.5" dominant-baseline="central">z41</text>
+<text x="581.59" y="520.5" dominant-baseline="central">Проиграть звуковой сигнал джекпота</text>
+<text x="541.92" y="521.5" dominant-baseline="central">z42</text>
+</g>
+</svg>

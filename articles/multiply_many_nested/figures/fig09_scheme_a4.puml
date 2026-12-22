@@ -1,0 +1,22 @@
+@startuml
+skinparam monochrome true
+skinparam defaultFontName "Liberation Serif"
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam rectangle {
+  BorderThickness 2
+  RoundCorner 0
+  BackgroundColor white
+}
+rectangle scheme [
+Автомат **A4**
+
+|= Источник |= Вход |= id |= id |= Выход |= Получатель |
+| A0 | Нажата кнопка «Игра» | e01 | z40 | Проиграть звук выдачи жетона | Среда |
+|   | Выдан жетон из банка | e06 | z41 | Проиграть звук начала вращения барабанов |   |
+|   | Игра | y0=2 | z42 | Проиграть звуковой сигнал джекпота |   |
+|   | Выдача жетона | y0=4 |   |   |   |
+|   |   |   |   |   |   |
+| A3 | Выплата жетонов завершена | e33 |   |   |   |
+]
+@enduml

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="757.39px" height="276px" viewBox="0 0 757.39 276">
+<rect x="0" y="0" width="757.39" height="276" fill="#ffffff"/>
+<g fill="#000000">
+<rect x="330.36" y="6" width="92.64" height="2"/>
+<rect x="330.36" y="268" width="92.64" height="2"/>
+<rect x="330.36" y="6" width="2" height="264"/>
+<rect x="421" y="6" width="2" height="264"/>
+<rect x="330.36" y="28" width="92.64" height="2"/>
+<rect x="6" y="30" width="70.27" height="2"/>
+<rect x="6" y="76" width="70.27" height="2"/>
+<rect x="6" y="30" width="2" height="48"/>
+<rect x="74.27" y="30" width="2" height="48"/>
+<rect x="76.27" y="30" width="254.09" height="2"/>
+<rect x="76.27" y="52" width="254.09" height="2"/>
+<rect x="76.27" y="76" width="254.09" height="2"/>
+<rect x="6" y="102" width="70.27" height="2"/>
+<rect x="6" y="172" width="70.27" height="2"/>
+<rect x="6" y="102" width="2" height="72"/>
+<rect x="74.27" y="102" width="2" height="72"/>
+<rect x="76.27" y="102" width="254.09" height="2"/>
+<rect x="76.27" y="124" width="254.09" height="2"/>
+<rect x="76.27" y="148" width="254.09" height="2"/>
+<rect x="76.27" y="172" width="254.09" height="2"/>
+<rect x="681.12" y="30" width="70.27" height="2"/>
+<rect x="681.12" y="172" width="70.27" height="2"/>
+<rect x="681.12" y="30" width="2" height="144"/>
+<rect x="749.39" y="30" width="2" height="144"/>
+<rect x="423" y="30" width="258.12" height="2"/>
+<rect x="423" y="52" width="258.12" height="2"/>
+<rect x="423" y="76" width="258.12" height="2"/>
+<rect x="423" y="100" width="258.12" height="2"/>
+<rect x="423" y="124" width="258.12" height="2"/>
+<rect x="423" y="148" width="258.12" height="2"/>
+<rect x="423" y="172" width="258.12" height="2"/>
+<rect x="681.12" y="198" width="70.27" height="2"/>
+<rect x="681.12" y="220" width="70.27" height="2"/>
+<rect x="681.12" y="198" width="2" height="24"/>
+<rect x="749.39" y="198" width="2" height="24"/>
+<rect x="423" y="198" width="258.12" height="2"/>
+<rect x="423" y="220" width="258.12" height="2"/>
+<rect x="681.12" y="246" width="70.27" height="2"/>
+<rect x="681.12" y="268" width="70.27" height="2"/>
+<rect x="681.12" y="246" width="2" height="24"/>
+<rect x="749.39" y="246" width="2" height="24"/>
+<rect x="423" y="246" width="258.12" height="2"/>
+<rect x="423" y="268" width="258.12" height="2"/>
+</g>
+<g font-family="&#x27;Times New Roman&#x27;, &#x27;Liberation Serif&#x27;, serif" font-size="15" fill="#000000">
+<text x="367.5" y="16.5" dominant-baseline="central">A2</text>
+<text x="22" y="53.5" dominant-baseline="central">Среда</text>
+<text x="98.55" y="41.5" dominant-baseline="central">Сработал таймер первого барабана</text>
+<text x="340.36" y="41.5" dominant-baseline="central">e22</text>
+<text x="99.66" y="64.5" dominant-baseline="central">Сработал таймер второго барабана</text>
+<text x="340.36" y="65.5" dominant-baseline="central">e23</text>
+<text x="31.95" y="137.5" dominant-baseline="central">A0</text>
+<text x="240.64" y="113.5" dominant-baseline="central">Начало игры</text>
+<text x="340.36" y="113.5" dominant-baseline="central">e0</text>
+<text x="176.62" y="136.5" dominant-baseline="central">Нажата кнопка «Игра»</text>
+<text x="340.36" y="137.5" dominant-baseline="central">e01</text>
+<text x="94.27" y="160.5" dominant-baseline="central">Сработал таймер третьего барабана</text>
+<text x="340.36" y="161.5" dominant-baseline="central">e05</text>
+<text x="697.12" y="101.5" dominant-baseline="central">Среда</text>
+<text x="431" y="41.5" dominant-baseline="central">Запустить барабаны</text>
+<text x="391.33" y="41.5" dominant-baseline="central">z20</text>
+<text x="431" y="64.5" dominant-baseline="central">Запустить таймер первого барабана</text>
+<text x="391.33" y="65.5" dominant-baseline="central">z21</text>
+<text x="431" y="88.5" dominant-baseline="central">Запустить таймер второго барабана</text>
+<text x="391.33" y="89.5" dominant-baseline="central">z23</text>
+<text x="431" y="112.5" dominant-baseline="central">Запустить таймер третьего барабана</text>
+<text x="391.33" y="113.5" dominant-baseline="central">z25</text>
+<text x="431" y="136.5" dominant-baseline="central">Установить сумму выигрыша</text>
+<text x="391.33" y="137.5" dominant-baseline="central">z27</text>
+<text x="431" y="160.5" dominant-baseline="central">Обновить индикатор «Выигрыш»</text>
+<text x="391.33" y="161.5" dominant-baseline="central">z28</text>
+<text x="707.08" y="209.5" dominant-baseline="central">A0</text>
+<text x="431" y="209.5" dominant-baseline="central">Барабаны прокручены</text>
+<text x="382.03" y="209.5" dominant-baseline="central">y2=0</text>
+<text x="707.08" y="257.5" dominant-baseline="central">A3</text>
+<text x="431" y="257.5" dominant-baseline="central">Второй барабан остановлен</text>
+<text x="382.03" y="257.5" dominant-baseline="central">y2=3</text>
+</g>
+</svg>

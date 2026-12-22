@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="759.38px" height="180px" viewBox="0 0 759.38 180">
+<rect x="0" y="0" width="759.38" height="180" fill="#ffffff"/>
+<g fill="#000000">
+<rect x="284.69" y="6" width="92.64" height="2"/>
+<rect x="284.69" y="172" width="92.64" height="2"/>
+<rect x="284.69" y="6" width="2" height="168"/>
+<rect x="375.33" y="6" width="2" height="168"/>
+<rect x="284.69" y="28" width="92.64" height="2"/>
+<rect x="6" y="30" width="70" height="2"/>
+<rect x="6" y="124" width="70" height="2"/>
+<rect x="6" y="30" width="2" height="96"/>
+<rect x="74" y="30" width="2" height="96"/>
+<rect x="76" y="30" width="208.69" height="2"/>
+<rect x="76" y="52" width="208.69" height="2"/>
+<rect x="76" y="76" width="208.69" height="2"/>
+<rect x="76" y="100" width="208.69" height="2"/>
+<rect x="76" y="124" width="208.69" height="2"/>
+<rect x="6" y="150" width="70" height="2"/>
+<rect x="6" y="172" width="70" height="2"/>
+<rect x="6" y="150" width="2" height="24"/>
+<rect x="74" y="150" width="2" height="24"/>
+<rect x="76" y="150" width="208.69" height="2"/>
+<rect x="76" y="172" width="208.69" height="2"/>
+<rect x="683.11" y="30" width="70.27" height="2"/>
+<rect x="683.11" y="100" width="70.27" height="2"/>
+<rect x="683.11" y="30" width="2" height="72"/>
+<rect x="751.38" y="30" width="2" height="72"/>
+<rect x="377.33" y="30" width="305.78" height="2"/>
+<rect x="377.33" y="52" width="305.78" height="2"/>
+<rect x="377.33" y="76" width="305.78" height="2"/>
+<rect x="377.33" y="100" width="305.78" height="2"/>
+</g>
+<g font-family="&#x27;Times New Roman&#x27;, &#x27;Liberation Serif&#x27;, serif" font-size="15" fill="#000000">
+<text x="321.83" y="16.5" dominant-baseline="central">A4</text>
+<text x="31.83" y="77.5" dominant-baseline="central">A0</text>
+<text x="130.95" y="41.5" dominant-baseline="central">Нажата кнопка «Игра»</text>
+<text x="294.69" y="41.5" dominant-baseline="central">e01</text>
+<text x="134.33" y="64.5" dominant-baseline="central">Выдан жетон из банка</text>
+<text x="294.69" y="65.5" dominant-baseline="central">e06</text>
+<text x="245.53" y="88.5" dominant-baseline="central">Игра</text>
+<text x="294.69" y="89.5" dominant-baseline="central">y0=2</text>
+<text x="179.59" y="112.5" dominant-baseline="central">Выдача жетона</text>
+<text x="294.69" y="113.5" dominant-baseline="central">y0=4</text>
+<text x="31.83" y="161.5" dominant-baseline="central">A3</text>
+<text x="94" y="161.5" dominant-baseline="central">Выплата жетонов завершена</text>
+<text x="294.69" y="161.5" dominant-baseline="central">e33</text>
+<text x="699.11" y="65.5" dominant-baseline="central">Среда</text>
+<text x="385.33" y="41.5" dominant-baseline="central">Проиграть звук выдачи жетона</text>
+<text x="345.66" y="41.5" dominant-baseline="central">z40</text>
+<text x="385.33" y="64.5" dominant-baseline="central">Проиграть звук начала вращения барабанов</text>
+<text x="345.66" y="65.5" dominant-baseline="central">z41</text>
+<text x="385.33" y="88.5" dominant-baseline="central">Проиграть звуковой сигнал джекпота</text>
+<text x="345.66" y="89.5" dominant-baseline="central">z42</text>
+</g>
+</svg>

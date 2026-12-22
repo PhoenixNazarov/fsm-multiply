@@ -1,0 +1,22 @@
+@startuml
+skinparam monochrome true
+skinparam defaultFontName "Liberation Serif"
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam rectangle {
+  BorderThickness 2
+  RoundCorner 0
+  BackgroundColor white
+}
+rectangle scheme [
+Автомат **A3**
+
+|= Источник |= Вход |= id |= id |= Выход |= Получатель |
+| Среда | Случайная проверка джекпот-комбинации прошла | x30 | z31 | Обновить индикатор «Джекпот» | Среда |
+|   |   |   | z32 | Обнулить джекпот |   |
+| A0 | Сработал таймер третьего барабана | e05 |   |   |   |
+|   | Выплата жетонов завершена | e33 | y3=1 | Выплата джекпота | A0 |
+|   |   |   |   |   |   |
+| A2 | Второй барабан остановлен | y2=3 | y3=1 | Выплата джекпота | A1 |
+]
+@enduml
