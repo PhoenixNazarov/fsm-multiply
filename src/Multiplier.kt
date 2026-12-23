@@ -406,7 +406,7 @@ class Multiplier(
             }
         }
 
-        return Automaton(
+        return simplifyGuards(Automaton(
             name = "${automaton1.name} x ${automaton2.name}",
             id = automaton1.id + automaton2.id,
             // the pair is stored in the order of the automaton ids (see the loop above)
@@ -419,7 +419,7 @@ class Multiplier(
             states = states.values.toList(),
             events = allEvents,
             transitions = transitions
-        )
+        ))
     }
 }
 /**
