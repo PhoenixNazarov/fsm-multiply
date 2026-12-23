@@ -21,6 +21,8 @@ private fun satisfiable(transitions: List<Transition>): Boolean {
 class Multiplier(
     private val automaton1: Automaton,
     private val automaton2: Automaton,
+    // simplify the guards of the product (see GuardSimplifier.kt); off only to check the simplification itself
+    private val simplify: Boolean = true,
 ) {
     private val pendingEvents = mutableSetOf<AutomationEventInput>()
     private val pendingTransitions = mutableMapOf<String, Transition>()
@@ -406,7 +408,7 @@ class Multiplier(
             }
         }
 
-        return simplifyGuards(Automaton(
+        val product = Automaton(
             name = "${automaton1.name} x ${automaton2.name}",
             id = automaton1.id + automaton2.id,
             // the pair is stored in the order of the automaton ids (see the loop above)
@@ -419,7 +421,8 @@ class Multiplier(
             states = states.values.toList(),
             events = allEvents,
             transitions = transitions
-        ))
+        )
+        return if (simplify) simplifyGuards(product) else product
     }
 }
 /**

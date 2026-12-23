@@ -266,12 +266,18 @@ fun checkEquivalence(
             .filter { id -> automaton.events.find { it.id == id } is EnvironmentEventInput }
     }.map { it.removePrefix("!") }.distinct().sorted()
 
+    // Output actions (z...) are declared as environment events too, but they are not inputs: only events that
+    // trigger some transition of the system are sent. (The reference simulator hands an external event to the
+    // first automaton declaring it, even a nested one that is not active; an output declared by a nested
+    // automaton with "*" transitions would then make it react on its own.)
+    val triggers = systemAutomatons.flatMap { a -> a.transitions.map { it.eventId } }.toSet()
     val inputEvents =
         (systemAutomatons.flatMap { it.events } + singleAutomaton.events)
             .filterIsInstance<EnvironmentEventInput>()
             .map { it.id }
             .distinct()
             .filter { it.removePrefix("!") !in conditionNames }
+            .filter { it in triggers }
 
     fun randomConditions() = conditionNames.associateWith { random.nextBoolean() }
 
