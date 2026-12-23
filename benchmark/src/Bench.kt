@@ -38,12 +38,15 @@ fun nestingDepth(system: List<Automaton>): Int {
 
 fun run(file: File): Map<String, Any?> {
     val spec = systemFromJson(file.readText())
-    val system = spec.automata
+    val original = spec.automata
+    // the system is prepared for the multiplier ("*" and entry actions, see AnyEvent.kt); the product is checked
+    // against the original system
+    val system = prepareForProduct(original)
     val res = LinkedHashMap<String, Any?>()
     res["system"] = file.nameWithoutExtension
     res["automata"] = system.size
-    res["states"] = system.sumOf { it.states.size }
-    res["transitions"] = system.sumOf { it.transitions.size }
+    res["states"] = original.sumOf { it.states.size }
+    res["transitions"] = original.sumOf { it.transitions.size }
     res["nesting_links"] = system.sumOf { a -> a.states.sumOf { it.nestedFsmIds.size } }
     res["nesting_depth"] = nestingDepth(system)
     res["upper_bound"] = system.fold(1.0) { acc, a -> acc * a.states.size }
@@ -81,7 +84,7 @@ fun run(file: File): Map<String, Any?> {
         else -> "automatic"
     }
     val te = System.nanoTime()
-    res["equivalent"] = checkEquivalence(system, product)
+    res["equivalent"] = checkEquivalence(original, product)
     res["equivalence_ms"] = (System.nanoTime() - te) / 1_000_000
     res["status"] = "ok"
     return res

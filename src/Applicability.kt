@@ -69,9 +69,16 @@ fun orderConstraints(system: List<Automaton>): List<OrderConstraint> {
         }
     }
     // 3. reaction order of automata nested in the same state: on a common event of the parent the automaton
-    // listed earlier reacts first, and a guard of the one listed later sees its new state. In the product the
-    // automaton multiplied later reacts first, so the one listed earlier must be multiplied later. A guard on
-    // the state of a sibling needs nothing else: it sees the sibling's state as in the original system.
+    // listed earlier reacts first (with the automata nested in it), and a guard of the one listed later sees its
+    // new state. In the product the automaton multiplied later reacts first, so the one listed earlier must be
+    // multiplied later than the one listed later and than every automaton nested in it (at any depth): those
+    // react after it in the system as well. A guard on the state of a sibling needs nothing else: it sees the
+    // sibling's state as in the original system.
+    fun descendants(x: String, seen: Set<String> = setOf(x)): Set<String> {
+        val xa = system.firstOrNull { it.key() == x } ?: return setOf()
+        val direct = xa.states.flatMap { it.nestedFsmIds }.filter { it in ids && it !in seen }.toSet()
+        return direct + direct.flatMap { descendants(it, seen + direct) }
+    }
     for (p in system) for (s in p.states) {
         val siblings = s.nestedFsmIds.filter { it in ids }
         fun fromParent(x: String): Set<String> {
@@ -82,10 +89,13 @@ fun orderConstraints(system: List<Automaton>): List<OrderConstraint> {
         }
         for (i in siblings.indices) for (j in i + 1 until siblings.size) {
             val common = fromParent(siblings[i]) intersect fromParent(siblings[j])
-            if (common.isNotEmpty())
-                res += OrderConstraint(siblings[j], siblings[i], false,
-                    "${siblings[i]} и ${siblings[j]} вложены в состояние «${s.name}» автомата ${p.key()} и реагируют на " +
-                        "общее событие ${common.sorted().joinToString()}: ${siblings[i]} реагирует раньше")
+            if (common.isNotEmpty()) {
+                val reason = "${siblings[i]} и ${siblings[j]} вложены в состояние «${s.name}» автомата ${p.key()} и " +
+                    "реагируют на общее событие ${common.sorted().joinToString()}: ${siblings[i]} реагирует раньше"
+                res += OrderConstraint(siblings[j], siblings[i], false, reason)
+                for (d in descendants(siblings[j]) - siblings[i])
+                    res += OrderConstraint(d, siblings[i], false, "$reason; $d вложен в ${siblings[j]}")
+            }
         }
     }
     return res.distinct()
@@ -181,6 +191,7 @@ fun multiplySystem(
     manual: Boolean = false,
     confirmedFirstReactions: List<FirstReaction> = listOf(),
 ): Automaton {
+    val system = prepareForProduct(system)
     val r = checkApplicability(system)
     if (r.order == null) throw InapplicableException("no multiplication order satisfies the requirements: ${r.constraints}")
     if (r.callbacks.isNotEmpty()) throw InapplicableException("callback: ${r.callbacks}")

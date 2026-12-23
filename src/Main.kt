@@ -87,11 +87,23 @@ data class Automaton(
     val transitions: List<Transition>,
     val events: List<EventInput>,
 ) {
-    fun getState(id: Int) = states.first { it.id == id }
+    // The automaton is immutable. It is part of the keys of the multiplier's state maps, and the generated hash
+    // went through every transition on each lookup (most of the multiplication time for large products), so the
+    // hash is computed once. Lookups by state use indexes built once as well.
+    @Transient
+    private var hash = 0
+    override fun hashCode(): Int {
+        if (hash == 0) hash = java.util.Objects.hash(name, id, startStateId, states, transitions, events)
+        return hash
+    }
+    private val stateById by lazy { states.associateBy { it.id } }
+    private val transitionsFrom by lazy { transitions.groupBy { it.fromStateId } }
+
+    fun getState(id: Int) = stateById[id] ?: error("no state $id in $name")
     val startState get() = getState(startStateId)
 
-    fun getTransitionFromState(id: Int) = transitions.filter { transition -> transition.fromStateId == id }
-    fun getTransitionFromState(state: State) = transitions.filter { transition -> transition.fromStateId == state.id }
+    fun getTransitionFromState(id: Int) = transitionsFrom[id] ?: listOf()
+    fun getTransitionFromState(state: State) = getTransitionFromState(state.id)
 
     fun nextState(stateId: Int, eventId: String) =
         getTransitionFromState(stateId).find { it.eventId == eventId }?.toStateId?.let { getState(it) }

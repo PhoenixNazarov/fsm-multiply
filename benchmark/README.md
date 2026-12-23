@@ -36,3 +36,30 @@ were dropped (marked in `source.note`).
 The converted systems are run under the semantics of this repository (`src/Modulator.kt`): an event goes to the
 root automaton, nested automata of the current state react first. The benchmark therefore checks the method on the
 structure of real systems; it does not claim that UniMod itself executes them in the same way.
+
+## Before multiplication
+
+`prepareForProduct` (`src/AnyEvent.kt`) brings a system to the form the multiplier takes; the behaviour of the
+system does not change, and the product is checked against the original system:
+
+* `*` (any event) is replaced, state by state, by copies of the `*` transitions for every event the automaton can
+  receive (external events of the root, events of its parent, events addressed to it) and the state does not
+  handle itself;
+* actions on entering a state of a nested automaton are moved to the end of every transition into that state.
+
+The equivalence check sends only the events that trigger some transition (outputs are declared as environment
+events too, but they are not inputs).
+
+## What the diesel generator showed
+
+It did not finish in 1.5 h. The causes and fixes, each covered by `tests/NestedSemanticsTest.kt`:
+
+* guards were kept as conjunctions and never simplified, so transitions multiplied at every step
+  (`src/GuardSimplifier.kt`);
+* a data-class hash of the whole automaton was computed on every lookup of a product state, and every state was
+  expanded once per incoming transition (`Automaton.hashCode`, `Multiplier.multiply`);
+* requirement 3 of the order covered the siblings only: the automata nested in the sibling listed later must be
+  multiplied before the sibling listed earlier as well;
+* `*` transitions and entry actions of nested automata were handled only partly (see above);
+* the case "a nested automaton does not react" ignored conditions on automata not yet multiplied and was limited
+  to 10 conditions, so the reaction of the parent was lost in that case.
