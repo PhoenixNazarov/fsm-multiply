@@ -130,6 +130,32 @@ class Multiplier(
         }
     }
 
+    // The outputs of a receiver belong to the place of the addressed event in the outputs of the sender, not to the
+    // end of the step. A delivered reaction is put between two marks; outputsOf puts it in the right place.
+    private val marks = mutableMapOf<String, Transition>()
+    private fun mark(id: String) = marks.getOrPut(id) { Transition(fromStateId = -3, toStateId = -3, eventId = id) }
+    private fun delivered(event: AutomationEventInput, reaction: List<Transition>) =
+        if (reaction.isEmpty()) listOf() else listOf(mark("<" + event.id)) + reaction + mark(">")
+
+    private fun outputsOf(transitions: List<Transition>): List<String> {
+        var i = 0
+        fun block(): MutableList<String> {
+            val out = mutableListOf<String>()
+            while (i < transitions.size) {
+                val t = transitions[i++]
+                if (t.fromStateId != -3) out += t.enterEventsId
+                else if (t.eventId == ">") return out
+                else {
+                    val inner = block()
+                    val at = out.indexOf(t.eventId.drop(1))
+                    if (at >= 0) out.addAll(at + 1, inner) else out += inner
+                }
+            }
+            return out
+        }
+        return block()
+    }
+
     private fun deliveryEvent(event: AutomationEventInput) =
         if (event.nestedEventId != null) event.copy(id = event.nestedEventId) else event
 
@@ -235,6 +261,7 @@ class Multiplier(
                 nextSubSpawns.add(subSpawn)
             }
             for (it in automateTransitionEvents) {
+                val event = it
                 val pending = pendingNestedDeliveries(subSpawn.second, it)
                 val nextStates = executeSpawn(
                     CalculateAutomatonSpawn2(
@@ -249,8 +276,7 @@ class Multiplier(
                         second = it.state.first,
                         stateEvents = subSpawn.stateEvents + it.state.enterEvents
                     ).apply {
-                        transitions.addAll(it.transitions)
-                        transitions.addAll(pending)
+                        transitions.addAll(delivered(event, it.transitions + pending))
                     }
                 })
                 break // TODO: MAYBE FIX
@@ -280,6 +306,7 @@ class Multiplier(
                 resultSubSpawns.add(setState)
             }
             for (it in automateStateEvents) {
+                val event = it
                 val pending = pendingNestedDeliveries(setState.second, it)
                 val calculateSpawns = executeSpawn(
                     CalculateAutomatonSpawn2(
@@ -294,8 +321,7 @@ class Multiplier(
                         second = it.state.first,
                         stateEvents = setState.stateEvents + it.state.enterEvents
                     ).apply {
-                        transitions.addAll(it.transitions)
-                        transitions.addAll(pending)
+                        transitions.addAll(delivered(event, it.transitions + pending))
                     }
                 })
                 break // TODO: FIX
@@ -433,8 +459,7 @@ class Multiplier(
                         inputIds = it3
                             .flatMap { it4 -> it4.inputIds }
                             .filter { it4 -> it4 in allEventsById },
-                        enterEventsId = it3
-                            .flatMap { it4 -> it4.enterEventsId }
+                        enterEventsId = outputsOf(it3)
                             .filter { it4 -> it4 in allEventsById },
                         referencesUUID = it3.flatMap { it4 -> it4.referencesUUID + it4.uuid }
                     )

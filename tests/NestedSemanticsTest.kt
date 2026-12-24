@@ -69,4 +69,51 @@ class NestedSemanticsTest {
             assertEquals(p.states.size, p.states.map { it.nativeStateByAutomaton }.distinct().size)
         }
     }
+
+    // Found by the Lean proof: requirement 3 compared the events of the siblings only.
+    @Test
+    fun `the reaction order counts for nested automata even if the sibling itself does not react`() {
+        val quiet = { a: String -> a.replace("\"event\":\"e\"", "\"event\":\"f\"").replace("\"id\":\"e\"", "\"id\":\"f\"") }
+        val p = aut("P", null, listOf("C", "D"), null, "zP").replace("\"events\":[", "\"events\":[{\"id\":\"f\",\"kind\":\"env\"},")
+        // D does not react to e, K nested in D does
+        val sys1 = system(p, quiet(aut("D", "P", listOf("K"), "x2", "zD")), aut("C", "P", listOf(), "x1", "zC"), aut("K", "D", listOf(), "x3", "zK"))
+        // C does not react to e, K nested in C does
+        val sys2 = system(p, quiet(aut("C", "P", listOf("K"), "x2", "zC")), aut("K", "C", listOf(), "x3", "zK"), aut("D", "P", listOf(), "x1", "zD"))
+        for (sys in listOf(sys1, sys2)) assertTrue(checkEquivalence(sys, productOf(sys).second, iterations = 200, bruteForceDepth = 5))
+    }
+
+    // Found by the Lean proof: P nests C and D; C sends ex to X in the middle of the step.
+    private fun sending(guard: String) = systemFromJson("""{"name":"t","automata":[
+        {"id":"P","name":"P","start":0,"states":[{"id":0,"name":"a","nested":["C","D"]}],"events":[{"id":"e","kind":"env"},{"id":"zP","kind":"env"}],
+         "transitions":[{"from":0,"to":0,"event":"e","outputs":["zP"]}]},
+        {"id":"C","name":"C","start":0,"states":[{"id":0,"name":"a"}],"events":[{"id":"e","kind":"from","automaton":"P"},{"id":"ex","kind":"from","automaton":"X"},{"id":"zC","kind":"env"},{"id":"zC2","kind":"env"}],
+         "transitions":[{"from":0,"to":0,"event":"e","outputs":["zC","ex","zC2"]}]},
+        {"id":"D","name":"D","start":0,"states":[{"id":0,"name":"a"}],"events":[{"id":"e","kind":"from","automaton":"P"},{"id":"yX=1","kind":"state","automaton":"X","state":1},{"id":"zD","kind":"env"}],
+         "transitions":[{"from":0,"to":0,"event":"e","guard":[$guard],"outputs":["zD"]}]},
+        {"id":"X","name":"X","start":0,"states":[{"id":0,"name":"a","nested":["Y"]},{"id":1,"name":"b","nested":["Y"]}],"events":[{"id":"ex","kind":"from","automaton":"C"},{"id":"zX","kind":"env"}],
+         "transitions":[{"from":0,"to":1,"event":"ex","outputs":["zX"]},{"from":1,"to":0,"event":"ex","outputs":["zX"]}]},
+        {"id":"Y","name":"Y","start":0,"states":[{"id":0,"name":"a"}],"events":[{"id":"ex","kind":"from","automaton":"X"},{"id":"zY","kind":"env"}],
+         "transitions":[{"from":0,"to":0,"event":"ex","outputs":["zY"]}]}]}""").automata
+
+    @Test
+    fun `outputs of a receiver stand at the place where the event is sent`() {
+        val sys = sending("")
+        val p = productOf(sys).second
+        assertTrue(checkEquivalence(sys, p, iterations = 100, bruteForceDepth = 4))
+        assertEquals(listOf("zC", "zX", "zY", "zC2", "zD", "zP"), p.transitions.first { it.eventId == "e" }.enterEventsId)
+        assertTrue(checkApplicability(prepareForProduct(sys)).automatic)
+    }
+
+    @Test
+    fun `a guard reading the receiver after the event was sent is rejected`() {
+        val r = checkApplicability(prepareForProduct(sending("\"yX=1\"")))
+        assertEquals(listOf(LateGuard("C", "ex", "X", "D", "X")), r.lateGuards)
+        assertTrue(!r.manual)
+    }
+
+    @Test
+    fun `events nobody sends are reported`() {
+        val sys = system(aut("P", null, listOf("C"), null, "zP"), aut("C", "P", listOf(), "x1", "zC").replace("\"e\"", "\"lost\""))
+        assertEquals(listOf("C" to "lost"), checkApplicability(sys).neverSent)
+    }
 }

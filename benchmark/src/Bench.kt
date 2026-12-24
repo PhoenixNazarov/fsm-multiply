@@ -78,8 +78,12 @@ fun run(file: File): Map<String, Any?> {
     res["multiply_ms"] = (System.nanoTime() - t0) / 1_000_000
     val fr = findFirstReactions(system, product)
     res["first_reactions"] = fr.size
+    val late = findLateGuards(system)
+    val neverSent = findNeverSentEvents(original)
+    if (neverSent.isNotEmpty()) res["never_sent_events"] = neverSent.map { "${it.first}: ${it.second}" }
     res["applicable"] = when {
         callbacks.isNotEmpty() -> "no (callback)"
+        late.isNotEmpty() -> "no (late guard)"
         fr.isNotEmpty() -> "manual"
         else -> "automatic"
     }
