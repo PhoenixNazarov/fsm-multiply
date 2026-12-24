@@ -12,16 +12,21 @@ class StateAutomatons(
         automatons.flatMap { automaton -> automaton.id.map { id -> id to automaton } }.toMap()
 
 
+    // Keyed by identity: Automaton is a data class, and hashing it walks all its states and transitions.
     private val currentStateByAutomaton: MutableMap<Automaton, State> =
-        automatons.associateWith { it.startState }.toMutableMap()
+        java.util.IdentityHashMap<Automaton, State>().apply { automatons.forEach { put(it, it.startState) } }
 
     // Values of environment conditions (guards like x01) for the next step;
     // "!x01" is the negation of "x01". A condition without a value holds
     // in both forms, which keeps the old first-match behaviour.
     var conditions: Map<String, Boolean> = emptyMap()
 
+    /** Asked for a condition that has no value in [conditions]; null - such a guard holds. */
+    var onUnknownCondition: ((String) -> Boolean)? = null
+
     private fun conditionHolds(guardId: String): Boolean {
-        val value = conditions[guardId.removePrefix("!")] ?: return true
+        val name = guardId.removePrefix("!")
+        val value = conditions[name] ?: onUnknownCondition?.invoke(name) ?: return true
         return if (guardId.startsWith("!")) !value else value
     }
 
@@ -232,13 +237,9 @@ class StateAutomatons(
                 is AutomationStateEventInput -> {
                     val targetAutomaton = automatonById[input.automationId] ?: return@all true
                     val targetState = currentStateByAutomaton.getValue(targetAutomaton)
-
-
-                    if (input.eq) {
-                        targetState.id == input.stateId
-                    } else {
-                        targetState.id != input.stateId
-                    }
+                    // a product of a part of the system knows the states of its original automata
+                    val native = targetState.nativeStateByAutomaton[input.automationId] ?: targetState.id
+                    (native == input.stateId) == input.eq
                 }
             }
         }
@@ -265,12 +266,18 @@ fun checkEquivalence(
             .filter { id -> automaton.events.find { it.id == id } is EnvironmentEventInput }
     }.map { it.removePrefix("!") }.distinct().sorted()
 
+    // Output actions (z...) are declared as environment events too, but they are not inputs: only events that
+    // trigger some transition of the system are sent. (The reference simulator hands an external event to the
+    // first automaton declaring it, even a nested one that is not active; an output declared by a nested
+    // automaton with "*" transitions would then make it react on its own.)
+    val triggers = systemAutomatons.flatMap { a -> a.transitions.map { it.eventId } }.toSet()
     val inputEvents =
         (systemAutomatons.flatMap { it.events } + singleAutomaton.events)
             .filterIsInstance<EnvironmentEventInput>()
             .map { it.id }
             .distinct()
             .filter { it.removePrefix("!") !in conditionNames }
+            .filter { it in triggers }
 
     fun randomConditions() = conditionNames.associateWith { random.nextBoolean() }
 
@@ -431,4 +438,52 @@ fun checkEquivalence(
 
 
     return true
+}
+
+
+private class AskCondition(val name: String) : RuntimeException(null, null, false, false)
+
+/** Result of [checkEquivalenceExact]: [pairs] reachable pairs of states, [cases] steps compared. */
+data class ExactResult(val equivalent: Boolean, val pairs: Int, val cases: Long, val mismatch: String? = null, val complete: Boolean = true)
+
+/**
+ * Exact check: the outputs are equal on ALL words. All reachable pairs (states of [left], states of [right]) are
+ * visited; in every pair every event is given with every combination of the conditions its guards ask for.
+ */
+fun checkEquivalenceExact(left: List<Automaton>, right: List<Automaton>, limitMs: Long = 60_000): ExactResult {
+    val conditions = (left + right).flatMap { a -> a.transitions.flatMap { it.inputIds }
+        .filter { id -> a.events.find { it.id == id } is EnvironmentEventInput } }.map { it.removePrefix("!") }.toSet()
+    val triggers = (left + right).flatMap { a -> a.transitions.map { it.eventId } }.toSet()
+    val inputs = left.flatMap { it.events }.filterIsInstance<EnvironmentEventInput>().map { it.id }.distinct()
+        .filter { it.removePrefix("!") !in conditions && it in triggers }
+    val a = StateAutomatons(left)
+    val b = StateAutomatons(right)
+    listOf(a, b).forEach { it.onUnknownCondition = { n -> throw AskCondition(n) } }
+    val first = a.snapshot() to b.snapshot()
+    val seen = hashSetOf(first)
+    val queue = ArrayDeque(listOf(first))
+    var cases = 0L
+    val t0 = System.currentTimeMillis()
+    while (queue.isNotEmpty()) {
+        if (System.currentTimeMillis() - t0 > limitMs) return ExactResult(true, seen.size, cases, complete = false)
+        val pair = queue.removeFirst()
+        for (e in inputs) {
+            val todo = ArrayDeque(listOf(mapOf<String, Boolean>()))
+            while (todo.isNotEmpty()) {
+                val c = todo.removeLast()
+                a.conditions = c; b.conditions = c
+                a.restore(pair.first); b.restore(pair.second)
+                val oa: List<String>
+                val ob: List<String>
+                try { oa = a.execute(e).map { it.id }; ob = b.execute(e).map { it.id } } catch (ask: AskCondition) {
+                    todo += c + (ask.name to false); todo += c + (ask.name to true); continue
+                }
+                cases++
+                if (oa != ob) return ExactResult(false, seen.size, cases, "in ${pair.first} on $e with $c: $oa and $ob")
+                val next = a.snapshot() to b.snapshot()
+                if (seen.add(next)) queue += next
+            }
+        }
+    }
+    return ExactResult(true, seen.size, cases)
 }

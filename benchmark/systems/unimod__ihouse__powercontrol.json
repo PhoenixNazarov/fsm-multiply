@@ -1,0 +1,176 @@
+{
+ "name": "ihouse/powercontrol",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/ihouse/",
+  "file": "powercontrol.unimod"
+ },
+ "automata": [
+  {
+   "id": "A1",
+   "name": "A1",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "1. Нормальный режим",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "2. Аварийное питание",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "s3",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "3. Резервное питание",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "f1",
+     "kind": "env"
+    },
+    {
+     "id": "e1",
+     "kind": "env"
+    },
+    {
+     "id": "p1",
+     "kind": "env"
+    },
+    {
+     "id": "e4",
+     "kind": "env"
+    },
+    {
+     "id": "p2",
+     "kind": "env"
+    },
+    {
+     "id": "o1_x1",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z3",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z4",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z5",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 1,
+     "event": "f1",
+     "guard": [],
+     "outputs": [
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e1",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 3,
+     "event": "p1",
+     "guard": [],
+     "outputs": [
+      "o1_z5",
+      "o1_z2"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e4",
+     "guard": [
+      "o1_x1"
+     ],
+     "outputs": [
+      "o1_z3"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e4",
+     "guard": [
+      "!o1_x1"
+     ],
+     "outputs": [
+      "o1_z2"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "p1",
+     "guard": [],
+     "outputs": [
+      "o1_z5"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "p2",
+     "guard": [],
+     "outputs": [
+      "o1_z4"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "p2",
+     "guard": [],
+     "outputs": [
+      "o1_z4",
+      "o1_z3"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "event": "f1",
+     "guard": [],
+     "outputs": [
+      "o1_z1"
+     ]
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "A1"
+ ]
+}

@@ -32,11 +32,11 @@ class MultiplierTest {
                     state "A * C" as A1A20 : 
                     state "B * C" as A1A21 : 
                     state "A * D" as A1A22 : 
-                    state "B * D" as A1A24 : 
+                    state "B * D" as A1A23 : 
                     A1A20 --> A1A21 : <u>e1\n~
                     A1A20 --> A1A22 : <u>e2\n~
-                    A1A21 --> A1A24 : <u>e2\n~
-                    A1A22 --> A1A24 : <u>e1\n~
+                    A1A21 --> A1A23 : <u>e2\n~
+                    A1A22 --> A1A23 : <u>e1\n~
                 }
         """.trimIndent(), res.toUML()
         )

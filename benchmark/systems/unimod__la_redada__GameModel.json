@@ -1,0 +1,602 @@
+{
+ "name": "la_redada/GameModel",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/la_redada/",
+  "file": "GameModel.unimod"
+ },
+ "automata": [
+  {
+   "id": "A1",
+   "name": "A1",
+   "start": 1,
+   "states": [
+    {
+     "id": 0,
+     "name": "s2",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Stop",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "Pause",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "Start",
+     "nested": [
+      "A2"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "doWait",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e4",
+     "kind": "env"
+    },
+    {
+     "id": "e1",
+     "kind": "env"
+    },
+    {
+     "id": "e3",
+     "kind": "env"
+    },
+    {
+     "id": "e2",
+     "kind": "env"
+    },
+    {
+     "id": "e6",
+     "kind": "env"
+    },
+    {
+     "id": "e5",
+     "kind": "env"
+    },
+    {
+     "id": "e101",
+     "kind": "env"
+    },
+    {
+     "id": "e102",
+     "kind": "env"
+    },
+    {
+     "id": "e80",
+     "kind": "env"
+    },
+    {
+     "id": "e81",
+     "kind": "env"
+    },
+    {
+     "id": "e82",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z0",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z12",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z13",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z5",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o2_z13"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e1",
+     "guard": [],
+     "outputs": [
+      "o2_z12"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o2_z13"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e3",
+     "guard": [],
+     "outputs": [
+      "o2_z5",
+      "o1_z0"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "event": "e1",
+     "guard": [],
+     "outputs": [
+      "o2_z5",
+      "o1_z0"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "event": "e2",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o2_z13"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "event": "e3",
+     "guard": [],
+     "outputs": [
+      "o2_z5",
+      "o1_z0"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 2,
+     "event": "e2",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "e1",
+     "guard": [],
+     "outputs": [
+      "o2_z5",
+      "o1_z0"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "event": "e6",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o2_z13"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 3,
+     "event": "e5",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "start": 2,
+   "states": [
+    {
+     "id": 0,
+     "name": "DrawScore",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "PlayerCrash",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "DoTurn",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "PoliceCrash",
+     "nested": [
+      "A3"
+     ]
+    }
+   ],
+   "events": [
+    {
+     "id": "e101",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "e102",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "e80",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "e81",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "o2_x1",
+     "kind": "env"
+    },
+    {
+     "id": "!o2_x1",
+     "kind": "env"
+    },
+    {
+     "id": "o2_x2",
+     "kind": "env"
+    },
+    {
+     "id": "!o2_x2",
+     "kind": "env"
+    },
+    {
+     "id": "o2_x3_ge_3",
+     "kind": "env"
+    },
+    {
+     "id": "!o2_x3_ge_3",
+     "kind": "env"
+    },
+    {
+     "id": "o4_x4_ge_30",
+     "kind": "env"
+    },
+    {
+     "id": "!o4_x4_ge_30",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z0",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z14",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z15",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z3",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z4",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z5",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z6",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z7",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z8",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z9",
+     "kind": "env"
+    },
+    {
+     "id": "o4_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o4_z2",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e101",
+     "guard": [
+      "!o4_x4_ge_30"
+     ],
+     "outputs": [
+      "o4_z2"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e101",
+     "guard": [
+      "o4_x4_ge_30"
+     ],
+     "outputs": [
+      "o2_z5",
+      "o1_z2",
+      "o1_z0",
+      "o2_z1",
+      "o2_z3",
+      "o1_z0"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e101",
+     "guard": [
+      "!o2_x2"
+     ],
+     "outputs": [
+      "o4_z1",
+      "o1_z1",
+      "o1_z0"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e101",
+     "guard": [
+      "o2_x2"
+     ],
+     "outputs": [
+      "o2_z6",
+      "o1_z0"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e101",
+     "guard": [
+      "o2_x1"
+     ],
+     "outputs": [
+      "o2_z2",
+      "o2_z14",
+      "o2_z15",
+      "o2_z9",
+      "o2_z6",
+      "o1_z0"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e101",
+     "guard": [
+      "!o2_x1",
+      "!o2_x3_ge_3"
+     ],
+     "outputs": [
+      "o2_z6",
+      "o2_z7",
+      "o2_z1",
+      "o2_z3",
+      "o1_z0"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e101",
+     "guard": [
+      "!o2_x1",
+      "o2_x3_ge_3"
+     ],
+     "outputs": [
+      "o2_z6",
+      "o2_z1",
+      "o2_z3",
+      "o1_z0"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e102",
+     "guard": [],
+     "outputs": [
+      "o2_z6",
+      "o2_z4",
+      "o2_z9",
+      "o2_z1",
+      "o2_z3",
+      "o1_z0"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "event": "e80",
+     "guard": [],
+     "outputs": [
+      "o2_z9",
+      "o2_z8"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 2,
+     "event": "e81",
+     "guard": [],
+     "outputs": [
+      "o2_z1",
+      "o2_z3",
+      "o1_z0"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "name": "A3",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "stateP",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "stateQ",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e82",
+     "kind": "from",
+     "automaton": "A2"
+    },
+    {
+     "id": "o3_p",
+     "kind": "env"
+    },
+    {
+     "id": "!o3_p",
+     "kind": "env"
+    },
+    {
+     "id": "o3_q",
+     "kind": "env"
+    },
+    {
+     "id": "!o3_q",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z10",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z11",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e82",
+     "guard": [
+      "!o3_p"
+     ],
+     "outputs": [
+      "o2_z10"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e82",
+     "guard": [
+      "o3_p"
+     ],
+     "outputs": [
+      "o2_z11"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e82",
+     "guard": [
+      "o3_q"
+     ],
+     "outputs": [
+      "o2_z10"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e82",
+     "guard": [
+      "!o3_q"
+     ],
+     "outputs": [
+      "o2_z11"
+     ]
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "A1",
+  "A2",
+  "A3"
+ ]
+}

@@ -1,0 +1,476 @@
+{
+ "name": "vending/vending-machine",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/vending/",
+  "file": "vending-machine.unimod"
+ },
+ "automata": [
+  {
+   "id": "A1",
+   "name": "A1",
+   "start": 1,
+   "states": [
+    {
+     "id": 0,
+     "name": "2. Финальное состояние",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "1. Готов к обслуживанию",
+     "nested": [
+      "A2"
+     ]
+    }
+   ],
+   "events": [
+    {
+     "id": "e3",
+     "kind": "env"
+    },
+    {
+     "id": "e1",
+     "kind": "env"
+    },
+    {
+     "id": "e2",
+     "kind": "env"
+    },
+    {
+     "id": "e5",
+     "kind": "env"
+    },
+    {
+     "id": "e4",
+     "kind": "env"
+    },
+    {
+     "id": "e6",
+     "kind": "env"
+    },
+    {
+     "id": "o2_x1",
+     "kind": "env"
+    },
+    {
+     "id": "!o2_x1",
+     "kind": "env"
+    },
+    {
+     "id": "o2_x3",
+     "kind": "env"
+    },
+    {
+     "id": "!o2_x3",
+     "kind": "env"
+    },
+    {
+     "id": "o2_x4",
+     "kind": "env"
+    },
+    {
+     "id": "!o2_x4",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z10",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z13",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z4",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z8",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z4",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e3",
+     "guard": [
+      "o2_x3"
+     ],
+     "outputs": [
+      "o2_z4",
+      "o1_z10",
+      "o1_z4"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e3",
+     "guard": [
+      "!o2_x3"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e1",
+     "guard": [
+      "o2_x1",
+      "o2_x4"
+     ],
+     "outputs": [
+      "o2_z2",
+      "o1_z8"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e1",
+     "guard": [
+      "!o2_x1"
+     ],
+     "outputs": [
+      "o2_z2",
+      "o1_z2"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e1",
+     "guard": [
+      "o2_x1",
+      "!o2_x4"
+     ],
+     "outputs": [
+      "o2_z1",
+      "o1_z10"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e6",
+     "guard": [],
+     "outputs": [
+      "o1_z13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "A2",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "1. Прием денег",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "6. Финальное состояние",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "3. Выдача напитка",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "2. Приготовление напитка",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e2",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "e4",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "e5",
+     "kind": "from",
+     "automaton": "A1"
+    },
+    {
+     "id": "o2_x2",
+     "kind": "env"
+    },
+    {
+     "id": "!o2_x2",
+     "kind": "env"
+    },
+    {
+     "id": "o2_x3",
+     "kind": "env"
+    },
+    {
+     "id": "!o2_x3",
+     "kind": "env"
+    },
+    {
+     "id": "o3_x1",
+     "kind": "env"
+    },
+    {
+     "id": "!o3_x1",
+     "kind": "env"
+    },
+    {
+     "id": "o3_x2",
+     "kind": "env"
+    },
+    {
+     "id": "!o3_x2",
+     "kind": "env"
+    },
+    {
+     "id": "o4_x1",
+     "kind": "env"
+    },
+    {
+     "id": "!o4_x1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z10",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z12",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z3",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z5",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z6",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z7",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z9",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z3",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z4",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z3",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z4",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z5",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z6",
+     "kind": "env"
+    },
+    {
+     "id": "o4_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o4_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o4_z3",
+     "kind": "env"
+    },
+    {
+     "id": "o4_z4",
+     "kind": "env"
+    },
+    {
+     "id": "o5_z1",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e2",
+     "guard": [
+      "!o2_x2",
+      "o2_x3",
+      "!o3_x1"
+     ],
+     "outputs": [
+      "o1_z3"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 3,
+     "event": "e2",
+     "guard": [
+      "o2_x2",
+      "o2_x3",
+      "!o3_x1"
+     ],
+     "outputs": [
+      "o1_z5",
+      "o2_z3",
+      "o1_z10",
+      "o3_z1",
+      "o3_z4",
+      "o3_z2",
+      "o3_z5",
+      "o3_z3"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e2",
+     "guard": [
+      "o2_x3",
+      "o3_x1"
+     ],
+     "outputs": [
+      "o1_z7"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e2",
+     "guard": [
+      "!o2_x3"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e4",
+     "guard": [
+      "o3_x2"
+     ],
+     "outputs": [
+      "o2_z4",
+      "o1_z10",
+      "o1_z9",
+      "o3_z6",
+      "o4_z4",
+      "o5_z1"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e4",
+     "guard": [
+      "o4_x1"
+     ],
+     "outputs": [
+      "o2_z4",
+      "o1_z10",
+      "o1_z9",
+      "o3_z6",
+      "o4_z4",
+      "o5_z1"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e4",
+     "guard": [
+      "!o3_x2",
+      "!o4_x1"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 3,
+     "to": 2,
+     "event": "e5",
+     "guard": [
+      "o3_x1"
+     ],
+     "outputs": [
+      "o1_z12",
+      "o4_z1",
+      "o4_z3",
+      "o4_z2",
+      "o1_z6"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 2,
+     "event": "e5",
+     "guard": [
+      "!o3_x1"
+     ],
+     "outputs": [
+      "o4_z1",
+      "o4_z3",
+      "o4_z2",
+      "o1_z6"
+     ]
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "A1",
+  "A2"
+ ]
+}
