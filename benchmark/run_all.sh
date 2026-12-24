@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 for f in systems/*.json; do
   s=$(basename "$f" .json)
   start=$(date +%s)
-  line=$(timeout "$LIMIT" java -Xmx6g -jar "$JAR" run "$f" 2>/dev/null | grep '^RESULT ' | sed 's/^RESULT //')
+  line=$(timeout "$LIMIT" java -Xmx6g -cp "$JAR" BenchKt run "$f" 2>/dev/null | grep '^RESULT ' | sed 's/^RESULT //')
   [ -z "$line" ] && line="{\"system\": \"$s\", \"status\": \"timeout\", \"limit_s\": $LIMIT}"
   echo "$line" >> results.jsonl
   echo "$s $(( $(date +%s) - start ))s $(echo "$line" | cut -c1-160)"

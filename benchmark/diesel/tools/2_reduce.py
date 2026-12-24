@@ -19,22 +19,23 @@ P={'x721':[{'x280','x360'},{'x290','x370'},{'x300','x380'}],'x722':[{'x280','x39
 import itertools
 def neg(T): return [frozenset('!'+x for x in c) for c in itertools.product(*T)]
 for x in d['automata']:
-    G={}; order=[]
+    # the order of transitions is their priority: only neighbours with the same target, event and outputs are joined
+    runs=[]
     for t in x['transitions']:
         k=(t['from'],t['to'],t['event'],tuple(t['outputs']))
-        if k not in G: G[k]=[]; order.append(k)
-        G[k].append(t)
+        mine=[r for r in runs if r[0][0]==k[0] and r[0][2]==k[2]]   # transitions of one state and one event compete
+        if mine and mine[-1][0]==k: mine[-1][1].append(t)
+        else: runs.append((k,[t]))
     out=[]
-    for k in order:
-        gs=[frozenset(t.get('guard') or []) for t in G[k]]
+    for k,ts in runs:
+        gs=[frozenset(t.get('guard') or []) for t in ts]
         for n,T in P.items():
             for terms,lit in (([frozenset(c) for c in T],n),(neg(T),'!'+n)):
                 for base in {g-terms[0] for g in gs if terms[0]<=g}:
                     if all(base|c in gs for c in terms):
                         i=min(gs.index(base|c) for c in terms); full={base|c for c in terms}
                         gs=[(base|{lit}) if j==i else g for j,g in enumerate(gs) if j==i or g not in full]
-        for g in gs: out.append({**G[k][0],'guard':sorted(g)})
-    # priority: groups keep their order; terms of one group are together already in the source
+        for g in gs: out.append({**ts[0],'guard':sorted(g)})
     if len(out)!=len(x['transitions']): print(x['id'],len(x['transitions']),'->',len(out))
     x['transitions']=out
     for g in {g for t in out for g in t['guard']}:

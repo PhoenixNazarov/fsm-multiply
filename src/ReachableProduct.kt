@@ -21,6 +21,10 @@ class ReachableProduct(private val system: List<Automaton>, private val members:
     private var known: Map<String, Boolean> = mapOf()
     private val outerState = HashMap<String, AutomationStateEventInput>()
     private lateinit var cur: IntArray
+
+    /** Transitions of the original automata that are treated as absent (what would change without them). */
+    var disabled: Set<java.util.UUID> = setOf()
+    private val fired = ArrayList<Pair<String, Transition>>()
     private lateinit var out: MutableList<EventInput>
 
     private fun value(name: String): Boolean {
@@ -51,7 +55,8 @@ class ReachableProduct(private val system: List<Automaton>, private val members:
         val a = inside[i]
         val from = a.getTransitionFromState(cur[i])
         val t = from.filter { it.eventId == event }.ifEmpty { from.filter { it.eventId == "*" } }
-            .firstOrNull { t -> t.inputIds.all { holds(ev[i].getValue(it)) } } ?: return
+            .firstOrNull { t -> t.uuid !in disabled && t.inputIds.all { holds(ev[i].getValue(it)) } } ?: return
+        fired += members[i] to t
         cur[i] = t.toStateId
         for (o in t.enterEventsId + a.getState(t.toStateId).enterEventsId) {
             val e = ev[i].getValue(o)
@@ -102,38 +107,57 @@ class ReachableProduct(private val system: List<Automaton>, private val members:
         return res
     }
 
-    fun build(maxStates: Int = 100_000, simplify: Boolean = true): Automaton {
+    /**
+     * One step of the walk: from a combination of states (in the order of members) by [event] to another one;
+     * [conditions] are only those the guards asked for; [fired] are the transitions of the original automata.
+     */
+    class Case(val from: List<Int>, val event: String, val conditions: Map<String, Boolean>, val to: List<Int>,
+               val outputs: List<EventInput>, val fired: List<Pair<String, Transition>>)
+
+    val start: List<Int> get() = inside.map { it.startStateId }
+
+    /** Visits every reachable combination once; returns them in the order they are found. */
+    fun walk(maxStates: Int = 100_000, onCase: (Case) -> Unit): Set<List<Int>> {
         val inputs = inputs()
-        val ids = LinkedHashMap<List<Int>, Int>()
-        val start = inside.map { it.startStateId }
-        ids[start] = 0
+        val seen = linkedSetOf(start)
         val queue = ArrayDeque(listOf(start))
-        val raw = ArrayList<Transition>()
-        val literals = LinkedHashMap<String, EventInput>()
         while (queue.isNotEmpty()) {
             val s = queue.removeFirst()
             for ((event, enter) in inputs) {
                 val todo = ArrayDeque(listOf(mapOf<String, Boolean>()))
                 while (todo.isNotEmpty()) {
                     val k = todo.removeLast()
-                    known = k; cur = s.toIntArray(); out = mutableListOf()
+                    known = k; cur = s.toIntArray(); out = mutableListOf(); fired.clear()
                     try { enter() } catch (a: Ask) {
                         todo += k + (a.literal to false); todo += k + (a.literal to true); continue
                     }
                     val next = cur.toList()
-                    if (next == s && out.isEmpty()) continue
-                    val to = ids.getOrPut(next) { queue += next; ids.size }
-                    check(ids.size <= maxStates) { "more than $maxStates states" }
-                    val guard = k.map { (n, v) ->
-                        val st = outerState[n]
-                        val id = if (v) n else if (st != null) n.replace("=", "!=") else "!$n"
-                        literals.getOrPut(id) { st?.copy(id = id, eq = v) ?: EnvironmentEventInput(id) }
-                        id
-                    }
-                    raw += Transition(ids.getValue(s), to, event, guard, out.map { it.id })
-                    out.forEach { literals.putIfAbsent(it.id, it) }
+                    if (seen.add(next)) { queue += next; check(seen.size <= maxStates) { "more than $maxStates states" } }
+                    onCase(Case(s, event, k, next, out, fired.toList()))
                 }
             }
+        }
+        return seen
+    }
+
+    fun build(maxStates: Int = 100_000, simplify: Boolean = true): Automaton {
+        val inputs = inputs()
+        val ids = LinkedHashMap<List<Int>, Int>()
+        ids[start] = 0
+        val raw = ArrayList<Transition>()
+        val literals = LinkedHashMap<String, EventInput>()
+        walk(maxStates) { c ->
+            if (c.to == c.from && c.outputs.isEmpty()) return@walk
+            val from = ids.getValue(c.from)
+            val to = ids.getOrPut(c.to) { ids.size }
+            val guard = c.conditions.map { (n, v) ->
+                val st = outerState[n]
+                val id = if (v) n else if (st != null) n.replace("=", "!=") else "!$n"
+                literals.getOrPut(id) { st?.copy(id = id, eq = v) ?: EnvironmentEventInput(id) }
+                id
+            }
+            raw += Transition(from, to, c.event, guard, c.outputs.map { it.id })
+            c.outputs.forEach { literals.putIfAbsent(it.id, it) }
         }
         val sender = system.firstOrNull { p -> p.id.first() !in index && p.states.any { st -> members[0] in st.nestedFsmIds } }?.id?.first()
         val events = inputs.keys.map { if (sender == null) EnvironmentEventInput(it) else AutomationEventInput(it, null, sender) } + literals.values

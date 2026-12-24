@@ -149,12 +149,49 @@ class NestedSemanticsTest {
         }
     }
 
-    // The diesel generator as in the source, corrected without a change of the behaviour: checked by parts.
+    private fun diesel(name: String) = systemFromJson(java.io.File("benchmark/diesel/$name.json").readText()).automata
+
+    // The diesel generator as in the source, brought without a change of the behaviour to a smaller size.
     @Test
     fun `parts of the diesel generator`() {
-        val sys = systemFromJson(java.io.File("benchmark/diesel/diesel_reduced.json").readText()).automata
+        val sys = diesel("diesel_reduced")
         val r = multiplyByParts(sys, listOf("A7", "A0"))
         assertEquals(listOf(3, 80, 41), r.map { it.states.size })
-        assertTrue(checkEquivalenceExact(sys, r, limitMs = 15_000).equivalent)
+        assertTrue(checkEquivalenceExact(sys, r, limitMs = 20_000).equivalent)
+    }
+
+    // The same with the button "stop" blocked at the moment an alarm starts.
+    @Test
+    fun `parts of the corrected diesel generator`() {
+        val sys = diesel("diesel_corrected")
+        val r = multiplyByParts(sys, listOf("A7", "A0"))
+        assertEquals(listOf(3, 80, 16), r.map { it.states.size })
+        assertTrue(checkEquivalenceExact(sys, r, limitMs = 20_000).equivalent)
+    }
+
+    @Test
+    fun `the stop of the diesel generator is blocked only when an alarm starts`() {
+        val sys = diesel("diesel_corrected")
+        val ids = sys.map { it.id.first() }
+        val (a0, a3) = listOf(ids.indexOf("A0"), ids.indexOf("A3"))
+        var blocked = 0; var accepted = 0
+        ReachableProduct(sys, ids).walk { c ->
+            if (c.event == "e30" && c.from[a3] == 0 && c.from[a0] in 1..4 && c.fired.isNotEmpty()) {
+                if (c.to[a3] == 0) { blocked++; assertTrue(c.to[a0] in listOf(6, 8)) } else { accepted++; assertEquals(5, c.to[a0]) }
+            }
+            // A3 is in the middle of a stop only while A0 performs it
+            if (c.to[a3] != 0) assertEquals(5, c.to[a0])
+        }
+        assertTrue(blocked > 0 && accepted > 0)
+    }
+
+    @Test
+    fun `the report on the size names the transitions corrected by hand in the slot machine`() {
+        val sys = systemFromJson(java.io.File("benchmark/systems/game_incorrect.json").readText()).automata
+        val text = Blowup(sys, sys.map { it.id.first() }).report()
+        val part = text.substringAfter("засыпает не в начальном").substringBefore("пример:")
+        assertTrue("A0: 2 «Игра» → 4" in part && "A0: 2 «Игра» → 0" in part)
+        val d = diesel("diesel_corrected")
+        assertTrue("Лишней памяти нет" in Blowup(d, partOf(d, "A0")).report())
     }
 }

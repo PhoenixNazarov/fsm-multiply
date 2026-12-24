@@ -67,14 +67,44 @@ Source: Tukkel, Shalyto, 2002, https://is.ifmo.ru/download/short_dg.pdf. The fil
 | `diesel_source.json` | the fragment as in the source (20 differences of the first transfer corrected) | 12 558 |
 | `diesel_reset.json` | A8, A1, A15 are quietly reset when their parent leaves the state: the source initialises them on every entry anyway | 1 760 |
 | `diesel_reduced.json` | compound conditions are single inputs, as the functions C721, C722 of the source | 1 760 |
-| `diesel_reduced.json` by parts | `multiplyByParts(system, listOf("A7", "A0"))`: A20, A7 with A71 and A72, A0 with A1, A15, A3, A8 | 3 + 80 + 41 |
+| `diesel_corrected.json` | the button "stop" is not accepted at the moment an alarm starts; CHANGES the behaviour, see below | 619 |
 
-The upper bound (product of the numbers of states) is 388 800. The parts have 7 + 3944 + 489 transitions; the whole
-system has about 6 million different steps. `diesel_reset` is equivalent to `diesel_source`, and the parts to
-`diesel_reduced`, on all input sequences. `diesel_reduced` differs from `diesel_reset` only in the notation of
-conditions. The pairwise multiplier loses addressed events when a transition sends many of them, so these files are
-built with `ReachableProduct`. `z870` ("initialisation of all control automata") has no text in the source; here it
-means "all nested automata to state 0".
+The upper bound (product of the numbers of states) is 388 800. The first three files are equivalent to each other
+on all input sequences. `z870` ("initialisation of all control automata") has no text in the source; here it means
+"all nested automata to state 0". The pairwise multiplier loses addressed events when a transition sends many of
+them, so these files are built with `ReachableProduct`, by parts (`multiplyByParts(system, listOf("A7", "A0"))`):
+
+| part | `diesel_reduced`: states / transitions | `diesel_corrected`: states / transitions |
+|---|---|---|
+| A20 | 3 / 7 | 3 / 7 |
+| A7 with A71, A72 | 80 / 3944 | 80 / 3944 |
+| A0 with A1, A15, A3, A8 | 41 / 489 | 16 / 169 |
+
+The parts are equivalent to the whole system on all input sequences for both files (`tests/NestedSemanticsTest.kt`).
+
+**Comparison with the source.** The C text of the thirteen functions of the fragment was extracted from the
+document, compiled and run side by side with `diesel_source.json` from all 12 558 reachable states with every event
+and every combination of the asked conditions (59 million cases): the new states and the outputs are the same. A
+deliberately spoiled C text was detected. Assumptions: `e0` comes from outside only before the first start;
+automata outside the fragment are free inputs, the states of A74, A77, A78 are never the asked ones. The C text is
+not stored here, so this comparison is not part of the tests.
+
+**The defect behind the correction.** If an alarm starts in the same step in which "stop" is pressed (`e30`), A3
+begins the normal stop (0 → 2) and A0 goes to an alarm state (6 or 8), where A3 is not nested. A3 sleeps in the
+middle of the stop, and after the alarm the next "prepare for start" is answered by a stop. `3_block.py` adds the
+guards `!y4`, `y7!=2`, `y7!=4` to the transition 0 → 2 of A3, as `y2=0` was added in the slot machine. The new guards
+stop the transition only in steps in which A0 goes to 6 or 8 (tested).
+
+## Why a product is large
+
+    java -Dstdout.encoding=UTF-8 -cp <jar> BlowupKt system.json [root of a part]
+
+`src/Blowup.kt` counts the reachable combinations without building the product and reports: nested automata that
+sleep outside their start state, how many combinations this memory costs and which transitions cause it, with an
+example; parts that work independently and are better checked separately; transitions and conditions met in most
+steps; how many combinations disappear without a given transition. On the slot machine before corrections it names
+the two transitions of A0 by `e05` that were corrected by hand, on the diesel generator the transitions of A0 to the
+alarm states.
 
 ## What the first transfer of the diesel generator showed
 
