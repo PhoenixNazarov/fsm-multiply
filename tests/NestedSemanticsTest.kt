@@ -116,4 +116,45 @@ class NestedSemanticsTest {
         val sys = system(aut("P", null, listOf("C"), null, "zP"), aut("C", "P", listOf(), "x1", "zC").replace("\"e\"", "\"lost\""))
         assertEquals(listOf("C" to "lost"), checkApplicability(sys).neverSent)
     }
+
+    @Test
+    fun `a callback through nesting is found`() {
+        val sys = systemFromJson("""{"name":"t","automata":[
+            {"id":"A","name":"A","start":0,"states":[{"id":0,"name":"a","nested":["B"]}],"events":[{"id":"e","kind":"env"},{"id":"f","kind":"from","automaton":"B"},{"id":"zA","kind":"env"}],
+             "transitions":[{"from":0,"to":0,"event":"f","outputs":["zA"]}]},
+            {"id":"B","name":"B","start":0,"states":[{"id":0,"name":"b"}],"events":[{"id":"e","kind":"from","automaton":"A"},{"id":"f","kind":"from","automaton":"A"}],
+             "transitions":[{"from":0,"to":0,"event":"e","outputs":["f"]},{"from":0,"to":0,"event":"f","outputs":["f"]}]}]}""").automata
+        assertEquals(listOf(Callback("B", "A", "f", "f")), findCallbacks(sys))
+    }
+
+    @Test
+    fun `the product built at once is the same as the pairwise one`() {
+        for ((name, size) in listOf("game" to 9, "game_jackpot" to 9, "unimod__plates__FlyingPlate" to 31, "unimod__la_redada__GameModel" to 40)) {
+            val sys = systemFromJson(java.io.File("benchmark/systems/$name.json").readText()).automata
+            val p = ReachableProduct(sys).build()
+            assertEquals(size, p.states.size)
+            val r = checkEquivalenceExact(sys, listOf(p))
+            assertTrue(r.equivalent && r.complete)
+        }
+    }
+
+    @Test
+    fun `exact check finds a wrong product`() {
+        val sys = systemFromJson(java.io.File("benchmark/systems/game_jackpot.json").readText()).automata
+        val p = ReachableProduct(sys).build()
+        for (k in p.transitions.indices) {
+            val bad = p.copy(transitions = p.transitions.mapIndexed { i, t -> if (i == k) t.copy(enterEventsId = t.enterEventsId + "z01x") else t },
+                events = p.events + EnvironmentEventInput("z01x"))
+            assertTrue(!checkEquivalenceExact(sys, listOf(bad)).equivalent)
+        }
+    }
+
+    // The diesel generator as in the source, corrected without a change of the behaviour: checked by parts.
+    @Test
+    fun `parts of the diesel generator`() {
+        val sys = systemFromJson(java.io.File("benchmark/diesel/diesel_reduced.json").readText()).automata
+        val r = multiplyByParts(sys, listOf("A7", "A0"))
+        assertEquals(listOf(3, 80, 41), r.map { it.states.size })
+        assertTrue(checkEquivalenceExact(sys, r, limitMs = 15_000).equivalent)
+    }
 }

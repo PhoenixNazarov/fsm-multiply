@@ -142,6 +142,10 @@ fun findCallbacks(system: List<Automaton>): List<Callback> {
                 res += Callback(a.key(), b, e, back)
             }
         }
+        // a is nested in b: the event a sends to b comes back to a with the nested delivery, and a answers it to b
+        if (a.key() in nestedPart(system, b)) a.transitions.filter { it.eventId == e }.forEach { ta ->
+            a.sentEvents(ta).filter { it.second == b }.forEach { (back, _) -> res += Callback(a.key(), b, e, back) }
+        }
     }
     return res.distinct()
 }

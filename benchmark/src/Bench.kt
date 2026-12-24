@@ -90,6 +90,13 @@ fun run(file: File): Map<String, Any?> {
     val te = System.nanoTime()
     res["equivalent"] = checkEquivalence(original, product)
     res["equivalence_ms"] = (System.nanoTime() - te) / 1_000_000
+    // exact: all reachable pairs of states, all events, all combinations of the conditions the guards ask for
+    val tx = System.nanoTime()
+    val exact = checkEquivalenceExact(original, listOf(product))
+    res["equivalent_all_words"] = exact.equivalent && exact.complete
+    res["exact_cases"] = exact.cases
+    res["exact_ms"] = (System.nanoTime() - tx) / 1_000_000
+    res["reachable_combinations"] = ReachableProduct(original).build(simplify = false).states.size
     res["status"] = "ok"
     return res
 }

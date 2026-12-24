@@ -7,8 +7,9 @@ against the original system; results go to `results.jsonl`, the summary table to
 ## Sources
 
 * `game*.json`, `diesel_generator.json` – the systems of this repository (`tests/`): the slot machine of the
-  previous work, the same before corrections, the slot machine with jackpot (all nesting cases) and a fragment of
-  the diesel generator control system.
+  previous work, the same before corrections, the slot machine with jackpot (all nesting cases) and the first
+  transfer of a fragment of the diesel generator control system. This transfer is INCOMPLETE (ten events never
+  arrive, nested automata are not initialised on entry); the model checked against the source is in `diesel/`.
 * `unimod__*.json` – UniMod projects of the course "Automata-based programming" (ITMO University),
   https://is.ifmo.ru/unimod-projects/. Each file names its project page in `source.url` and the model file in
   `source.file`. The models (`*.unimod`) are taken from the project archives as they are and converted by
@@ -50,7 +51,32 @@ system does not change, and the product is checked against the original system:
 The equivalence check sends only the events that trigger some transition (outputs are declared as environment
 events too, but they are not inputs).
 
-## What the diesel generator showed
+## Exact check
+
+Equivalence is checked on all input sequences, not up to a length (`checkEquivalenceExact` in `src/Modulator.kt`):
+all reachable pairs (states of the system, state of the product) are visited, every event is given with every
+combination of the conditions the guards ask for. All 37 systems pass. `src/ReachableProduct.kt` builds the product
+at once, by the rules of the system; for all 37 systems it has as many states as the pairwise product.
+
+## The diesel generator
+
+Source: Tukkel, Shalyto, 2002, https://is.ifmo.ru/download/short_dg.pdf. The files in `diesel/`:
+
+| file | what | reachable combinations |
+|---|---|---|
+| `diesel_source.json` | the fragment as in the source (20 differences of the first transfer corrected) | 12 558 |
+| `diesel_reset.json` | A8, A1, A15 are quietly reset when their parent leaves the state: the source initialises them on every entry anyway | 1 760 |
+| `diesel_reduced.json` | compound conditions are single inputs, as the functions C721, C722 of the source | 1 760 |
+| `diesel_reduced.json` by parts | `multiplyByParts(system, listOf("A7", "A0"))`: A20, A7 with A71 and A72, A0 with A1, A15, A3, A8 | 3 + 80 + 41 |
+
+The upper bound (product of the numbers of states) is 388 800. The parts have 7 + 3944 + 489 transitions; the whole
+system has about 6 million different steps. `diesel_reset` is equivalent to `diesel_source`, and the parts to
+`diesel_reduced`, on all input sequences. `diesel_reduced` differs from `diesel_reset` only in the notation of
+conditions. The pairwise multiplier loses addressed events when a transition sends many of them, so these files are
+built with `ReachableProduct`. `z870` ("initialisation of all control automata") has no text in the source; here it
+means "all nested automata to state 0".
+
+## What the first transfer of the diesel generator showed
 
 It did not finish in 1.5 h. The causes and fixes, each covered by `tests/NestedSemanticsTest.kt`:
 
