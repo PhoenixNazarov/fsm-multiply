@@ -456,9 +456,32 @@ class Multiplier(
             events = allEvents,
             transitions = transitions
         )
-        return if (simplify) simplifyGuards(product) else product
+        return if (simplify) simplifyGuards(mergeRepeatedStates(product)) else product
     }
 }
+
+/**
+ * One combination of states of the original automata may appear several times, once per set of outputs with which
+ * it is entered. The outgoing transitions are the same, so such states are merged into one and the outputs on
+ * entry are moved to the end of the incoming transitions (the simulator emits them in this order).
+ */
+fun mergeRepeatedStates(a: Automaton): Automaton {
+    val groups = a.states.groupBy { Triple(it.nativeStateByAutomaton, it.nestedFsmIds, it.nestedByAutomaton) }
+        .values.filter { it.size > 1 }
+    if (groups.isEmpty()) return a
+    val repOf = groups.flatMap { g -> g.map { it.id to g[0].id } }.toMap()
+    val entry = groups.flatten().associate { it.id to it.enterEventsId }
+    return a.copy(
+        startStateId = repOf[a.startStateId] ?: a.startStateId,
+        states = a.states.filter { (repOf[it.id] ?: it.id) == it.id }
+            .map { if (it.id in repOf) it.copy(enterEventsId = listOf()) else it },
+        transitions = a.transitions.filter { (repOf[it.fromStateId] ?: it.fromStateId) == it.fromStateId }.map { t ->
+            val rep = repOf[t.toStateId] ?: return@map t
+            t.copy(toStateId = rep, enterEventsId = t.enterEventsId + entry.getValue(t.toStateId))
+        },
+    )
+}
+
 /**
  * Multiplies the automata one by one in the given order: ((first * rest[0]) * rest[1]) * ...
  * The order matters: an automaton referenced by a guard must be multiplied no later than the

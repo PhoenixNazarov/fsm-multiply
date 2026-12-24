@@ -60,4 +60,13 @@ class NestedSemanticsTest {
         val sys = systemFromJson(java.io.File("benchmark/systems/diesel_generator.json").readText()).automata
         assertTrue(checkEquivalence(sys, productOf(sys).second))
     }
+
+    @Test
+    fun `a combination of states appears in the product once`() {
+        for (name in listOf("diesel_generator", "game_incorrect")) {
+            val sys = systemFromJson(java.io.File("benchmark/systems/$name.json").readText()).automata
+            val p = productOf(sys).second
+            assertEquals(p.states.size, p.states.map { it.nativeStateByAutomaton }.distinct().size)
+        }
+    }
 }
