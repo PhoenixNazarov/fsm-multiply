@@ -1,6 +1,5 @@
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 
@@ -43,17 +42,5 @@ class SystemsTest {
                 GameJackpot.buildA4(), GameJackpot.buildA3(),
             )
         }
-    }
-
-    @Disabled("Slow: the product grows to hundreds of states (283 after A0) and the run takes over 20 minutes")
-    @Test
-    fun `diesel generator - four levels of nesting`() {
-        val system = listOf(
-            DieselGenerator.buildA20(), DieselGenerator.buildA7(), DieselGenerator.buildA71(),
-            DieselGenerator.buildA72(), DieselGenerator.buildA0(), DieselGenerator.buildA1(),
-            DieselGenerator.buildA15(), DieselGenerator.buildA3(), DieselGenerator.buildA8(),
-        )
-        val product = multiplyChain(system[0], *system.drop(1).toTypedArray())
-        assertTrue(checkEquivalence(system, product))
     }
 }

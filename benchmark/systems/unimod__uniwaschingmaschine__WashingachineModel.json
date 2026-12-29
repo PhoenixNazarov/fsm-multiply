@@ -1,0 +1,67 @@
+{
+ "name": "uniwaschingmaschine/WashingachineModel",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/uniwaschingmaschine/",
+  "file": "WashingachineModel.unimod"
+ },
+ "automata": [
+  {
+   "id": "WModel",
+   "name": "WModel",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "WantStartModel",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "WantFinish",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "s2",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e000",
+     "kind": "env"
+    },
+    {
+     "id": "e001",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e000",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e001",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e001",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "WModel"
+ ]
+}

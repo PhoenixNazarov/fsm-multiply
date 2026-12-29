@@ -1,0 +1,890 @@
+{
+ "name": "daplayer/Daplayer",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/daplayer/",
+  "file": "Daplayer.unimod"
+ },
+ "automata": [
+  {
+   "id": "A0",
+   "name": "A0",
+   "start": 1,
+   "states": [
+    {
+     "id": 0,
+     "name": "Playback",
+     "nested": [
+      "A1"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "Disabled",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "Loading",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "s2",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e240",
+     "kind": "env"
+    },
+    {
+     "id": "e241",
+     "kind": "env"
+    },
+    {
+     "id": "On",
+     "kind": "env"
+    },
+    {
+     "id": "e203",
+     "kind": "env"
+    },
+    {
+     "id": "e202",
+     "kind": "env"
+    },
+    {
+     "id": "e250",
+     "kind": "env"
+    },
+    {
+     "id": "e310",
+     "kind": "env"
+    },
+    {
+     "id": "e101",
+     "kind": "env"
+    },
+    {
+     "id": "e221",
+     "kind": "env"
+    },
+    {
+     "id": "e220",
+     "kind": "env"
+    },
+    {
+     "id": "e301",
+     "kind": "env"
+    },
+    {
+     "id": "e102",
+     "kind": "env"
+    },
+    {
+     "id": "e210",
+     "kind": "env"
+    },
+    {
+     "id": "e212",
+     "kind": "env"
+    },
+    {
+     "id": "e410",
+     "kind": "env"
+    },
+    {
+     "id": "e211",
+     "kind": "env"
+    },
+    {
+     "id": "e412",
+     "kind": "env"
+    },
+    {
+     "id": "e411",
+     "kind": "env"
+    },
+    {
+     "id": "o_hold",
+     "kind": "env"
+    },
+    {
+     "id": "!o_hold",
+     "kind": "env"
+    },
+    {
+     "id": "Off_released_e203_o_hold_o_z302",
+     "kind": "env"
+    },
+    {
+     "id": "o_z001",
+     "kind": "env"
+    },
+    {
+     "id": "o_z002",
+     "kind": "env"
+    },
+    {
+     "id": "o_z101",
+     "kind": "env"
+    },
+    {
+     "id": "o_z110",
+     "kind": "env"
+    },
+    {
+     "id": "o_z111",
+     "kind": "env"
+    },
+    {
+     "id": "o_z302",
+     "kind": "env"
+    },
+    {
+     "id": "o_z310",
+     "kind": "env"
+    },
+    {
+     "id": "o_z311",
+     "kind": "env"
+    },
+    {
+     "id": "o_z320",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e221",
+     "guard": [
+      "!o_hold"
+     ],
+     "outputs": [
+      "o_z111",
+      "o_z101"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e221",
+     "guard": [
+      "o_hold"
+     ],
+     "outputs": [
+      "o_z101"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e220",
+     "guard": [
+      "!o_hold"
+     ],
+     "outputs": [
+      "o_z110",
+      "o_z101"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e220",
+     "guard": [
+      "o_hold"
+     ],
+     "outputs": [
+      "o_z101"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e301",
+     "guard": [],
+     "outputs": [
+      "o_z101"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e240",
+     "guard": [],
+     "outputs": [
+      "o_z310",
+      "o_z101"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e241",
+     "guard": [],
+     "outputs": [
+      "o_z311",
+      "o_z101"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "On",
+     "guard": [],
+     "outputs": [
+      "Off_released_e203_o_hold_o_z302",
+      "o_z101"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e203",
+     "guard": [
+      "o_hold"
+     ],
+     "outputs": [
+      "o_z101"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e202",
+     "guard": [
+      "o_hold"
+     ],
+     "outputs": [
+      "o_z101"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e250",
+     "guard": [
+      "!o_hold"
+     ],
+     "outputs": [
+      "o_z320",
+      "o_z101"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e250",
+     "guard": [
+      "o_hold"
+     ],
+     "outputs": [
+      "o_z101"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e310",
+     "guard": [],
+     "outputs": [
+      "o_z302",
+      "o_z001"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 3,
+     "event": "e101",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e202",
+     "guard": [
+      "o_hold"
+     ],
+     "outputs": [
+      "o_z001"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e202",
+     "guard": [
+      "!o_hold"
+     ],
+     "outputs": [
+      "o_z002"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e240",
+     "guard": [],
+     "outputs": [
+      "o_z310",
+      "o_z001"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e241",
+     "guard": [],
+     "outputs": [
+      "o_z311",
+      "o_z001"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e101",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e102",
+     "guard": [],
+     "outputs": [
+      "o_z101"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e240",
+     "guard": [],
+     "outputs": [
+      "o_z310",
+      "o_z001"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e241",
+     "guard": [],
+     "outputs": [
+      "o_z311",
+      "o_z001"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "event": "e101",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "A1",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Stopped",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Playing",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "Finished",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "Next",
+     "nested": []
+    },
+    {
+     "id": 4,
+     "name": "Previous",
+     "nested": []
+    },
+    {
+     "id": 5,
+     "name": "Paused",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e210",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e212",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e410",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e211",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e412",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "e411",
+     "kind": "from",
+     "automaton": "A0"
+    },
+    {
+     "id": "o_begin",
+     "kind": "env"
+    },
+    {
+     "id": "!o_begin",
+     "kind": "env"
+    },
+    {
+     "id": "o_hold",
+     "kind": "env"
+    },
+    {
+     "id": "!o_hold",
+     "kind": "env"
+    },
+    {
+     "id": "o_mode_eq_0",
+     "kind": "env"
+    },
+    {
+     "id": "!o_mode_eq_0",
+     "kind": "env"
+    },
+    {
+     "id": "o_mode_eq_1",
+     "kind": "env"
+    },
+    {
+     "id": "!o_mode_eq_1",
+     "kind": "env"
+    },
+    {
+     "id": "o_mode_eq_2",
+     "kind": "env"
+    },
+    {
+     "id": "!o_mode_eq_2",
+     "kind": "env"
+    },
+    {
+     "id": "o_mode_eq_3",
+     "kind": "env"
+    },
+    {
+     "id": "!o_mode_eq_3",
+     "kind": "env"
+    },
+    {
+     "id": "o_mode_ge_0",
+     "kind": "env"
+    },
+    {
+     "id": "!o_mode_ge_0",
+     "kind": "env"
+    },
+    {
+     "id": "o_mode_gt_3",
+     "kind": "env"
+    },
+    {
+     "id": "!o_mode_gt_3",
+     "kind": "env"
+    },
+    {
+     "id": "o_z101",
+     "kind": "env"
+    },
+    {
+     "id": "o_z120",
+     "kind": "env"
+    },
+    {
+     "id": "o_z121",
+     "kind": "env"
+    },
+    {
+     "id": "o_z122",
+     "kind": "env"
+    },
+    {
+     "id": "o_z130",
+     "kind": "env"
+    },
+    {
+     "id": "o_z131",
+     "kind": "env"
+    },
+    {
+     "id": "o_z132",
+     "kind": "env"
+    },
+    {
+     "id": "o_z133",
+     "kind": "env"
+    },
+    {
+     "id": "o_z134",
+     "kind": "env"
+    },
+    {
+     "id": "o_z135",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e210",
+     "guard": [
+      "o_hold"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e210",
+     "guard": [
+      "!o_hold"
+     ],
+     "outputs": [
+      "o_z120",
+      "o_z101"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e212",
+     "guard": [
+      "!o_hold",
+      "o_mode_eq_3"
+     ],
+     "outputs": [
+      "o_z133",
+      "o_z101"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e212",
+     "guard": [
+      "o_hold"
+     ],
+     "outputs": [
+      "o_z101"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "e212",
+     "guard": [
+      "!o_hold",
+      "!o_mode_eq_3"
+     ],
+     "outputs": [
+      "o_z132"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e410",
+     "guard": [
+      "o_mode_eq_1"
+     ],
+     "outputs": [
+      "o_z130",
+      "o_z101"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e410",
+     "guard": [
+      "!o_mode_eq_1",
+      "o_mode_eq_3"
+     ],
+     "outputs": [
+      "o_z133",
+      "o_z101"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e410",
+     "guard": [
+      "!o_mode_eq_1",
+      "!o_mode_eq_3",
+      "!o_mode_ge_0"
+     ],
+     "outputs": [
+      "o_z101"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e410",
+     "guard": [
+      "!o_mode_eq_1",
+      "!o_mode_eq_3",
+      "o_mode_gt_3"
+     ],
+     "outputs": [
+      "o_z101"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e410",
+     "guard": [
+      "o_mode_eq_0",
+      "!o_mode_eq_1",
+      "!o_mode_eq_3",
+      "o_mode_ge_0",
+      "!o_mode_gt_3"
+     ],
+     "outputs": [
+      "o_z132"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e410",
+     "guard": [
+      "!o_mode_eq_0",
+      "!o_mode_eq_1",
+      "o_mode_eq_2",
+      "!o_mode_eq_3",
+      "o_mode_ge_0",
+      "!o_mode_gt_3"
+     ],
+     "outputs": [
+      "o_z132"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e210",
+     "guard": [
+      "o_hold"
+     ],
+     "outputs": [
+      "o_z101"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 5,
+     "event": "e210",
+     "guard": [
+      "!o_hold"
+     ],
+     "outputs": [
+      "o_z121",
+      "o_z101"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e211",
+     "guard": [
+      "!o_begin",
+      "!o_hold"
+     ],
+     "outputs": [
+      "o_z130",
+      "o_z101"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e211",
+     "guard": [
+      "o_begin",
+      "o_mode_eq_3"
+     ],
+     "outputs": [
+      "o_z101"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e211",
+     "guard": [
+      "o_hold"
+     ],
+     "outputs": [
+      "o_z101"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 4,
+     "event": "e211",
+     "guard": [
+      "o_begin",
+      "!o_hold",
+      "!o_mode_eq_3"
+     ],
+     "outputs": [
+      "o_z131"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e412",
+     "guard": [
+      "o_mode_eq_0"
+     ],
+     "outputs": [
+      "o_z134"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e412",
+     "guard": [
+      "!o_mode_eq_0",
+      "o_mode_eq_2"
+     ],
+     "outputs": [
+      "o_z134",
+      "o_z101"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e412",
+     "guard": [
+      "!o_mode_eq_0",
+      "!o_mode_eq_2"
+     ],
+     "outputs": [
+      "o_z132"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e411",
+     "guard": [],
+     "outputs": [
+      "o_z101"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "event": "e411",
+     "guard": [],
+     "outputs": [
+      "o_z101"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "event": "e412",
+     "guard": [],
+     "outputs": [
+      "o_z134",
+      "o_z101"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "e411",
+     "guard": [],
+     "outputs": [
+      "o_z101"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "e412",
+     "guard": [],
+     "outputs": [
+      "o_z135",
+      "o_z101"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 1,
+     "event": "e210",
+     "guard": [
+      "!o_hold"
+     ],
+     "outputs": [
+      "o_z122",
+      "o_z101"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "event": "e210",
+     "guard": [
+      "o_hold"
+     ],
+     "outputs": [
+      "o_z101"
+     ]
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "A0",
+  "A1"
+ ]
+}

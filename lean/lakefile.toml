@@ -1,0 +1,10 @@
+name = "fsm-product"
+defaultTargets = ["FsmProduct"]
+
+[[lean_lib]]
+name = "FsmProduct"
+
+# Proofs for concrete systems, made separately: `lake build Concrete`.
+[[lean_lib]]
+name = "Concrete"
+globs = ["Concrete.+"]

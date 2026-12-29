@@ -13,35 +13,73 @@ private fun nestedFsmContribution(owner: CalculateAutomaton, companion: Calculat
     return if (owner.automaton.id.any { it in companion.state.nestedFsmIds }) ownIds else listOf()
 }
 
+private fun satisfiable(transitions: List<Transition>): Boolean {
+    val literals = transitions.flatMap { it.inputIds }.toSet()
+    return literals.none { it.startsWith("!") && it.removePrefix("!") in literals }
+}
+
 class Multiplier(
     private val automaton1: Automaton,
     private val automaton2: Automaton,
+    // simplify the guards of the product (see GuardSimplifier.kt); off only to check the simplification itself
+    private val simplify: Boolean = true,
 ) {
     private val pendingEvents = mutableSetOf<AutomationEventInput>()
     private val pendingTransitions = mutableMapOf<String, Transition>()
     private val guardTransitions = mutableMapOf<String, Transition>()
-    private val syntheticConditions = mutableSetOf<EnvironmentEventInput>()
+    private val syntheticConditions = mutableSetOf<EventInput>()
 
-    // Combinations of environment conditions (x01 / !x01 ...) under which none
-    // of the matched transitions of the handle can fire. "!x" is the negation
-    // of "x". Each combination is returned as a list of literals.
+    // Conditions under which none of the matched transitions of the handle can fire, as a disjunction of
+    // conjunctions: not (g1 or g2 ...) in DNF, built term by term with contradictory and absorbed terms removed.
+    // A term holds environment conditions (x01 / !x01) and conditions on the state of automata not yet in the
+    // product (y7=2 / y7!=2): those are not known at this step. (Conditions on automata already in the product
+    // hold for the matched transitions.) Before, only environment conditions were taken and all value
+    // combinations were enumerated, up to 10 conditions: a transition guarded only by y7=2 counted as
+    // unconditional, and the "does not react" case - with the reaction of the parent - was lost.
     private fun uncoveredConditions(
         handle: CalculateAutomaton,
         matched: List<CalculateAutomatonSubSpawn>,
     ): List<List<String>> {
-        val literalSets = matched.map { spawn ->
-            handle.getEvents(spawn.transition.inputIds).filterIsInstance<EnvironmentEventInput>().map { it.id }
+        val present = automaton1.id + automaton2.id
+        val byId = HashMap<String, EventInput>()
+        (automaton1.events + automaton2.events + handle.automaton.events + syntheticConditions).forEach { byId.putIfAbsent(it.id, it) }
+        val terms = matched.map { spawn ->
+            handle.getEvents(spawn.transition.inputIds).mapNotNull { e ->
+                when (e) {
+                    is EnvironmentEventInput -> e.id
+                    is AutomationStateEventInput -> if (e.automationId in present) null else e.id
+                    else -> null
+                }
+            }.toSet()
         }
-        if (literalSets.any { it.isEmpty() }) return listOf()
-        val names = literalSets.flatten().map { it.removePrefix("!") }.distinct().sorted()
-        if (names.size > 10) return listOf()
-        return (0 until (1 shl names.size)).mapNotNull { mask ->
-            val value = names.withIndex().associate { (i, name) -> name to (mask shr i and 1 == 1) }
-            fun holds(literal: String) =
-                value.getValue(literal.removePrefix("!")).let { if (literal.startsWith("!")) !it else it }
-            if (literalSets.any { set -> set.all(::holds) }) null
-            else names.map { if (value.getValue(it)) it else "!$it" }
+        if (terms.any { it.isEmpty() }) return listOf()
+        fun neg(id: String): String {
+            val e = byId[id]
+            if (e is AutomationStateEventInput) {
+                val other = byId.values.filterIsInstance<AutomationStateEventInput>()
+                    .firstOrNull { it.automationId == e.automationId && it.stateId == e.stateId && it.eq != e.eq }
+                if (other != null) return other.id
+                val nid = "${e.automationId}${if (e.eq) "!=" else "="}${e.stateId}"
+                val ne = AutomationStateEventInput(nid, null, e.automationId, e.stateId, !e.eq)
+                syntheticConditions += ne
+                byId[nid] = ne
+                return nid
+            }
+            return if (id.startsWith("!")) id.removePrefix("!") else "!$id"
         }
+        fun contradictory(c: Set<String>): Boolean {
+            val st = c.mapNotNull { byId[it] as? AutomationStateEventInput }
+            return c.any { !it.startsWith("!") && "!$it" in c } ||
+                st.any { a -> st.any { b -> a.automationId == b.automationId &&
+                    ((a.stateId == b.stateId && a.eq != b.eq) || (a.eq && b.eq && a.stateId != b.stateId)) } }
+        }
+        var out: List<Set<String>> = listOf(setOf())
+        for (t in terms) {
+            val next = out.flatMap { o -> t.map { l -> o + neg(l) } }.filter { !contradictory(it) }.distinct()
+            out = next.filter { c -> next.none { o -> o !== c && o.size < c.size && c.containsAll(o) } }
+            if (out.isEmpty()) return listOf()
+        }
+        return out.map { it.sorted() }
     }
 
     // When the handle's transitions on this event do not cover every
@@ -56,7 +94,7 @@ class Multiplier(
         val matched = spawn.makeSubSpawns()
         if (matched.isEmpty()) return@flatMap listOf()
         uncoveredConditions(spawn.handleCalculateAutomaton, matched).map { literals ->
-            val declared = (automaton1.events + automaton2.events).map { it.id }.toSet()
+            val declared = (automaton1.events + automaton2.events + syntheticConditions).map { it.id }.toSet()
             literals.filter { it !in declared }.forEach { syntheticConditions += EnvironmentEventInput(it) }
             val guard = guardTransitions.getOrPut(spawn.event.id + literals) {
                 Transition(fromStateId = -1, toStateId = -1, eventId = spawn.event.id, inputIds = literals)
@@ -66,6 +104,56 @@ class Multiplier(
                 transitions = nestedTransitions + guard,
             )
         }
+    }
+
+    // A nested automaton whose transitions on this event do not cover every
+    // combination of environment conditions does not react under the remaining
+    // ones. Its parent may still react then, so the "nested automaton stays"
+    // alternative, guarded by such a combination, is returned to the parent
+    // next to the nested automaton's own transitions.
+    private fun idleUnderUncovered(
+        pairs: List<Pair<CalculateAutomatonSpawn2, List<Transition>>>,
+    ): List<CalculateAutomatonExecution> = pairs.flatMap { (spawn, nestedTransitions) ->
+        if (nestedTransitions.isNotEmpty()) return@flatMap listOf()
+        val matched = spawn.makeSubSpawns()
+        if (matched.isEmpty()) return@flatMap listOf()
+        uncoveredConditions(spawn.handleCalculateAutomaton, matched).map { literals ->
+            val declared = (automaton1.events + automaton2.events + syntheticConditions).map { it.id }.toSet()
+            literals.filter { it !in declared }.forEach { syntheticConditions += EnvironmentEventInput(it) }
+            val guard = guardTransitions.getOrPut(spawn.event.id + literals) {
+                Transition(fromStateId = -1, toStateId = -1, eventId = spawn.event.id, inputIds = literals)
+            }
+            CalculateAutomatonExecution(
+                state = CalculateStateWithEntries(spawn.handleCalculateAutomaton, spawn.subCalculateAutomaton),
+                transitions = listOf(guard),
+            )
+        }
+    }
+
+    // The outputs of a receiver belong to the place of the addressed event in the outputs of the sender, not to the
+    // end of the step. A delivered reaction is put between two marks; outputsOf puts it in the right place.
+    private val marks = mutableMapOf<String, Transition>()
+    private fun mark(id: String) = marks.getOrPut(id) { Transition(fromStateId = -3, toStateId = -3, eventId = id) }
+    private fun delivered(event: AutomationEventInput, reaction: List<Transition>) =
+        if (reaction.isEmpty()) listOf() else listOf(mark("<" + event.id)) + reaction + mark(">")
+
+    private fun outputsOf(transitions: List<Transition>): List<String> {
+        var i = 0
+        fun block(): MutableList<String> {
+            val out = mutableListOf<String>()
+            while (i < transitions.size) {
+                val t = transitions[i++]
+                if (t.fromStateId != -3) out += t.enterEventsId
+                else if (t.eventId == ">") return out
+                else {
+                    val inner = block()
+                    val at = out.indexOf(t.eventId.drop(1))
+                    if (at >= 0) out.addAll(at + 1, inner) else out += inner
+                }
+            }
+            return out
+        }
+        return block()
     }
 
     private fun deliveryEvent(event: AutomationEventInput) =
@@ -108,6 +196,7 @@ class Multiplier(
     private fun executeSpawn(
         calculateAutomatonSpawn: CalculateAutomatonSpawn2,
         visitedHandleIds: Set<String> = emptySet(),
+        asNested: Boolean = false,
     ): List<CalculateAutomatonExecution> {
         val calculateAutomatonSpawns = mutableListOf<Pair<CalculateAutomatonSpawn2, List<Transition>>>()
         if (calculateAutomatonSpawn.subCalculateAutomaton.automaton.id.any { it in calculateAutomatonSpawn.handleCalculateAutomaton.state.nestedFsmIds }) {
@@ -126,6 +215,7 @@ class Multiplier(
                     subCalculateAutomaton = calculateAutomatonSpawn.handleCalculateAutomaton,
                 ),
                 visitedHandleIds + handleIds,
+                asNested = true,
             )
             calculateAutomatonSpawns.addAll(
                 nestedProcess.map {
@@ -171,6 +261,7 @@ class Multiplier(
                 nextSubSpawns.add(subSpawn)
             }
             for (it in automateTransitionEvents) {
+                val event = it
                 val pending = pendingNestedDeliveries(subSpawn.second, it)
                 val nextStates = executeSpawn(
                     CalculateAutomatonSpawn2(
@@ -185,8 +276,7 @@ class Multiplier(
                         second = it.state.first,
                         stateEvents = subSpawn.stateEvents + it.state.enterEvents
                     ).apply {
-                        transitions.addAll(it.transitions)
-                        transitions.addAll(pending)
+                        transitions.addAll(delivered(event, it.transitions + pending))
                     }
                 })
                 break // TODO: MAYBE FIX
@@ -216,6 +306,7 @@ class Multiplier(
                 resultSubSpawns.add(setState)
             }
             for (it in automateStateEvents) {
+                val event = it
                 val pending = pendingNestedDeliveries(setState.second, it)
                 val calculateSpawns = executeSpawn(
                     CalculateAutomatonSpawn2(
@@ -230,8 +321,7 @@ class Multiplier(
                         second = it.state.first,
                         stateEvents = setState.stateEvents + it.state.enterEvents
                     ).apply {
-                        transitions.addAll(it.transitions)
-                        transitions.addAll(pending)
+                        transitions.addAll(delivered(event, it.transitions + pending))
                     }
                 })
                 break // TODO: FIX
@@ -242,7 +332,8 @@ class Multiplier(
             CalculateAutomatonExecution(
                 state = CalculateStateWithEntries(it.first, it.second, it.stateEvents), transitions = it.transitions
             )
-        } + uncoveredNestedReactions(calculateAutomatonSpawns)
+        } + uncoveredNestedReactions(calculateAutomatonSpawns) +
+            (if (asNested) idleUnderUncovered(calculateAutomatonSpawns) else listOf())
     }
 
     fun multiply(): Automaton {
@@ -252,12 +343,15 @@ class Multiplier(
             (automaton1.getEvents(automaton1.startState.enterEventsId) + automaton2.getEvents(automaton2.startState.enterEventsId)).toSet()
         )
 
-        val stack = mutableListOf(CalculateAutomatonExecution(state = calc))
+        val stack = ArrayDeque(listOf(CalculateAutomatonExecution(state = calc)))
         val executions = mutableSetOf<CalculateAutomatonExecution>()
+        // The outgoing transitions of a product state depend on the state only, not on the transition that led to
+        // it, so every state is expanded once.
+        val expanded = HashSet<CalculateStateWithEntries>()
         val calculateTransitions =
             mutableMapOf<CalculateStateWithEntries, MutableMap<CalculateStateWithEntries, MutableSet<List<Transition>>>>()
         while (stack.isNotEmpty()) {
-            var process = stack.removeAt(0)
+            var process = stack.removeFirst()
             if (process.state.first.automaton.id.joinToString(",") > process.state.second.automaton.id.joinToString(",")) {
                 process = process.copy(
                     state = CalculateStateWithEntries(
@@ -267,7 +361,7 @@ class Multiplier(
                     )
                 )
             }
-            if (process in executions) {
+            if (!expanded.add(process.state)) {
                 continue
             }
             executions.add(process)
@@ -275,7 +369,10 @@ class Multiplier(
             val envSpawns =
                 process.state.first.getSpawn(process.state.second) + process.state.second.getSpawn(process.state.first)
 
-            val newSpawn = envSpawns.flatMap { executeSpawn(it) }.filter { it.transitions.isNotEmpty() }
+            // A combination whose guard needs a condition and its negation (x and !x) never fires: such
+            // product transitions and the states reachable only through them are not built.
+            val newSpawn = envSpawns.flatMap { executeSpawn(it) }
+                .filter { it.transitions.isNotEmpty() && satisfiable(it.transitions) }
 
             if (process.state !in calculateTransitions) {
                 calculateTransitions[process.state] = mutableMapOf()
@@ -362,8 +459,7 @@ class Multiplier(
                         inputIds = it3
                             .flatMap { it4 -> it4.inputIds }
                             .filter { it4 -> it4 in allEventsById },
-                        enterEventsId = it3
-                            .flatMap { it4 -> it4.enterEventsId }
+                        enterEventsId = outputsOf(it3)
                             .filter { it4 -> it4 in allEventsById },
                         referencesUUID = it3.flatMap { it4 -> it4.referencesUUID + it4.uuid }
                     )
@@ -371,20 +467,46 @@ class Multiplier(
             }
         }
 
-        return Automaton(
+        val product = Automaton(
             name = "${automaton1.name} x ${automaton2.name}",
             id = automaton1.id + automaton2.id,
-            startStateId = states[CalculateStateWithEntriesId(
-                calc.first.state.id,
-                calc.second.state.id,
-                calc.enterEvents.map { it.id }.toSet()
-            )]!!.id,
+            // the pair is stored in the order of the automaton ids (see the loop above)
+            startStateId = states[
+                if (automaton1.id.joinToString(",") > automaton2.id.joinToString(","))
+                    CalculateStateWithEntriesId(calc.second.state.id, calc.first.state.id, calc.enterEvents.map { it.id }.toSet())
+                else
+                    CalculateStateWithEntriesId(calc.first.state.id, calc.second.state.id, calc.enterEvents.map { it.id }.toSet())
+            ]!!.id,
             states = states.values.toList(),
             events = allEvents,
             transitions = transitions
         )
+        return if (simplify) simplifyGuards(mergeRepeatedStates(product)) else product
     }
 }
+
+/**
+ * One combination of states of the original automata may appear several times, once per set of outputs with which
+ * it is entered. The outgoing transitions are the same, so such states are merged into one and the outputs on
+ * entry are moved to the end of the incoming transitions (the simulator emits them in this order).
+ */
+fun mergeRepeatedStates(a: Automaton): Automaton {
+    val groups = a.states.groupBy { Triple(it.nativeStateByAutomaton, it.nestedFsmIds, it.nestedByAutomaton) }
+        .values.filter { it.size > 1 }
+    if (groups.isEmpty()) return a
+    val repOf = groups.flatMap { g -> g.map { it.id to g[0].id } }.toMap()
+    val entry = groups.flatten().associate { it.id to it.enterEventsId }
+    return a.copy(
+        startStateId = repOf[a.startStateId] ?: a.startStateId,
+        states = a.states.filter { (repOf[it.id] ?: it.id) == it.id }
+            .map { if (it.id in repOf) it.copy(enterEventsId = listOf()) else it },
+        transitions = a.transitions.filter { (repOf[it.fromStateId] ?: it.fromStateId) == it.fromStateId }.map { t ->
+            val rep = repOf[t.toStateId] ?: return@map t
+            t.copy(toStateId = rep, enterEventsId = t.enterEventsId + entry.getValue(t.toStateId))
+        },
+    )
+}
+
 /**
  * Multiplies the automata one by one in the given order: ((first * rest[0]) * rest[1]) * ...
  * The order matters: an automaton referenced by a guard must be multiplied no later than the

@@ -1,0 +1,176 @@
+{
+ "name": "ihouse/firealarm",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/ihouse/",
+  "file": "firealarm.unimod"
+ },
+ "automata": [
+  {
+   "id": "A1",
+   "name": "A1",
+   "start": 2,
+   "states": [
+    {
+     "id": 0,
+     "name": "4. Тушение пожара",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "s3",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "1. Проверка состояния",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "2. ПОЖАР 1",
+     "nested": []
+    },
+    {
+     "id": 4,
+     "name": "3. ПОЖАР 2",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e4",
+     "kind": "env"
+    },
+    {
+     "id": "e1",
+     "kind": "env"
+    },
+    {
+     "id": "f2",
+     "kind": "env"
+    },
+    {
+     "id": "f1",
+     "kind": "env"
+    },
+    {
+     "id": "e3",
+     "kind": "env"
+    },
+    {
+     "id": "f4",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z3",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z4",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z5",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z6",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o1_z3"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e1",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "event": "f2",
+     "guard": [],
+     "outputs": [
+      "o1_z4",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 4,
+     "event": "f1",
+     "guard": [],
+     "outputs": [
+      "o1_z5"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 2,
+     "event": "e3",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "event": "f2",
+     "guard": [],
+     "outputs": [
+      "o1_z4",
+      "o1_z2",
+      "o1_z5"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "event": "f1",
+     "guard": [],
+     "outputs": [
+      "o1_z5"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "f4",
+     "guard": [],
+     "outputs": [
+      "o1_z6"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 2,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o1_z3"
+     ]
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "A1"
+ ]
+}

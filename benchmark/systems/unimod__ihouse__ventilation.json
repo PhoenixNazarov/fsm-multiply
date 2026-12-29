@@ -1,0 +1,148 @@
+{
+ "name": "ihouse/ventilation",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/ihouse/",
+  "file": "ventilation.unimod"
+ },
+ "automata": [
+  {
+   "id": "A1",
+   "name": "A1",
+   "start": 1,
+   "states": [
+    {
+     "id": 0,
+     "name": "s3",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "1. Энергосберегающий режим",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "3. Пожар",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "2. Обычный режим",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e1",
+     "kind": "env"
+    },
+    {
+     "id": "f1",
+     "kind": "env"
+    },
+    {
+     "id": "es2",
+     "kind": "env"
+    },
+    {
+     "id": "e4",
+     "kind": "env"
+    },
+    {
+     "id": "es3",
+     "kind": "env"
+    },
+    {
+     "id": "o1_x1",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z3",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e1",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "f1",
+     "guard": [],
+     "outputs": [
+      "o1_z3"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "es2",
+     "guard": [],
+     "outputs": [
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e4",
+     "guard": [
+      "o1_x1"
+     ],
+     "outputs": [
+      "o1_z2"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "event": "e4",
+     "guard": [
+      "!o1_x1"
+     ],
+     "outputs": [
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "event": "es3",
+     "guard": [],
+     "outputs": [
+      "o1_z2"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 2,
+     "event": "f1",
+     "guard": [],
+     "outputs": [
+      "o1_z3"
+     ]
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "A1"
+ ]
+}

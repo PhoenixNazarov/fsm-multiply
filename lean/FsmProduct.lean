@@ -1,0 +1,19 @@
+/- All files of the proof. Start with `Basic.lean` and `Main.lean`. -/
+import FsmProduct.Basic
+import FsmProduct.Order
+import FsmProduct.Main
+import FsmProduct.Count
+import FsmProduct.Check
+import FsmProduct.Examples
+import FsmProduct.AddrBasic
+import FsmProduct.AddrSystem
+import FsmProduct.AddrMain
+import FsmProduct.AddrExamples
+import FsmProduct.FullBasic
+import FsmProduct.FullSystem
+import FsmProduct.FullMain
+import FsmProduct.FullCheck
+import FsmProduct.FullGame
+import FsmProduct.FullLink
+import FsmProduct.FullOther
+import FsmProduct.Axioms

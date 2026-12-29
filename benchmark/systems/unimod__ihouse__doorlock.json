@@ -1,0 +1,249 @@
+{
+ "name": "ihouse/doorlock",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/ihouse/",
+  "file": "doorlock.unimod"
+ },
+ "automata": [
+  {
+   "id": "A1",
+   "name": "A1",
+   "start": 1,
+   "states": [
+    {
+     "id": 0,
+     "name": "s3",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "1. Ожидание карты",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "2. Проверка карты",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "4. ПОЖАР",
+     "nested": []
+    },
+    {
+     "id": 4,
+     "name": "4. Дверь временно открыта",
+     "nested": []
+    },
+    {
+     "id": 5,
+     "name": "3. Дверь разблокирована",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e1",
+     "kind": "env"
+    },
+    {
+     "id": "dl1",
+     "kind": "env"
+    },
+    {
+     "id": "f1",
+     "kind": "env"
+    },
+    {
+     "id": "dl3",
+     "kind": "env"
+    },
+    {
+     "id": "dl2",
+     "kind": "env"
+    },
+    {
+     "id": "e3",
+     "kind": "env"
+    },
+    {
+     "id": "e4",
+     "kind": "env"
+    },
+    {
+     "id": "dl4",
+     "kind": "env"
+    },
+    {
+     "id": "dl6",
+     "kind": "env"
+    },
+    {
+     "id": "dl5",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z3",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z4",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z5",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z6",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z7",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z8",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z9",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e1",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "dl1",
+     "guard": [],
+     "outputs": [
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "f1",
+     "guard": [],
+     "outputs": [
+      "o1_z3"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "dl3",
+     "guard": [],
+     "outputs": [
+      "o1_z2",
+      "o1_z9"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "event": "f1",
+     "guard": [],
+     "outputs": [
+      "o1_z3"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 5,
+     "event": "dl2",
+     "guard": [],
+     "outputs": [
+      "o1_z4"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "event": "e3",
+     "guard": [],
+     "outputs": [
+      "o1_z8",
+      "o1_z9"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o1_z8",
+      "o1_z9"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "dl4",
+     "guard": [],
+     "outputs": [
+      "o1_z7",
+      "o1_z9"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 3,
+     "event": "f1",
+     "guard": [],
+     "outputs": [
+      "o1_z3"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 1,
+     "event": "dl6",
+     "guard": [],
+     "outputs": [
+      "o1_z6",
+      "o1_z9"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 3,
+     "event": "f1",
+     "guard": [],
+     "outputs": [
+      "o1_z3"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "dl5",
+     "guard": [],
+     "outputs": [
+      "o1_z5"
+     ]
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "A1"
+ ]
+}

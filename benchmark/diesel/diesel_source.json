@@ -1,0 +1,3970 @@
+{
+ "name": "diesel_source",
+ "source": {
+  "document": "Tukkel N. I., Shalyto A. A. Diesel generator control system (fragment), 2002, https://is.ifmo.ru/download/short_dg.pdf",
+  "note": "The fragment as in the source: 9 automata, 16 external events, nested automata initialised by e0 on entry"
+ },
+ "automata": [
+  {
+   "id": "A0",
+   "name": "Автомат переключения режимов работы СУ",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Дизель остановлен",
+     "enter": [],
+     "nested": [
+      "A8"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "Предпусковые операции",
+     "enter": [],
+     "nested": [
+      "A3",
+      "A1"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "К пуску готов",
+     "enter": [],
+     "nested": [
+      "A3"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "Выполняется пуск",
+     "enter": [],
+     "nested": [
+      "A3"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "Установившийся режим",
+     "enter": [],
+     "nested": [
+      "A3"
+     ]
+    },
+    {
+     "id": 5,
+     "name": "Останов",
+     "enter": [],
+     "nested": [
+      "A3"
+     ]
+    },
+    {
+     "id": 6,
+     "name": "Экстренный стоп",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 7,
+     "name": "Аварийная блокировка",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 8,
+     "name": "Аварийная защита",
+     "enter": [],
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e20",
+     "kind": "from",
+     "automaton": "A20",
+     "description": "Нажатие кнопки ПУСК"
+    },
+    {
+     "id": "*",
+     "kind": "from",
+     "automaton": "A20",
+     "description": "Любое событие (проверка условий)"
+    },
+    {
+     "id": "y1=0",
+     "kind": "state",
+     "automaton": "A1",
+     "state": 0,
+     "eq": true,
+     "description": "Начальное"
+    },
+    {
+     "id": "y1=2",
+     "kind": "state",
+     "automaton": "A1",
+     "state": 2,
+     "eq": true,
+     "description": "Пуск разрешен"
+    },
+    {
+     "id": "y1=3",
+     "kind": "state",
+     "automaton": "A1",
+     "state": 3,
+     "eq": true,
+     "description": "Нет проворота"
+    },
+    {
+     "id": "y3=0",
+     "kind": "state",
+     "automaton": "A3",
+     "state": 0,
+     "eq": true,
+     "description": "Начальное (останов завершён)"
+    },
+    {
+     "id": "y3!=0",
+     "kind": "state",
+     "automaton": "A3",
+     "state": 0,
+     "eq": false,
+     "description": "Выполняется останов"
+    },
+    {
+     "id": "y7=2",
+     "kind": "state",
+     "automaton": "A7",
+     "state": 2,
+     "eq": true,
+     "description": "Аварийный останов"
+    },
+    {
+     "id": "y7=4",
+     "kind": "state",
+     "automaton": "A7",
+     "state": 4,
+     "eq": true,
+     "description": "Разнос"
+    },
+    {
+     "id": "y8=2",
+     "kind": "state",
+     "automaton": "A8",
+     "state": 2,
+     "eq": true,
+     "description": "Выполнить предпусковые операции"
+    },
+    {
+     "id": "x220",
+     "kind": "env",
+     "description": "Частота вращения больше уставки РЧВ"
+    },
+    {
+     "id": "!x220",
+     "kind": "env",
+     "description": "Частота вращения не больше уставки РЧВ"
+    },
+    {
+     "id": "y4",
+     "kind": "env",
+     "description": "Выполняется экстренный останов (A4, не моделируется)"
+    },
+    {
+     "id": "!y4",
+     "kind": "env",
+     "description": "Экстренный останов завершён (A4, не моделируется)"
+    },
+    {
+     "id": "y9=0",
+     "kind": "env",
+     "description": "Отмена готовности к пуску (A9, не моделируется)"
+    },
+    {
+     "id": "y2=3",
+     "kind": "env",
+     "description": "Успешный пуск (A2, не моделируется)"
+    },
+    {
+     "id": "y2=4",
+     "kind": "env",
+     "description": "Нет пуска (A2, не моделируется)"
+    },
+    {
+     "id": "y10=5",
+     "kind": "env",
+     "description": "Захлопка не открылась (A10, не моделируется)"
+    },
+    {
+     "id": "y11=2",
+     "kind": "env",
+     "description": "Разблокировка (A11, не моделируется)"
+    },
+    {
+     "id": "y12=0",
+     "kind": "env",
+     "description": "Выполнение алгоритма завершено (A12, не моделируется)"
+    },
+    {
+     "id": "z290_0",
+     "kind": "env",
+     "description": "Индикация состояния ДГ: остановлен"
+    },
+    {
+     "id": "z290_1",
+     "kind": "env",
+     "description": "Индикация состояния ДГ: запущен"
+    },
+    {
+     "id": "z290_2",
+     "kind": "env",
+     "description": "Индикация состояния ДГ: запускается"
+    },
+    {
+     "id": "z290_3",
+     "kind": "env",
+     "description": "Индикация состояния ДГ: останавливается"
+    },
+    {
+     "id": "e0_A8",
+     "kind": "from",
+     "automaton": "A8",
+     "description": "Инициализация вложенного автомата A8"
+    },
+    {
+     "id": "e0_A3",
+     "kind": "from",
+     "automaton": "A3",
+     "description": "Инициализация вложенного автомата A3"
+    },
+    {
+     "id": "e0_A1",
+     "kind": "from",
+     "automaton": "A1",
+     "description": "Инициализация вложенного автомата A1"
+    },
+    {
+     "id": "e0_A0",
+     "kind": "from",
+     "automaton": "A20",
+     "description": "Инициализация вложенного автомата"
+    },
+    {
+     "id": "r_A0",
+     "kind": "from",
+     "automaton": "A20",
+     "description": "Сброс (z870) автомата"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 4,
+     "event": "*",
+     "guard": [
+      "x220"
+     ],
+     "outputs": [
+      "e0_A3",
+      "z290_1"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 7,
+     "event": "*",
+     "guard": [
+      "y7=2"
+     ],
+     "outputs": [
+      "z290_0"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "*",
+     "guard": [
+      "y8=2"
+     ],
+     "outputs": [
+      "e0_A3",
+      "e0_A1",
+      "z290_0"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 6,
+     "event": "*",
+     "guard": [
+      "y4"
+     ],
+     "outputs": [
+      "z290_3"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 8,
+     "event": "*",
+     "guard": [
+      "y7=2"
+     ],
+     "outputs": [
+      "z290_3"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 8,
+     "event": "*",
+     "guard": [
+      "y7=4"
+     ],
+     "outputs": [
+      "z290_3"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 5,
+     "event": "*",
+     "guard": [
+      "y3!=0"
+     ],
+     "outputs": [
+      "e0_A3",
+      "z290_3"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "y1=0"
+     ],
+     "outputs": [
+      "e0_A8",
+      "z290_0"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 7,
+     "event": "*",
+     "guard": [
+      "y1=3"
+     ],
+     "outputs": [
+      "z290_0"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "*",
+     "guard": [
+      "y1=2"
+     ],
+     "outputs": [
+      "e0_A3",
+      "z290_0"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 6,
+     "event": "*",
+     "guard": [
+      "y4"
+     ],
+     "outputs": [
+      "z290_3"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 8,
+     "event": "*",
+     "guard": [
+      "y7=2"
+     ],
+     "outputs": [
+      "z290_3"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 8,
+     "event": "*",
+     "guard": [
+      "y7=4"
+     ],
+     "outputs": [
+      "z290_3"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 5,
+     "event": "*",
+     "guard": [
+      "y3!=0"
+     ],
+     "outputs": [
+      "e0_A3",
+      "z290_3"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "y9=0"
+     ],
+     "outputs": [
+      "e0_A8",
+      "z290_0"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 6,
+     "event": "e20",
+     "guard": [
+      "y4"
+     ],
+     "outputs": [
+      "z290_3"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 8,
+     "event": "e20",
+     "guard": [
+      "y7=2"
+     ],
+     "outputs": [
+      "z290_3"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 8,
+     "event": "e20",
+     "guard": [
+      "y7=4"
+     ],
+     "outputs": [
+      "z290_3"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 5,
+     "event": "e20",
+     "guard": [
+      "y3!=0"
+     ],
+     "outputs": [
+      "e0_A3",
+      "z290_3"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e20",
+     "guard": [
+      "y9=0"
+     ],
+     "outputs": [
+      "e0_A8",
+      "z290_0"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "event": "e20",
+     "guard": [],
+     "outputs": [
+      "e0_A3",
+      "z290_2"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 6,
+     "event": "*",
+     "guard": [
+      "y4"
+     ],
+     "outputs": [
+      "z290_3"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 8,
+     "event": "*",
+     "guard": [
+      "y7=2"
+     ],
+     "outputs": [
+      "z290_3"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 8,
+     "event": "*",
+     "guard": [
+      "y7=4"
+     ],
+     "outputs": [
+      "z290_3"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 5,
+     "event": "*",
+     "guard": [
+      "y3!=0"
+     ],
+     "outputs": [
+      "e0_A3",
+      "z290_3"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 7,
+     "event": "*",
+     "guard": [
+      "y2=4"
+     ],
+     "outputs": [
+      "z290_0"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "event": "*",
+     "guard": [
+      "y2=3"
+     ],
+     "outputs": [
+      "e0_A3",
+      "z290_1"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 6,
+     "event": "*",
+     "guard": [
+      "y4"
+     ],
+     "outputs": [
+      "z290_3"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 8,
+     "event": "*",
+     "guard": [
+      "y7=2"
+     ],
+     "outputs": [
+      "z290_3"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 8,
+     "event": "*",
+     "guard": [
+      "y7=4"
+     ],
+     "outputs": [
+      "z290_3"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "event": "*",
+     "guard": [
+      "y3!=0"
+     ],
+     "outputs": [
+      "e0_A3",
+      "z290_3"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 8,
+     "event": "*",
+     "guard": [
+      "y10=5"
+     ],
+     "outputs": [
+      "z290_3"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "!x220"
+     ],
+     "outputs": [
+      "e0_A8",
+      "z290_0"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 6,
+     "event": "*",
+     "guard": [
+      "y4"
+     ],
+     "outputs": [
+      "z290_3"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "y3=0"
+     ],
+     "outputs": [
+      "e0_A8",
+      "z290_0"
+     ]
+    },
+    {
+     "from": 6,
+     "to": 7,
+     "event": "*",
+     "guard": [
+      "!y4"
+     ],
+     "outputs": [
+      "z290_0"
+     ]
+    },
+    {
+     "from": 7,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "y11=2"
+     ],
+     "outputs": [
+      "e0_A8",
+      "z290_0"
+     ]
+    },
+    {
+     "from": 8,
+     "to": 7,
+     "event": "*",
+     "guard": [
+      "y12=0"
+     ],
+     "outputs": [
+      "z290_0"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "r_A0",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "r_A0",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "r_A0",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "r_A0",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "r_A0",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 5,
+     "to": 0,
+     "event": "r_A0",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 6,
+     "to": 0,
+     "event": "r_A0",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 7,
+     "to": 0,
+     "event": "r_A0",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 8,
+     "to": 0,
+     "event": "r_A0",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  },
+  {
+   "id": "A1",
+   "name": "Автомат предпусковых операций",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Начальное",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Проворот",
+     "enter": [],
+     "nested": [
+      "A15"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "Пуск разрешен",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "Нет проворота",
+     "enter": [],
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e70",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Появление сигнала БЛОКИРОВКА ПУСКА из СУ ОКС"
+    },
+    {
+     "id": "y15=2",
+     "kind": "state",
+     "automaton": "A15",
+     "state": 2,
+     "eq": true,
+     "description": "Есть проворот"
+    },
+    {
+     "id": "y15=3",
+     "kind": "state",
+     "automaton": "A15",
+     "state": 3,
+     "eq": true,
+     "description": "Нет проворота"
+    },
+    {
+     "id": "y3!=0",
+     "kind": "state",
+     "automaton": "A3",
+     "state": 0,
+     "eq": false,
+     "description": "Выполняется останов"
+    },
+    {
+     "id": "y7=2",
+     "kind": "state",
+     "automaton": "A7",
+     "state": 2,
+     "eq": true,
+     "description": "Аварийный останов"
+    },
+    {
+     "id": "y7=4",
+     "kind": "state",
+     "automaton": "A7",
+     "state": 4,
+     "eq": true,
+     "description": "Разнос"
+    },
+    {
+     "id": "*",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Любое событие (проверка условий)"
+    },
+    {
+     "id": "x280",
+     "kind": "env",
+     "description": "Первая ступень частоты вращения"
+    },
+    {
+     "id": "!x290",
+     "kind": "env",
+     "description": "Нет второй ступени частоты вращения"
+    },
+    {
+     "id": "!x300",
+     "kind": "env",
+     "description": "Нет третьей ступени частоты вращения"
+    },
+    {
+     "id": "x300",
+     "kind": "env",
+     "description": "Третья ступень частоты вращения"
+    },
+    {
+     "id": "x350",
+     "kind": "env",
+     "description": "Давление масла больше предпускового"
+    },
+    {
+     "id": "!x350",
+     "kind": "env",
+     "description": "Давление масла не больше предпускового"
+    },
+    {
+     "id": "x500",
+     "kind": "env",
+     "description": "Наличие сигнала ВОДА В ОХЛАДИТЕЛЕ"
+    },
+    {
+     "id": "x510",
+     "kind": "env",
+     "description": "Наличие сигнала МВП НЕ ОТКЛЮЧЕН"
+    },
+    {
+     "id": "x520",
+     "kind": "env",
+     "description": "Наличие сигнала ПРЕДЕЛЬНЫЙ ВЫКЛЮЧАТЕЛЬ"
+    },
+    {
+     "id": "z10_0",
+     "kind": "env",
+     "description": "Отключить табло ПОДГОТОВКА К ПУСКУ"
+    },
+    {
+     "id": "z10_1",
+     "kind": "env",
+     "description": "Включить табло ПОДГОТОВКА К ПУСКУ"
+    },
+    {
+     "id": "z20_1",
+     "kind": "env",
+     "description": "Включить табло ПРОКАЧКА МАСЛОМ"
+    },
+    {
+     "id": "z30_0",
+     "kind": "env",
+     "description": "Отключить табло ПРОВОРОТ"
+    },
+    {
+     "id": "z30_1",
+     "kind": "env",
+     "description": "Включить табло ПРОВОРОТ"
+    },
+    {
+     "id": "z40_2",
+     "kind": "env",
+     "description": "Включить мигающее табло НЕТ ПРОВОРОТА"
+    },
+    {
+     "id": "z400_0",
+     "kind": "env",
+     "description": "Остановить МПН (снять команду включения)"
+    },
+    {
+     "id": "z400_1",
+     "kind": "env",
+     "description": "Выдать команду на включение МПН"
+    },
+    {
+     "id": "z410",
+     "kind": "env",
+     "description": "Остановить МПН на 4 секунды"
+    },
+    {
+     "id": "z420_1",
+     "kind": "env",
+     "description": "Подать питание на электромагнит стопа РЧВ"
+    },
+    {
+     "id": "z430_0",
+     "kind": "env",
+     "description": "Снять команду на открытие клапана воздуха к ДГ"
+    },
+    {
+     "id": "z430_1",
+     "kind": "env",
+     "description": "Выдать команду на открытие клапана воздуха к ДГ"
+    },
+    {
+     "id": "z440_0",
+     "kind": "env",
+     "description": "Снять команду на открытие клапана воздуха низкого давления"
+    },
+    {
+     "id": "z440_1",
+     "kind": "env",
+     "description": "Выдать команду на открытие клапана воздуха низкого давления"
+    },
+    {
+     "id": "z460",
+     "kind": "env",
+     "description": "Установить частоту вращения 1-й ступени"
+    },
+    {
+     "id": "z700_1",
+     "kind": "env",
+     "description": "Включить обобщённую звуковую сигнализацию"
+    },
+    {
+     "id": "z810_0",
+     "kind": "env",
+     "description": "Остановить таймер контроля времени проворота"
+    },
+    {
+     "id": "z810_1",
+     "kind": "env",
+     "description": "Запустить таймер контроля времени проворота"
+    },
+    {
+     "id": "z1300",
+     "kind": "env",
+     "description": "Добавить сообщение в очередь сообщений об авариях"
+    },
+    {
+     "id": "y4",
+     "kind": "env",
+     "description": "Выполняется экстренный останов (A4, не моделируется)"
+    },
+    {
+     "id": "z420_0",
+     "kind": "env",
+     "description": "Снять питание с электромагнита стопа РЧВ"
+    },
+    {
+     "id": "e0_A1",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Инициализация вложенного автомата"
+    },
+    {
+     "id": "e0_A15",
+     "kind": "from",
+     "automaton": "A15",
+     "description": "Инициализация вложенного автомата A15"
+    },
+    {
+     "id": "r_A1",
+     "kind": "from",
+     "automaton": "A20",
+     "description": "Сброс (z870) автомата"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e0_A1",
+     "guard": [],
+     "outputs": [
+      "e0_A15",
+      "z10_1",
+      "z20_1",
+      "z30_1",
+      "z400_1",
+      "z420_1",
+      "z430_1",
+      "z440_1",
+      "z460",
+      "z810_1"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e70",
+     "guard": [],
+     "outputs": [
+      "z10_0",
+      "z30_0",
+      "z420_0",
+      "z430_0",
+      "z440_0",
+      "z810_0"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "x300"
+     ],
+     "outputs": [
+      "z10_0",
+      "z30_0",
+      "z420_0",
+      "z430_0",
+      "z440_0",
+      "z810_0"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "!x350"
+     ],
+     "outputs": [
+      "z10_0",
+      "z30_0",
+      "z420_0",
+      "z430_0",
+      "z440_0",
+      "z810_0"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "x500"
+     ],
+     "outputs": [
+      "z10_0",
+      "z30_0",
+      "z420_0",
+      "z430_0",
+      "z440_0",
+      "z810_0"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "x510"
+     ],
+     "outputs": [
+      "z10_0",
+      "z30_0",
+      "z420_0",
+      "z430_0",
+      "z440_0",
+      "z810_0"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "x520"
+     ],
+     "outputs": [
+      "z10_0",
+      "z30_0",
+      "z420_0",
+      "z430_0",
+      "z440_0",
+      "z810_0"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "y3!=0"
+     ],
+     "outputs": [
+      "z10_0",
+      "z30_0",
+      "z420_0",
+      "z430_0",
+      "z440_0",
+      "z810_0"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "y7=2"
+     ],
+     "outputs": [
+      "z10_0",
+      "z30_0",
+      "z420_0",
+      "z430_0",
+      "z440_0",
+      "z810_0"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "y7=4"
+     ],
+     "outputs": [
+      "z10_0",
+      "z30_0",
+      "z420_0",
+      "z430_0",
+      "z440_0",
+      "z810_0"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "y4"
+     ],
+     "outputs": [
+      "z10_0",
+      "z30_0",
+      "z420_0",
+      "z430_0",
+      "z440_0",
+      "z810_0"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "*",
+     "guard": [
+      "y15=2",
+      "x350",
+      "x280",
+      "!x290",
+      "!x300"
+     ],
+     "outputs": [
+      "z10_0",
+      "z30_0",
+      "z400_0",
+      "z440_0",
+      "z810_0"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 3,
+     "event": "*",
+     "guard": [
+      "y15=3"
+     ],
+     "outputs": [
+      "z10_0",
+      "z30_0",
+      "z40_2",
+      "z400_0",
+      "z430_0",
+      "z440_0",
+      "z410",
+      "z700_1",
+      "z1300"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e0_A1",
+     "guard": [],
+     "outputs": [
+      "e0_A15",
+      "z10_1",
+      "z20_1",
+      "z30_1",
+      "z400_1",
+      "z420_1",
+      "z430_1",
+      "z440_1",
+      "z460",
+      "z810_1"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "event": "e0_A1",
+     "guard": [],
+     "outputs": [
+      "e0_A15",
+      "z10_1",
+      "z20_1",
+      "z30_1",
+      "z400_1",
+      "z420_1",
+      "z430_1",
+      "z440_1",
+      "z460",
+      "z810_1"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "r_A1",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "r_A1",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "r_A1",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  },
+  {
+   "id": "A15",
+   "name": "Контроль проворота",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Подсчёт проворотов",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "Есть проворот",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "Нет проворота",
+     "enter": [],
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e180",
+     "kind": "from",
+     "automaton": "A1",
+     "description": "Импульс от датчика проворота ДПКВ"
+    },
+    {
+     "id": "e220",
+     "kind": "from",
+     "automaton": "A1",
+     "description": "Истечение времени проворота"
+    },
+    {
+     "id": "x800",
+     "kind": "env",
+     "description": "Два проворота вала"
+    },
+    {
+     "id": "!x800",
+     "kind": "env",
+     "description": "Не два проворота вала"
+    },
+    {
+     "id": "z800_0",
+     "kind": "env",
+     "description": "Сбросить счётчик проворотов"
+    },
+    {
+     "id": "z800_1",
+     "kind": "env",
+     "description": "Увеличить счётчик проворотов"
+    },
+    {
+     "id": "e0_A15",
+     "kind": "from",
+     "automaton": "A1",
+     "description": "Инициализация вложенного автомата"
+    },
+    {
+     "id": "r_A15",
+     "kind": "from",
+     "automaton": "A20",
+     "description": "Сброс (z870) автомата"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e180",
+     "guard": [
+      "x800"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e180",
+     "guard": [
+      "!x800"
+     ],
+     "outputs": [
+      "z800_1"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 3,
+     "event": "e220",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e0_A15",
+     "guard": [],
+     "outputs": [
+      "z800_0"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "e0_A15",
+     "guard": [],
+     "outputs": [
+      "z800_0"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e0_A15",
+     "guard": [],
+     "outputs": [
+      "z800_0"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "r_A15",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "r_A15",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  },
+  {
+   "id": "A20",
+   "name": "Автомат включения-отключения СУ",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Начальное",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "СУ отключена",
+     "enter": [
+      "z600",
+      "z870",
+      "r_A71",
+      "r_A72",
+      "r_A7",
+      "r_A15",
+      "r_A1",
+      "r_A3",
+      "r_A8",
+      "r_A0",
+      "z1100_0"
+     ],
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "СУ включена",
+     "enter": [],
+     "nested": [
+      "A7",
+      "A0"
+     ]
+    }
+   ],
+   "events": [
+    {
+     "id": "e0",
+     "kind": "env",
+     "description": "Инициализация при первом запуске программы"
+    },
+    {
+     "id": "e1",
+     "kind": "env",
+     "description": "Включение СУ (отключение местного управления)"
+    },
+    {
+     "id": "e2",
+     "kind": "env",
+     "description": "Отключение СУ (включение местного управления)"
+    },
+    {
+     "id": "e50",
+     "kind": "env",
+     "description": "Нажатие кнопки КВИТИРОВАНИЕ"
+    },
+    {
+     "id": "e120",
+     "kind": "env",
+     "description": "Появление сигнала ПРЕДЕЛЬНЫЙ ВЫКЛЮЧАТЕЛЬ"
+    },
+    {
+     "id": "e121",
+     "kind": "env",
+     "description": "Исчезновение сигнала ПРЕДЕЛЬНЫЙ ВЫКЛЮЧАТЕЛЬ"
+    },
+    {
+     "id": "z600",
+     "kind": "env",
+     "description": "Инициализация всех исполнительных механизмов"
+    },
+    {
+     "id": "z870",
+     "kind": "env",
+     "description": "Инициализация всех управляющих автоматов"
+    },
+    {
+     "id": "z1100_0",
+     "kind": "env",
+     "description": "Остановить таймер опроса датчика давления в отсеке"
+    },
+    {
+     "id": "z1100_1",
+     "kind": "env",
+     "description": "Запустить таймер опроса датчика давления в отсеке"
+    },
+    {
+     "id": "z240",
+     "kind": "env",
+     "description": "Перевести все аварийные табло в постоянное свечение"
+    },
+    {
+     "id": "z700_0",
+     "kind": "env",
+     "description": "Отключить обобщённую звуковую сигнализацию"
+    },
+    {
+     "id": "z80_0",
+     "kind": "env",
+     "description": "Отключить табло ПРЕДЕЛЬНЫЙ ВЫКЛЮЧАТЕЛЬ"
+    },
+    {
+     "id": "z80_1",
+     "kind": "env",
+     "description": "Включить табло ПРЕДЕЛЬНЫЙ ВЫКЛЮЧАТЕЛЬ"
+    },
+    {
+     "id": "x10",
+     "kind": "env",
+     "description": "Переключатель ДИСТАНЦИОННОЕ-МЕСТНОЕ в положении Дистанционное"
+    },
+    {
+     "id": "!x10",
+     "kind": "env",
+     "description": "Переключатель ДИСТАНЦИОННОЕ-МЕСТНОЕ в положении Местное"
+    },
+    {
+     "id": "e20",
+     "kind": "env",
+     "description": "Нажатие кнопки ПУСК"
+    },
+    {
+     "id": "e10",
+     "kind": "env",
+     "description": "Нажатие кнопки ПОДГОТОВКА К ПУСКУ"
+    },
+    {
+     "id": "e30",
+     "kind": "env",
+     "description": "Нажатие кнопки ОСТАНОВ"
+    },
+    {
+     "id": "e60",
+     "kind": "env",
+     "description": "Нажатие кнопки РАЗБЛОКИРОВКА"
+    },
+    {
+     "id": "e70",
+     "kind": "env",
+     "description": "Появление сигнала БЛОКИРОВКА ПУСКА из СУ ОКС"
+    },
+    {
+     "id": "e80",
+     "kind": "env",
+     "description": "Снятие сигнала БЛОКИРОВКА ПУСКА из СУ ОКС"
+    },
+    {
+     "id": "e180",
+     "kind": "env",
+     "description": "Импульс от датчика проворота ДПКВ"
+    },
+    {
+     "id": "e220",
+     "kind": "env",
+     "description": "Истечение времени проворота"
+    },
+    {
+     "id": "e260",
+     "kind": "env",
+     "description": "Истечение времени прокачки маслом"
+    },
+    {
+     "id": "e261",
+     "kind": "env",
+     "description": "Истечение времени задержки контроля параметров"
+    },
+    {
+     "id": "e0_A71",
+     "kind": "from",
+     "automaton": "A71",
+     "description": "Инициализация вложенного автомата A71"
+    },
+    {
+     "id": "e0_A72",
+     "kind": "from",
+     "automaton": "A72",
+     "description": "Инициализация вложенного автомата A72"
+    },
+    {
+     "id": "e0_A7",
+     "kind": "from",
+     "automaton": "A7",
+     "description": "Инициализация вложенного автомата A7"
+    },
+    {
+     "id": "e0_A0",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Инициализация вложенного автомата A0"
+    },
+    {
+     "id": "r_A71",
+     "kind": "from",
+     "automaton": "A71",
+     "description": "Сброс (z870) автомата A71"
+    },
+    {
+     "id": "r_A72",
+     "kind": "from",
+     "automaton": "A72",
+     "description": "Сброс (z870) автомата A72"
+    },
+    {
+     "id": "r_A7",
+     "kind": "from",
+     "automaton": "A7",
+     "description": "Сброс (z870) автомата A7"
+    },
+    {
+     "id": "r_A15",
+     "kind": "from",
+     "automaton": "A15",
+     "description": "Сброс (z870) автомата A15"
+    },
+    {
+     "id": "r_A1",
+     "kind": "from",
+     "automaton": "A1",
+     "description": "Сброс (z870) автомата A1"
+    },
+    {
+     "id": "r_A3",
+     "kind": "from",
+     "automaton": "A3",
+     "description": "Сброс (z870) автомата A3"
+    },
+    {
+     "id": "r_A8",
+     "kind": "from",
+     "automaton": "A8",
+     "description": "Сброс (z870) автомата A8"
+    },
+    {
+     "id": "r_A0",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Сброс (z870) автомата A0"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e0",
+     "guard": [
+      "!x10"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e0",
+     "guard": [
+      "x10"
+     ],
+     "outputs": [
+      "z600",
+      "z870",
+      "e0_A71",
+      "e0_A72",
+      "e0_A7",
+      "e0_A0",
+      "z1100_1"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e1",
+     "guard": [],
+     "outputs": [
+      "e0_A71",
+      "e0_A72",
+      "e0_A7",
+      "e0_A0",
+      "z1100_1"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e2",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e50",
+     "guard": [],
+     "outputs": [
+      "z240",
+      "z700_0"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e120",
+     "guard": [],
+     "outputs": [
+      "z80_1"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e121",
+     "guard": [],
+     "outputs": [
+      "z80_0"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "name": "Автомат останова",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Начальное",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "Останов",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "Закрыть захлопку",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 4,
+     "name": "Включить МПН",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 5,
+     "name": "Остановлен",
+     "enter": [],
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e30",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Нажатие кнопки ОСТАНОВ"
+    },
+    {
+     "id": "e260",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Истечение времени прокачки маслом"
+    },
+    {
+     "id": "*",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Любое событие (проверка условий)"
+    },
+    {
+     "id": "y4",
+     "kind": "env",
+     "description": "Выполняется экстренный останов (A4, не моделируется)"
+    },
+    {
+     "id": "x240",
+     "kind": "env",
+     "description": "Частота вращения меньше уставки ЧВНЗ"
+    },
+    {
+     "id": "!x220",
+     "kind": "env",
+     "description": "Частота вращения не больше уставки РЧВ"
+    },
+    {
+     "id": "!x210",
+     "kind": "env",
+     "description": "Частота вращения не больше уставки ЧВО"
+    },
+    {
+     "id": "z20_0",
+     "kind": "env",
+     "description": "Отключить табло ПРОКАЧКА МАСЛОМ"
+    },
+    {
+     "id": "z20_1",
+     "kind": "env",
+     "description": "Включить табло ПРОКАЧКА МАСЛОМ"
+    },
+    {
+     "id": "z110_0",
+     "kind": "env",
+     "description": "Отключить табло ОСТАНОВ"
+    },
+    {
+     "id": "z110_1",
+     "kind": "env",
+     "description": "Включить табло ОСТАНОВ"
+    },
+    {
+     "id": "z271_0",
+     "kind": "env",
+     "description": "Погасить индикатор состояния наружной захлопки"
+    },
+    {
+     "id": "z400_0",
+     "kind": "env",
+     "description": "Остановить МПН (снять команду включения)"
+    },
+    {
+     "id": "z400_1",
+     "kind": "env",
+     "description": "Выдать команду на включение МПН"
+    },
+    {
+     "id": "z410",
+     "kind": "env",
+     "description": "Остановить МПН на 4 секунды"
+    },
+    {
+     "id": "z420_0",
+     "kind": "env",
+     "description": "Снять питание с электромагнита стопа РЧВ"
+    },
+    {
+     "id": "z420_1",
+     "kind": "env",
+     "description": "Подать питание на электромагнит стопа РЧВ"
+    },
+    {
+     "id": "z460",
+     "kind": "env",
+     "description": "Установить частоту вращения 1-й ступени"
+    },
+    {
+     "id": "z480_0",
+     "kind": "env",
+     "description": "Закрыть клапан подачи воды в газоохладитель"
+    },
+    {
+     "id": "z490_0",
+     "kind": "env",
+     "description": "Закрыть клапан слива воды из сепаратора газоотвода"
+    },
+    {
+     "id": "z730",
+     "kind": "env",
+     "description": "Выдать сигнал ЗАКРЫТЬ НАРУЖНУЮ ЗАХЛОПКУ в СУ ОКС"
+    },
+    {
+     "id": "z740",
+     "kind": "env",
+     "description": "Выдать сигнал ПОЛНАЯ ОСТАНОВКА ДГ в СУ ОКС"
+    },
+    {
+     "id": "z750",
+     "kind": "env",
+     "description": "Сигнал ПОЛНАЯ ОСТАНОВКА ДГ в генераторный щит"
+    },
+    {
+     "id": "z840_0",
+     "kind": "env",
+     "description": "Остановить таймер контроля времени прокачки маслом"
+    },
+    {
+     "id": "z840_1",
+     "kind": "env",
+     "description": "Запустить таймер контроля времени прокачки маслом"
+    },
+    {
+     "id": "e0_A3",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Инициализация вложенного автомата"
+    },
+    {
+     "id": "r_A3",
+     "kind": "from",
+     "automaton": "A20",
+     "description": "Сброс (z870) автомата"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e30",
+     "guard": [],
+     "outputs": [
+      "z110_1",
+      "z420_1",
+      "z460"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "y4"
+     ],
+     "outputs": [
+      "z840_0",
+      "z20_0",
+      "z110_0",
+      "z400_0"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "event": "*",
+     "guard": [
+      "x240"
+     ],
+     "outputs": [
+      "z271_0",
+      "z730"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "y4"
+     ],
+     "outputs": [
+      "z840_0",
+      "z20_0",
+      "z110_0",
+      "z400_0"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "event": "*",
+     "guard": [
+      "!x220"
+     ],
+     "outputs": [
+      "z20_1",
+      "z400_1",
+      "z840_1"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "y4"
+     ],
+     "outputs": [
+      "z840_0",
+      "z20_0",
+      "z110_0",
+      "z400_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "event": "*",
+     "guard": [
+      "!x210"
+     ],
+     "outputs": [
+      "z480_0",
+      "z490_0",
+      "z740",
+      "z750"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "y4"
+     ],
+     "outputs": [
+      "z840_0",
+      "z20_0",
+      "z110_0",
+      "z400_0"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 0,
+     "event": "e260",
+     "guard": [
+      "y4"
+     ],
+     "outputs": [
+      "z840_0",
+      "z20_0",
+      "z110_0",
+      "z400_0"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 0,
+     "event": "e260",
+     "guard": [],
+     "outputs": [
+      "z410",
+      "z420_0",
+      "z20_0",
+      "z110_0",
+      "z400_0"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "r_A3",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "r_A3",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "r_A3",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 5,
+     "to": 0,
+     "event": "r_A3",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  },
+  {
+   "id": "A7",
+   "name": "Автомат аварийной и предупредительной сигнализации",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Рабочий режим",
+     "enter": [],
+     "nested": [
+      "A71",
+      "A72"
+     ]
+    },
+    {
+     "id": 2,
+     "name": "Аварийный останов",
+     "enter": [],
+     "nested": [
+      "A71",
+      "A72"
+     ]
+    },
+    {
+     "id": 3,
+     "name": "Авария без останова",
+     "enter": [],
+     "nested": [
+      "A71",
+      "A72"
+     ]
+    },
+    {
+     "id": 4,
+     "name": "Разнос",
+     "enter": [],
+     "nested": [
+      "A71",
+      "A72"
+     ]
+    }
+   ],
+   "events": [
+    {
+     "id": "e50",
+     "kind": "from",
+     "automaton": "A20",
+     "description": "Нажатие кнопки КВИТИРОВАНИЕ"
+    },
+    {
+     "id": "*",
+     "kind": "from",
+     "automaton": "A20",
+     "description": "Любое событие (проверка условий)"
+    },
+    {
+     "id": "y71=4",
+     "kind": "state",
+     "automaton": "A71",
+     "state": 4,
+     "eq": true,
+     "description": "Аварийный перегрев масла"
+    },
+    {
+     "id": "y71!=4",
+     "kind": "state",
+     "automaton": "A71",
+     "state": 4,
+     "eq": false,
+     "description": "Нет аварийного перегрева масла"
+    },
+    {
+     "id": "y72=5",
+     "kind": "state",
+     "automaton": "A72",
+     "state": 5,
+     "eq": true,
+     "description": "Аварийное снижение давления масла"
+    },
+    {
+     "id": "y72!=5",
+     "kind": "state",
+     "automaton": "A72",
+     "state": 5,
+     "eq": false,
+     "description": "Нет аварийного снижения давления масла"
+    },
+    {
+     "id": "x20",
+     "kind": "env",
+     "description": "Защита включена"
+    },
+    {
+     "id": "!x20",
+     "kind": "env",
+     "description": "Защита не включена"
+    },
+    {
+     "id": "x260",
+     "kind": "env",
+     "description": "Частота вращения больше уставки ПРЕД"
+    },
+    {
+     "id": "!x260",
+     "kind": "env",
+     "description": "Частота вращения не больше уставки ПРЕД"
+    },
+    {
+     "id": "z280_0",
+     "kind": "env",
+     "description": "Отключить табло РАЗНОС"
+    },
+    {
+     "id": "z280_1",
+     "kind": "env",
+     "description": "Включить постоянное табло РАЗНОС"
+    },
+    {
+     "id": "z280_2",
+     "kind": "env",
+     "description": "Включить мигающее табло РАЗНОС"
+    },
+    {
+     "id": "z1300",
+     "kind": "env",
+     "description": "Добавить сообщение в очередь сообщений об авариях"
+    },
+    {
+     "id": "e0_A71",
+     "kind": "from",
+     "automaton": "A71",
+     "description": "Инициализация вложенного автомата A71"
+    },
+    {
+     "id": "e0_A72",
+     "kind": "from",
+     "automaton": "A72",
+     "description": "Инициализация вложенного автомата A72"
+    },
+    {
+     "id": "e0_A7",
+     "kind": "from",
+     "automaton": "A20",
+     "description": "Инициализация вложенного автомата"
+    },
+    {
+     "id": "r_A7",
+     "kind": "from",
+     "automaton": "A20",
+     "description": "Сброс (z870) автомата"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 2,
+     "event": "*",
+     "guard": [
+      "x20",
+      "y71=4"
+     ],
+     "outputs": [
+      "e0_A71",
+      "e0_A72"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "event": "*",
+     "guard": [
+      "y72=5"
+     ],
+     "outputs": [
+      "e0_A71",
+      "e0_A72"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 3,
+     "event": "*",
+     "guard": [
+      "!x20",
+      "y71=4"
+     ],
+     "outputs": [
+      "e0_A71",
+      "e0_A72"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 4,
+     "event": "*",
+     "guard": [
+      "x260"
+     ],
+     "outputs": [
+      "e0_A71",
+      "e0_A72",
+      "z280_2",
+      "z1300"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "event": "*",
+     "guard": [
+      "!x20",
+      "y71=4"
+     ],
+     "outputs": [
+      "e0_A71",
+      "e0_A72"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "y71!=4",
+      "y72!=5"
+     ],
+     "outputs": [
+      "e0_A71",
+      "e0_A72"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 2,
+     "event": "*",
+     "guard": [
+      "x20",
+      "y71=4"
+     ],
+     "outputs": [
+      "e0_A71",
+      "e0_A72"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 2,
+     "event": "*",
+     "guard": [
+      "y72=5"
+     ],
+     "outputs": [
+      "e0_A71",
+      "e0_A72"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "event": "*",
+     "guard": [
+      "x260"
+     ],
+     "outputs": [
+      "e0_A71",
+      "e0_A72",
+      "z280_2",
+      "z1300"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "y71!=4",
+      "y72!=5"
+     ],
+     "outputs": [
+      "e0_A71",
+      "e0_A72"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "!x260"
+     ],
+     "outputs": [
+      "z280_0",
+      "e0_A71",
+      "e0_A72"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "e50",
+     "guard": [
+      "!x260"
+     ],
+     "outputs": [
+      "z280_0",
+      "e0_A71",
+      "e0_A72"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "event": "e50",
+     "guard": [],
+     "outputs": [
+      "z280_1"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "r_A7",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "r_A7",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "r_A7",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "r_A7",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  },
+  {
+   "id": "A71",
+   "name": "Контроль температуры масла",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Нормальная",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "Низкая",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "Предупредительный перегрев",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 4,
+     "name": "Аварийный перегрев",
+     "enter": [],
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e50",
+     "kind": "from",
+     "automaton": "A7",
+     "description": "Нажатие кнопки КВИТИРОВАНИЕ"
+    },
+    {
+     "id": "e60",
+     "kind": "from",
+     "automaton": "A7",
+     "description": "Нажатие кнопки РАЗБЛОКИРОВКА"
+    },
+    {
+     "id": "*",
+     "kind": "from",
+     "automaton": "A7",
+     "description": "Любое событие (проверка условий)"
+    },
+    {
+     "id": "x20",
+     "kind": "env",
+     "description": "Защита включена"
+    },
+    {
+     "id": "!x20",
+     "kind": "env",
+     "description": "Защита не включена"
+    },
+    {
+     "id": "x320",
+     "kind": "env",
+     "description": "Температура масла ниже уставки Тмм"
+    },
+    {
+     "id": "!x320",
+     "kind": "env",
+     "description": "Температура масла не ниже уставки Тмм"
+    },
+    {
+     "id": "x330",
+     "kind": "env",
+     "description": "Температура масла выше уставки Тмпр"
+    },
+    {
+     "id": "!x330",
+     "kind": "env",
+     "description": "Температура масла не выше уставки Тмпр"
+    },
+    {
+     "id": "x340",
+     "kind": "env",
+     "description": "Температура масла выше уставки Тма"
+    },
+    {
+     "id": "!x340",
+     "kind": "env",
+     "description": "Температура масла не выше уставки Тма"
+    },
+    {
+     "id": "z140_0",
+     "kind": "env",
+     "description": "Отключить табло ХОЛОДНОЕ МАСЛО"
+    },
+    {
+     "id": "z140_1",
+     "kind": "env",
+     "description": "Включить табло ХОЛОДНОЕ МАСЛО"
+    },
+    {
+     "id": "z150_0",
+     "kind": "env",
+     "description": "Отключить табло ПЕРЕГРЕВ МАСЛА"
+    },
+    {
+     "id": "z150_1",
+     "kind": "env",
+     "description": "Включить жёлтое табло ПЕРЕГРЕВ МАСЛА"
+    },
+    {
+     "id": "z150_2",
+     "kind": "env",
+     "description": "Включить жёлтое мигающее табло ПЕРЕГРЕВ МАСЛА"
+    },
+    {
+     "id": "z150_3",
+     "kind": "env",
+     "description": "Включить красное табло ПЕРЕГРЕВ МАСЛА"
+    },
+    {
+     "id": "z150_4",
+     "kind": "env",
+     "description": "Включить красное мигающее табло ПЕРЕГРЕВ МАСЛА"
+    },
+    {
+     "id": "z700_1",
+     "kind": "env",
+     "description": "Включить обобщённую звуковую сигнализацию"
+    },
+    {
+     "id": "z1300",
+     "kind": "env",
+     "description": "Добавить сообщение в очередь сообщений об авариях"
+    },
+    {
+     "id": "e0_A71",
+     "kind": "from",
+     "automaton": "A7",
+     "description": "Инициализация вложенного автомата"
+    },
+    {
+     "id": "e0_A7",
+     "kind": "from",
+     "automaton": "A7",
+     "description": "Инициализация A7 (не обрабатывается)"
+    },
+    {
+     "id": "r_A71",
+     "kind": "from",
+     "automaton": "A20",
+     "description": "Сброс (z870) автомата"
+    },
+    {
+     "id": "r_A7",
+     "kind": "from",
+     "automaton": "A7",
+     "description": "Сброс A7 (не обрабатывается)"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 2,
+     "event": "*",
+     "guard": [
+      "x320"
+     ],
+     "outputs": [
+      "z140_1",
+      "z1300"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 3,
+     "event": "*",
+     "guard": [
+      "x330"
+     ],
+     "outputs": [
+      "z1300",
+      "z700_1",
+      "z150_2"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "!x320"
+     ],
+     "outputs": [
+      "z140_0",
+      "z150_0"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "event": "*",
+     "guard": [
+      "x340"
+     ],
+     "outputs": [
+      "z1300",
+      "z150_4",
+      "z700_1"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "!x330"
+     ],
+     "outputs": [
+      "z140_0",
+      "z150_0"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "event": "e50",
+     "guard": [
+      "x340"
+     ],
+     "outputs": [
+      "z1300",
+      "z150_4",
+      "z700_1"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "e50",
+     "guard": [
+      "!x330"
+     ],
+     "outputs": [
+      "z140_0",
+      "z150_0"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "e50",
+     "guard": [],
+     "outputs": [
+      "z150_1"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 3,
+     "event": "e60",
+     "guard": [
+      "x330",
+      "!x340"
+     ],
+     "outputs": [
+      "z150_2"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "e60",
+     "guard": [
+      "!x340"
+     ],
+     "outputs": [
+      "z140_0",
+      "z150_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 3,
+     "event": "*",
+     "guard": [
+      "!x20",
+      "x330",
+      "!x340"
+     ],
+     "outputs": [
+      "z150_2"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "!x20",
+      "!x340"
+     ],
+     "outputs": [
+      "z140_0",
+      "z150_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 3,
+     "event": "e50",
+     "guard": [
+      "!x20",
+      "x330",
+      "!x340"
+     ],
+     "outputs": [
+      "z150_2"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "e50",
+     "guard": [
+      "!x20",
+      "!x340"
+     ],
+     "outputs": [
+      "z140_0",
+      "z150_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "event": "e50",
+     "guard": [],
+     "outputs": [
+      "z150_3"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e0_A7",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e0_A7",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "e0_A7",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "event": "e0_A7",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "r_A71",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "r_A71",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "r_A71",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "r_A71",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "r_A7",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  },
+  {
+   "id": "A72",
+   "name": "Контроль давления масла",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Ожидание РЧВ",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Нормальное",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "Задержка контроля",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 4,
+     "name": "Предупредительное снижение",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 5,
+     "name": "Аварийное снижение",
+     "enter": [],
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e50",
+     "kind": "from",
+     "automaton": "A7",
+     "description": "Нажатие кнопки КВИТИРОВАНИЕ"
+    },
+    {
+     "id": "e60",
+     "kind": "from",
+     "automaton": "A7",
+     "description": "Нажатие кнопки РАЗБЛОКИРОВКА"
+    },
+    {
+     "id": "e261",
+     "kind": "from",
+     "automaton": "A7",
+     "description": "Истечение времени задержки контроля параметров"
+    },
+    {
+     "id": "*",
+     "kind": "from",
+     "automaton": "A7",
+     "description": "Любое событие (проверка условий)"
+    },
+    {
+     "id": "x220",
+     "kind": "env",
+     "description": "Частота вращения больше уставки РЧВ"
+    },
+    {
+     "id": "!x220",
+     "kind": "env",
+     "description": "Частота вращения не больше уставки РЧВ"
+    },
+    {
+     "id": "x280",
+     "kind": "env",
+     "description": "Первая ступень частоты вращения"
+    },
+    {
+     "id": "x290",
+     "kind": "env",
+     "description": "Вторая ступень частоты вращения"
+    },
+    {
+     "id": "x300",
+     "kind": "env",
+     "description": "Третья ступень частоты вращения"
+    },
+    {
+     "id": "x360",
+     "kind": "env",
+     "description": "Давление масла ниже уставки Рмпр1"
+    },
+    {
+     "id": "x370",
+     "kind": "env",
+     "description": "Давление масла ниже уставки Рмпр2"
+    },
+    {
+     "id": "x380",
+     "kind": "env",
+     "description": "Давление масла ниже уставки Рмпр3"
+    },
+    {
+     "id": "x390",
+     "kind": "env",
+     "description": "Давление масла ниже уставки Рма1"
+    },
+    {
+     "id": "x400",
+     "kind": "env",
+     "description": "Давление масла ниже уставки Рма2"
+    },
+    {
+     "id": "x410",
+     "kind": "env",
+     "description": "Давление масла ниже уставки Рма3"
+    },
+    {
+     "id": "z160_0",
+     "kind": "env",
+     "description": "Отключить табло ДАВЛЕНИЕ МАСЛА"
+    },
+    {
+     "id": "z160_1",
+     "kind": "env",
+     "description": "Включить жёлтое табло ДАВЛЕНИЕ МАСЛА"
+    },
+    {
+     "id": "z160_2",
+     "kind": "env",
+     "description": "Включить жёлтое мигающее табло ДАВЛЕНИЕ МАСЛА"
+    },
+    {
+     "id": "z160_3",
+     "kind": "env",
+     "description": "Включить красное табло ДАВЛЕНИЕ МАСЛА"
+    },
+    {
+     "id": "z160_4",
+     "kind": "env",
+     "description": "Включить красное мигающее табло ДАВЛЕНИЕ МАСЛА"
+    },
+    {
+     "id": "z700_1",
+     "kind": "env",
+     "description": "Включить обобщённую звуковую сигнализацию"
+    },
+    {
+     "id": "z880_1",
+     "kind": "env",
+     "description": "Запустить таймер задержки контроля параметров"
+    },
+    {
+     "id": "z1300",
+     "kind": "env",
+     "description": "Добавить сообщение в очередь сообщений об авариях"
+    },
+    {
+     "id": "!x280",
+     "kind": "env",
+     "description": "Отрицание x280"
+    },
+    {
+     "id": "!x290",
+     "kind": "env",
+     "description": "Отрицание x290"
+    },
+    {
+     "id": "!x300",
+     "kind": "env",
+     "description": "Отрицание x300"
+    },
+    {
+     "id": "!x360",
+     "kind": "env",
+     "description": "Отрицание x360"
+    },
+    {
+     "id": "!x370",
+     "kind": "env",
+     "description": "Отрицание x370"
+    },
+    {
+     "id": "!x380",
+     "kind": "env",
+     "description": "Отрицание x380"
+    },
+    {
+     "id": "!x390",
+     "kind": "env",
+     "description": "Отрицание x390"
+    },
+    {
+     "id": "!x400",
+     "kind": "env",
+     "description": "Отрицание x400"
+    },
+    {
+     "id": "!x410",
+     "kind": "env",
+     "description": "Отрицание x410"
+    },
+    {
+     "id": "e0_A72",
+     "kind": "from",
+     "automaton": "A7",
+     "description": "Инициализация вложенного автомата"
+    },
+    {
+     "id": "e0_A7",
+     "kind": "from",
+     "automaton": "A7",
+     "description": "Инициализация A7 (не обрабатывается)"
+    },
+    {
+     "id": "r_A72",
+     "kind": "from",
+     "automaton": "A20",
+     "description": "Сброс (z870) автомата"
+    },
+    {
+     "id": "r_A7",
+     "kind": "from",
+     "automaton": "A7",
+     "description": "Сброс A7 (не обрабатывается)"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 3,
+     "event": "*",
+     "guard": [
+      "x220"
+     ],
+     "outputs": [
+      "z880_1"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "!x220"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 4,
+     "event": "*",
+     "guard": [
+      "x220",
+      "x280",
+      "x360"
+     ],
+     "outputs": [
+      "z1300",
+      "z700_1",
+      "z160_2"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 4,
+     "event": "*",
+     "guard": [
+      "x220",
+      "x290",
+      "x370"
+     ],
+     "outputs": [
+      "z1300",
+      "z700_1",
+      "z160_2"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 4,
+     "event": "*",
+     "guard": [
+      "x220",
+      "x300",
+      "x380"
+     ],
+     "outputs": [
+      "z1300",
+      "z700_1",
+      "z160_2"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "event": "e261",
+     "guard": [],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "event": "*",
+     "guard": [
+      "x220",
+      "x280",
+      "x390"
+     ],
+     "outputs": [
+      "z1300",
+      "z160_4",
+      "z700_1"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "event": "*",
+     "guard": [
+      "x220",
+      "x290",
+      "x400"
+     ],
+     "outputs": [
+      "z1300",
+      "z160_4",
+      "z700_1"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "event": "*",
+     "guard": [
+      "x220",
+      "x300",
+      "x410"
+     ],
+     "outputs": [
+      "z1300",
+      "z160_4",
+      "z700_1"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "*",
+     "guard": [
+      "!x220"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "*",
+     "guard": [
+      "!x280",
+      "!x290",
+      "!x300"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "*",
+     "guard": [
+      "!x280",
+      "!x290",
+      "!x380"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "*",
+     "guard": [
+      "!x280",
+      "!x370",
+      "!x300"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "*",
+     "guard": [
+      "!x280",
+      "!x370",
+      "!x380"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "*",
+     "guard": [
+      "!x360",
+      "!x290",
+      "!x300"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "*",
+     "guard": [
+      "!x360",
+      "!x290",
+      "!x380"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "*",
+     "guard": [
+      "!x360",
+      "!x370",
+      "!x300"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "*",
+     "guard": [
+      "!x360",
+      "!x370",
+      "!x380"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "event": "e50",
+     "guard": [
+      "x220",
+      "x280",
+      "x390"
+     ],
+     "outputs": [
+      "z1300",
+      "z160_4",
+      "z700_1"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "event": "e50",
+     "guard": [
+      "x220",
+      "x290",
+      "x400"
+     ],
+     "outputs": [
+      "z1300",
+      "z160_4",
+      "z700_1"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "event": "e50",
+     "guard": [
+      "x220",
+      "x300",
+      "x410"
+     ],
+     "outputs": [
+      "z1300",
+      "z160_4",
+      "z700_1"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "e50",
+     "guard": [
+      "!x220"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "e50",
+     "guard": [
+      "!x280",
+      "!x290",
+      "!x300"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "e50",
+     "guard": [
+      "!x280",
+      "!x290",
+      "!x380"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "e50",
+     "guard": [
+      "!x280",
+      "!x370",
+      "!x300"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "e50",
+     "guard": [
+      "!x280",
+      "!x370",
+      "!x380"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "e50",
+     "guard": [
+      "!x360",
+      "!x290",
+      "!x300"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "e50",
+     "guard": [
+      "!x360",
+      "!x290",
+      "!x380"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "e50",
+     "guard": [
+      "!x360",
+      "!x370",
+      "!x300"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 1,
+     "event": "e50",
+     "guard": [
+      "!x360",
+      "!x370",
+      "!x380"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "event": "e50",
+     "guard": [],
+     "outputs": [
+      "z160_1"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e60",
+     "guard": [
+      "x220",
+      "x280",
+      "x360"
+     ],
+     "outputs": [
+      "z160_2"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e60",
+     "guard": [
+      "x220",
+      "x290",
+      "x370"
+     ],
+     "outputs": [
+      "z160_2"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 4,
+     "event": "e60",
+     "guard": [
+      "x220",
+      "x300",
+      "x380"
+     ],
+     "outputs": [
+      "z160_2"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 1,
+     "event": "e60",
+     "guard": [
+      "!x220"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 1,
+     "event": "e60",
+     "guard": [
+      "!x280",
+      "!x290",
+      "!x300"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 1,
+     "event": "e60",
+     "guard": [
+      "!x280",
+      "!x290",
+      "!x410"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 1,
+     "event": "e60",
+     "guard": [
+      "!x280",
+      "!x400",
+      "!x300"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 1,
+     "event": "e60",
+     "guard": [
+      "!x280",
+      "!x400",
+      "!x410"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 1,
+     "event": "e60",
+     "guard": [
+      "!x390",
+      "!x290",
+      "!x300"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 1,
+     "event": "e60",
+     "guard": [
+      "!x390",
+      "!x290",
+      "!x410"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 1,
+     "event": "e60",
+     "guard": [
+      "!x390",
+      "!x400",
+      "!x300"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 1,
+     "event": "e60",
+     "guard": [
+      "!x390",
+      "!x400",
+      "!x410"
+     ],
+     "outputs": [
+      "z160_0"
+     ]
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "event": "e50",
+     "guard": [],
+     "outputs": [
+      "z160_3"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e0_A7",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 1,
+     "event": "e0_A7",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "e0_A7",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 4,
+     "to": 4,
+     "event": "e0_A7",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "event": "e0_A7",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "r_A72",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "r_A72",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "r_A72",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "event": "r_A72",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 5,
+     "to": 0,
+     "event": "r_A72",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "r_A7",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  },
+  {
+   "id": "A8",
+   "name": "Автомат ожидания разрешения предпусковых операций",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Начальное",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "Ожидание разрешения пуска",
+     "enter": [],
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "Выполнить предпусковые операции",
+     "enter": [],
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e10",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Нажатие кнопки ПОДГОТОВКА К ПУСКУ"
+    },
+    {
+     "id": "e80",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Снятие сигнала БЛОКИРОВКА ПУСКА из СУ ОКС"
+    },
+    {
+     "id": "*",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Любое событие (проверка условий)"
+    },
+    {
+     "id": "x220",
+     "kind": "env",
+     "description": "Частота вращения больше уставки РЧВ"
+    },
+    {
+     "id": "!x220",
+     "kind": "env",
+     "description": "Частота вращения не больше уставки РЧВ"
+    },
+    {
+     "id": "x500",
+     "kind": "env",
+     "description": "Наличие сигнала ВОДА В ОХЛАДИТЕЛЕ"
+    },
+    {
+     "id": "!x500",
+     "kind": "env",
+     "description": "Отсутствие сигнала ВОДА В ОХЛАДИТЕЛЕ"
+    },
+    {
+     "id": "x510",
+     "kind": "env",
+     "description": "Наличие сигнала МВП НЕ ОТКЛЮЧЕН"
+    },
+    {
+     "id": "!x510",
+     "kind": "env",
+     "description": "Отсутствие сигнала МВП НЕ ОТКЛЮЧЕН"
+    },
+    {
+     "id": "x520",
+     "kind": "env",
+     "description": "Наличие сигнала ПРЕДЕЛЬНЫЙ ВЫКЛЮЧАТЕЛЬ"
+    },
+    {
+     "id": "!x520",
+     "kind": "env",
+     "description": "Отсутствие сигнала ПРЕДЕЛЬНЫЙ ВЫКЛЮЧАТЕЛЬ"
+    },
+    {
+     "id": "x700",
+     "kind": "env",
+     "description": "Наличие сигнала БЛОКИРОВКА ПУСКА из СУ ОКС"
+    },
+    {
+     "id": "!x700",
+     "kind": "env",
+     "description": "Отсутствие сигнала БЛОКИРОВКА ПУСКА из СУ ОКС"
+    },
+    {
+     "id": "z710",
+     "kind": "env",
+     "description": "Выдать сигнал ПОДГОТОВКА К ПУСКУ в СУ ОКС"
+    },
+    {
+     "id": "e0_A8",
+     "kind": "from",
+     "automaton": "A0",
+     "description": "Инициализация вложенного автомата"
+    },
+    {
+     "id": "r_A8",
+     "kind": "from",
+     "automaton": "A20",
+     "description": "Сброс (z870) автомата"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e10",
+     "guard": [
+      "!x220",
+      "!x500",
+      "!x510",
+      "!x520",
+      "!x700"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e10",
+     "guard": [
+      "!x220",
+      "!x500",
+      "!x510",
+      "!x520",
+      "x700"
+     ],
+     "outputs": [
+      "z710"
+     ]
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "x220"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "x500"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "x510"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "*",
+     "guard": [
+      "x520"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e0_A8",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e80",
+     "guard": [
+      "x220"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e80",
+     "guard": [
+      "x500"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e80",
+     "guard": [
+      "x510"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "e80",
+     "guard": [
+      "x520"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "event": "e80",
+     "guard": [
+      "!x220",
+      "!x500",
+      "!x510",
+      "!x520"
+     ],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e0_A8",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 1,
+     "to": 0,
+     "event": "r_A8",
+     "guard": [],
+     "outputs": []
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "r_A8",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,379 @@
+{
+ "name": "model-traversing/core",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/model-traversing/",
+  "file": "core.unimod"
+ },
+ "automata": [
+  {
+   "id": "Main",
+   "name": "Main",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Редактирование перекрёстка",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "s2",
+     "nested": []
+    },
+    {
+     "id": 2,
+     "name": "Моделирование продолжается",
+     "nested": []
+    },
+    {
+     "id": 3,
+     "name": "Пауза",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "e8",
+     "kind": "env"
+    },
+    {
+     "id": "e7",
+     "kind": "env"
+    },
+    {
+     "id": "e5",
+     "kind": "env"
+    },
+    {
+     "id": "e6",
+     "kind": "env"
+    },
+    {
+     "id": "e4",
+     "kind": "env"
+    },
+    {
+     "id": "e2",
+     "kind": "env"
+    },
+    {
+     "id": "e3",
+     "kind": "env"
+    },
+    {
+     "id": "e1",
+     "kind": "env"
+    },
+    {
+     "id": "o2_x1",
+     "kind": "env"
+    },
+    {
+     "id": "!o2_x1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z11",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z12",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z13",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z200",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z211",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z212",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z221",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z222",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z301",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z302",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z303",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z304",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z310",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z311",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z320",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z321",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o2_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z2",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z3",
+     "kind": "env"
+    },
+    {
+     "id": "o3_z4",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e8",
+     "guard": [],
+     "outputs": [
+      "o3_z1",
+      "o1_z301",
+      "o1_z304",
+      "o1_z310",
+      "o1_z321",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e7",
+     "guard": [],
+     "outputs": [
+      "o3_z2",
+      "o1_z200",
+      "o1_z301",
+      "o1_z304",
+      "o1_z310",
+      "o1_z321",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e5",
+     "guard": [],
+     "outputs": [
+      "o3_z3",
+      "o1_z301",
+      "o1_z304",
+      "o1_z310",
+      "o1_z321",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "e6",
+     "guard": [],
+     "outputs": [
+      "o3_z4",
+      "o1_z301",
+      "o1_z304",
+      "o1_z310",
+      "o1_z321",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o1_z13"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 2,
+     "event": "e2",
+     "guard": [],
+     "outputs": [
+      "o1_z2",
+      "o1_z212",
+      "o1_z302",
+      "o1_z311",
+      "o1_z301",
+      "o1_z320",
+      "o2_z1",
+      "o1_z1",
+      "o1_z302",
+      "o1_z1",
+      "o1_z221"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 2,
+     "event": "e1",
+     "guard": [
+      "!o2_x1"
+     ],
+     "outputs": [
+      "o2_z2",
+      "o1_z12",
+      "o1_z221",
+      "o1_z2",
+      "o1_z302",
+      "o1_z1",
+      "o1_z221"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e1",
+     "guard": [
+      "o2_x1"
+     ],
+     "outputs": [
+      "o1_z1",
+      "o1_z11",
+      "o1_z211",
+      "o1_z301",
+      "o1_z304",
+      "o1_z310",
+      "o1_z321",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "event": "e2",
+     "guard": [],
+     "outputs": [
+      "o1_z303",
+      "o1_z1",
+      "o1_z222"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 0,
+     "event": "e3",
+     "guard": [],
+     "outputs": [
+      "o1_z211",
+      "o1_z301",
+      "o1_z304",
+      "o1_z310",
+      "o1_z321",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 2,
+     "to": 1,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o1_z13"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 2,
+     "event": "e2",
+     "guard": [],
+     "outputs": [
+      "o1_z302",
+      "o1_z1",
+      "o1_z221"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "event": "e1",
+     "guard": [],
+     "outputs": [
+      "o1_z12",
+      "o1_z303",
+      "o1_z1",
+      "o1_z222"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 0,
+     "event": "e3",
+     "guard": [],
+     "outputs": [
+      "o1_z211",
+      "o1_z301",
+      "o1_z304",
+      "o1_z310",
+      "o1_z321",
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 3,
+     "to": 1,
+     "event": "e4",
+     "guard": [],
+     "outputs": [
+      "o1_z13"
+     ]
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "Main"
+ ]
+}

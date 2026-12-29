@@ -1,0 +1,86 @@
+{
+ "name": "ihouse/exsensor",
+ "source": {
+  "url": "https://is.ifmo.ru/unimod-projects/ihouse/",
+  "file": "exsensor.unimod"
+ },
+ "automata": [
+  {
+   "id": "A1",
+   "name": "A1",
+   "start": 0,
+   "states": [
+    {
+     "id": 0,
+     "name": "Проверка присутствия",
+     "nested": []
+    },
+    {
+     "id": 1,
+     "name": "s3",
+     "nested": []
+    }
+   ],
+   "events": [
+    {
+     "id": "es1",
+     "kind": "env"
+    },
+    {
+     "id": "e1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_x1",
+     "kind": "env"
+    },
+    {
+     "id": "!o1_x1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z1",
+     "kind": "env"
+    },
+    {
+     "id": "o1_z2",
+     "kind": "env"
+    }
+   ],
+   "transitions": [
+    {
+     "from": 0,
+     "to": 0,
+     "event": "es1",
+     "guard": [
+      "!o1_x1"
+     ],
+     "outputs": [
+      "o1_z2"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 0,
+     "event": "es1",
+     "guard": [
+      "o1_x1"
+     ],
+     "outputs": [
+      "o1_z1"
+     ]
+    },
+    {
+     "from": 0,
+     "to": 1,
+     "event": "e1",
+     "guard": [],
+     "outputs": []
+    }
+   ]
+  }
+ ],
+ "order_hint": [
+  "A1"
+ ]
+}
