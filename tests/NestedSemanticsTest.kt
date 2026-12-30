@@ -194,4 +194,59 @@ class NestedSemanticsTest {
         val d = diesel("diesel_corrected")
         assertTrue("Лишней памяти нет" in Blowup(d, partOf(d, "A0")).report())
     }
+
+    private fun bench(name: String) = systemFromJson(java.io.File("benchmark/systems/$name.json").readText()).automata
+
+    // Memory of sleeping automata: the slot machine before the corrections has it, and it changes the behaviour.
+    @Test
+    fun `memory of a sleeping automaton is found with an input sequence that shows it`() {
+        val bad = Findings(bench("game_incorrect"))
+        assertEquals(listOf(52, 22, 35), listOf(bad.reachable, bad.withoutMemory, bad.minimal))
+        assertEquals(listOf("A2"), bad.memory.filter { it.observable }.map { it.automaton })
+        assertTrue("Различие:" in bad.memory[0].witness!!)
+        assertEquals(2, bad.traps.size)
+        val good = Findings(bench("game"))
+        assertEquals(listOf(9, 9, 9), listOf(good.reachable, good.withoutMemory, good.minimal))
+        assertTrue(good.memory.isEmpty() && good.traps.isEmpty())
+    }
+
+    // P = K <= H when no automaton sleeps in different states; K <= H and M <= P always.
+    @Test
+    fun `sizes of the product obey the bounds`() {
+        for (f in java.io.File("benchmark/systems").listFiles()!!.filter { it.name.endsWith(".json") }) {
+            val x = Findings(systemFromJson(f.readText()).automata)
+            assertTrue(x.complete, f.name)
+            assertTrue(x.withoutMemory <= x.hierarchyBound && x.withoutMemory <= x.reachable && x.minimal <= x.reachable, f.name)
+            if (x.memory.isEmpty()) assertEquals(x.reachable, x.withoutMemory, f.name)
+            if (x.memory.none { it.observable }) assertTrue(x.minimal <= x.withoutMemory, f.name)
+        }
+    }
+
+    @Test
+    fun `the stop of the diesel generator at the moment of an alarm is found without a hint`() {
+        val before = diesel("diesel_reduced"); val after = diesel("diesel_corrected")
+        val a = Findings(before, partOf(before, "A0")); val b = Findings(after, partOf(after, "A0"))
+        assertEquals(listOf("A3"), a.memory.filter { it.observable }.map { it.automaton })
+        assertEquals(listOf(41, 24, 41), listOf(a.reachable, a.withoutMemory, a.minimal))
+        assertTrue(b.memory.isEmpty())
+        assertEquals(listOf(16, 16, 16), listOf(b.reachable, b.withoutMemory, b.minimal))
+    }
+
+    // A child that is initialised on every entry: its memory is there, but it never changes the behaviour.
+    @Test
+    fun `memory that never changes the behaviour is called harmless`() {
+        val sys = systemFromJson("""{"name":"t","automata":[
+          {"id":"P","name":"P","start":0,"states":[{"id":0,"name":"off"},{"id":1,"name":"on","nested":["C"]}],
+           "events":[{"id":"go","kind":"env"},{"id":"tick","kind":"env"},{"id":"init","kind":"from","automaton":"C"}],
+           "transitions":[{"from":0,"to":1,"event":"go","outputs":["init"]},{"from":1,"to":0,"event":"go"}]},
+          {"id":"C","name":"C","start":0,"states":[{"id":0,"name":"a"},{"id":1,"name":"b"}],
+           "events":[{"id":"tick","kind":"from","automaton":"P"},{"id":"init","kind":"from","automaton":"P"},{"id":"z","kind":"env"}],
+           "transitions":[{"from":0,"to":1,"event":"tick","outputs":["z"]},{"from":1,"to":0,"event":"init"},{"from":0,"to":0,"event":"init"}]}]}""").automata
+        val f = Findings(sys)
+        assertEquals(listOf(4, 3, 3), listOf(f.reachable, f.withoutMemory, f.minimal))
+        assertEquals(listOf(false), f.memory.map { it.observable })
+        // without the initialisation the same memory is seen
+        val g = Findings(sys.map { a -> if (a.id.first() == "P") a.copy(transitions = a.transitions.map { it.copy(enterEventsId = listOf()) }) else a })
+        assertEquals(listOf(true), g.memory.map { it.observable })
+    }
 }

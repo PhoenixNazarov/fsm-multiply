@@ -106,6 +106,31 @@ steps; how many combinations disappear without a given transition. On the slot m
 the two transitions of A0 by `e05` that were corrected by hand, on the diesel generator the transitions of A0 to the
 alarm states.
 
+## What the product tells about the system
+
+    java -Dstdout.encoding=UTF-8 -cp <jar> FindingsKt system.json [root of a part]
+
+`src/Findings.kt` looks for places worth the developer's attention; `findings.sh` runs it on all systems, the table
+is in `FINDINGS.md`. Let P be the number of reachable combinations of states, K the same number when every sleeping
+automaton (a nested automaton whose parent is outside the state of nesting) is put to its start state, M the number
+of states of the minimal automaton, and H the sum-instead-of-product bound: for a parent, the sum over its states of
+the products of the sizes of the automata nested in the state.
+
+* **Size.** K <= H always. If no two reachable combinations differ only in sleeping automata, then P = K <= H. So
+  P > H is possible only when some nested automaton remembers its state while it sleeps.
+* **Two kinds of memory.** Two combinations that differ only in sleeping automata either answer alike to every
+  input sequence, or some sequence shows the difference. In the first case the memory is harmless: the minimal
+  automaton forgets it, and if all memory is harmless then M <= K <= H. In the second case the program prints a
+  shortest sequence; the developer decides whether the difference is intended.
+* **Transitions that never fire** and states that are never entered can be removed without a change of behaviour.
+  All conditions are taken as independent inputs, so "never" is exact.
+
+Both known defects are found this way without a hint: A2 of the slot machine before the corrections (P/K = 2.4, two
+combinations without exit) and A3 of the diesel generator (P/K = 1.9); in the corrected systems P = K = M. The first
+transfer of the diesel generator is exposed at once: 79 of 109 transitions never fire. In `game_jackpot` the memory
+of A3 is intended (A0 addresses an event to the sleeping A3). The memory found in the UniMod models has not been
+reviewed: the models are executed under the semantics of this repository, see above.
+
 ## What the first transfer of the diesel generator showed
 
 It did not finish in 1.5 h. The causes and fixes, each covered by `tests/NestedSemanticsTest.kt`:
