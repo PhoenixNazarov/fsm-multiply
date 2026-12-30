@@ -16,7 +16,8 @@ Made by `benchmark/findings.sh` (`src/Findings.kt`). Columns:
 * **no exit** – combinations that cannot be left (final states of UniMod models are among them).
 
 Always K <= H, K <= P, M <= P. Without memory P = K. If no memory is seen, M <= K.
-For `diesel_source` the minimal automaton is not computed (59 million cases).
+`diesel_source` (12 558 combinations, 59 million cases) is not in the table: it takes too long as a whole;
+`diesel_reduced` is equivalent to it.
 
 | system | aut. | upper | H | P | K | M | P/K | harmless memory | seen memory | never fire | never entered | no exit |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|""")
